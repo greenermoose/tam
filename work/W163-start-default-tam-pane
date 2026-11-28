@@ -1,0 +1,37 @@
+W163 START MENU TAM-PANE DEFAULT
+
+Date: 2026-11-28
+AI harness: agy 1.5.19
+AI model: Gemini 4 Neon (Medium)
+Commits: the commit that adds this record
+
+GUIDANCE
+
+  Fred: "/plan Make start default to starting the tam-pane desktop"
+  Followed by plan clarifications confirming that desktop/session/start.html
+  should be updated alongside tamlinux, "/plan show me your plan in tam-view",
+  and "Approved. Proceed."
+
+DONE
+
+  - Updated knowledge/desktop/session/start.html sample `tam-start --list`
+    output to show "Leave the text shell and start the Tamlinux tam-pane
+    desktop" matching tamlinux start 0.3.3.
+  - Corpus 0.141.1: bumped knowledge/version and updated ROADMAP.md
+    (Current Corpus Version, dev row, and Delivered history).
+  - Verified make corpus-and-test (1961 pages, component coverage, 108
+    tooling tests) and make check-repo pass.
+  - Refreshed generated corpus indexes in a follow-up commit so make corpus
+    leaves the tree clean.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Companion tamlinux change (W52) switches bare tam-desktop and start to
+    default to tam-pane on dev while keeping tam-desktop hyprland for
+    recovery.
+  - No stage or install action was taken; Test, Run, and Release await
+    Fred's exact word.

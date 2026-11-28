@@ -4,9 +4,9 @@
 knowledge system, combining an offline HTML/man/info/Arch-Wiki pager with
 a three-level teaching corpus.
 
-- **Current version:** command `0.72.0` / corpus `0.141.0` (branch `dev`)
+- **Current version:** command `0.72.0` / corpus `0.141.1` (branch `dev`)
 - **Current Command Version:** `0.72.0`.
-- **Current Corpus Version:** `0.141.0`.
+- **Current Corpus Version:** `0.141.1`.
 - **Progress:** 3 of 4 phases done (P1–P3 done on `dev`; P4 deferred on
   Fred's word)
 - **Versioning:** Command (`src/version.h`) and corpus
@@ -17,7 +17,7 @@ a three-level teaching corpus.
 
 | Branch | Command / corpus | Meaning |
 | --- | --- | --- |
-| `dev` | 0.72.0 / 0.141.0 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.14.0, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, and Northern Torch `tam-pane` trial status in the corpus. |
+| `dev` | 0.72.0 / 0.141.1 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.14.0, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
 
 ## Phase summary
 
@@ -68,6 +68,7 @@ a three-level teaching corpus.
 | **0.140.1 corpus** | Expand the SFNT title and breadcrumb to "SFNT (Scalable Font)" and carry the expansion in the summary and keywords | Done (2026-11-28) |
 | **0.140.2 corpus** | State Northern Torch `tam-pane` trial status across the compositor, About, glossary, desktop, hardware and path pages | Done (2026-11-28) |
 | **0.141.0 corpus** | Desktop > Clipboards and copying series: copy/cut/paste/undo across systems, data types, memory ownership, rings and history, glossary terms, sources and the Clipboard fluency path | Done (2026-11-28) |
+| **0.141.1 corpus** | Update the start menu (`tam-start`) sample output to reflect the `tam-pane` desktop default | Done (2026-11-28) |
 
 ### Phase P4: Future horizons (0.73+ / 0.142+) — [P4-future-horizons.md](plans/P4-future-horizons.md)
 
