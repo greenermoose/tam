@@ -58,7 +58,7 @@
 <dt>The names blur together</dt><dd>Keep three jobs separate: drawing a window, placing a window, and building the buttons inside it. The pages in this series use that split throughout.</dd>
 <dt>You cannot see several windows</dt><dd>A phone or a single full-screen application still uses a windowing system internally. You just see one surface at a time.</dd>
 </dl>
-<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the desktop runs <a href="glossary/h/hyprland.html">Hyprland</a> today on Wayland. Tamlinux is writing its own compositor, <code>tam-pane</code>, for later integration; Sway and wlroots are not part of the plan.</p></aside>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the desktop runs <a href="glossary/h/hyprland.html">Hyprland</a> today on Wayland. Northern Torch is the in-progress trial of Tamlinux's own <code>tam-pane</code> compositor; Hyprland stays as the default and recovery session until the default switch. Sway and wlroots are not part of the plan.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
 <details class="q"><summary>Why did overlapping windows need a program to manage them?</summary><p>Because more than one program draws into the same screen area. Something must decide which rectangle is on top, where it sits, and where keyboard and mouse events go. X11 called that program a window manager; Wayland folds the job into the compositor.</p></details>
 </section>

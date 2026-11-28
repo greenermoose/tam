@@ -3,8 +3,8 @@
 <head>
 <title>How windows appear on your screen</title>
 <meta name="topic" content="compositors">
-<meta name="summary" content="Wayland compositors: Hyprland today, tam-pane planned, and blank-screen checks">
-<meta name="keywords" content="compositor, tam-pane, hyprland, wayland, sway, wlroots, blank screen, drm">
+<meta name="summary" content="Wayland compositors: Hyprland today, tam-pane in Northern Torch trials, and blank-screen checks">
+<meta name="keywords" content="compositor, tam-pane, hyprland, northern torch, trial, default switch, wayland, sway, wlroots, blank screen, drm">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="desktop">
 <meta name="parent" content="desktop/session/index.html">
@@ -40,7 +40,8 @@
 <p><strong>Before you start:</strong> you need a working graphical session or a text console. Do not restart display services while learning.</p>
 <aside class="first-time"><p>If the graphical desktop stops responding, try Ctrl + Alt + F2 (or another Fn key) for a text console. Exact numbers depend on the installation.</p></aside>
 <h3>Mental model</h3>
-<p>A Wayland compositor presents application surfaces and manages placement and input. The desktop shell (panels, menus) is separate. Tamlinux runs <strong>Hyprland</strong> today and is writing its own compositor, <code>tam-pane</code>, for later integration. Sway and wlroots are not part of the plan.</p>
+<p>A Wayland compositor presents application surfaces and manages placement and input. The desktop shell (panels, menus) is separate. Tamlinux runs <strong>Hyprland</strong> today; Sway and wlroots are not part of the plan.</p>
+<p><strong>Northern Torch:</strong> this is the in-progress trial of Tamlinux's own compositor, <code>tam-pane</code>. Desktop bring-up and helper replacement are done; physical fleet checks and the daily-use default switch remain open. Hyprland stays as the current default and independent recovery session until the developer's Run instruction makes <code>tam-pane</code> the default; Hyprland removal follows later.</p>
 <h3>Try the idea in a sandbox</h3>
 <tam-sandbox title="Try it: Identify the active desktop session"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
@@ -61,11 +62,12 @@
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> check packaged bindings under the product session tree, not stock Hyprland defaults.</p></aside>
 <section class="quiz"><h3>Check yourself</h3>
 <details class="q"><summary><i>Is the compositor the same as a web browser window?</i></summary><p>No. The compositor is the display server that places all windows; a browser is one client.</p></details>
+<details class="q"><summary><i>Is <code>tam-pane</code> already the default compositor?</i></summary><p>No. Northern Torch is trialing it; Hyprland is still the default and the independent recovery session. The default switch awaits the developer's Run instruction.</p></details>
 </section>
 </section>
 <section data-level="expert">
 <h2>Blank-screen boundaries</h2>
-<p>Separate panel power, cable/protocol, <a href="glossary/d/drm.html">DRM/KMS</a> programming, compositor <a href="glossary/p/process.html">process</a>, and client faults. <a href="glossary/p/plugin.html">Plugin</a> <a href="glossary/a/abi.html">ABI</a> churn and carried multi-monitor patches are reasons Tamlinux plans to move from Hyprland to <code>tam-pane</code>; contribution policy also blocks some upstream paths. Capture <code>hyprctl</code> or DRM connector evidence from a working VT when documenting a fault. Do not restart display stacks as a first exploratory step.</p>
+<p>Separate panel power, cable/protocol, <a href="glossary/d/drm.html">DRM/KMS</a> programming, compositor <a href="glossary/p/process.html">process</a>, and client faults. <a href="glossary/p/plugin.html">Plugin</a> <a href="glossary/a/abi.html">ABI</a> churn and carried multi-monitor patches are why Northern Torch trials <code>tam-pane</code> and plans to move from Hyprland; contribution policy also blocks some upstream paths. Fleet proof and the default switch are still open, so Hyprland remains the recovery session until removal is authorized. Capture <code>hyprctl</code> or DRM connector evidence from a working VT when documenting a fault. Do not restart display stacks as a first exploratory step.</p>
 <section class="quiz"><h3>Check yourself</h3>
 <details class="q open"><summary>Text VTs work but the <a href="glossary/g/gui.html">GUI</a> is black. Which layer have you roughly cleared?</summary><p>Early boot and basic input/<a href="glossary/g/gpu.html">GPU</a> text paths are at least partly alive. <a href="glossary/f/focus.html">Focus</a> on the graphical session, compositor, and display modes next.</p></details>
 </section>

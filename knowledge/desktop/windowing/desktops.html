@@ -87,7 +87,7 @@
 <li>A window manager and a compositor are not synonyms; a compositing window manager does both jobs.</li>
 <li>Desktop sessions can offer both X11 and Wayland modes with different component sets.</li>
 <li>Shell extensions can run inside the compositor process in some designs, making an extension fault look like a display fault.</li>
-<li>Sway and wlroots are not part of Tamlinux's compositor plan; Hyprland is current and <code>tam-pane</code> is planned.</li>
+<li>Northern Torch is trialing Tamlinux's own <code>tam-pane</code> compositor; Hyprland remains the current default and recovery session, fleet acceptance and the default switch are open, and Sway and wlroots are not part of the plan.</li>
 </ul>
 <section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>A notification never appears, but input and windows work. Where would you look first?</summary><p>Model answer: the shell or notification service, not the compositor. The compositor is still presenting surfaces and routing input. Check the shell process and its settings or plugin state before considering display-server evidence.</p></details></section>
 <h3>Sources</h3>

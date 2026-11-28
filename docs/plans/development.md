@@ -452,6 +452,14 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-28:** Corpus 0.140.2 (patch): the developer asked that the
+  knowledge corpus say Tamlinux is trialing its own `tam-pane` compositor
+  under Northern Torch. Following `plans/P33-northern-torch.md`, the corpus
+  now distinguishes the completed bring-up and helper-replacement work from
+  open fleet acceptance and the default switch. Hyprland remains the current
+  default and independent recovery session; Hyprland removal follows the
+  default switch. Sway and wlroots remain outside the plan. Command version
+  0.72.0 is unchanged.
 - **2026-11-28:** Corpus 0.140.1 (patch): expand the SFNT glossary title and
   breadcrumb to "SFNT (Scalable Font)" and carry the expansion in the summary
   and keywords so Search finds the full name. RFC 8081 calls SFNT the

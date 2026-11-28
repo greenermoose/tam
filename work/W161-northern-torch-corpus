@@ -1,0 +1,50 @@
+W161 NORTHERN TORCH IN THE CORPUS
+
+Date: 2026-11-28
+AI harness: opencode 2.2.5
+AI model: big-pickle
+Commits: the commit that adds this record
+Continues: W160
+
+GUIDANCE
+
+  Fred asked: "Is it clear from the knowledge corpus that Tamlinux is using
+  its own compositor, tam-pane, and not hyprland or sway?"
+
+  He then said: "I do want that in the knowledge corpus. Make it so."
+
+DONE
+
+  - Checked the existing pages. They said Hyprland is today's compositor,
+    tam-pane is planned later, and Sway/wlroots are not planned, but none
+    mentioned Northern Torch or the current trial status.
+  - Used tamlinux/plans/P33-northern-torch.md as the authority. Stage 1
+    bring-up and Stage 2 helper-replacement wiring and dogfood polish are
+    done at 0.7.5; Stage 3 fleet proof and the default switch are open;
+    Stage 4 Hyprland removal follows the switch. Hyprland stays as the
+    independent recovery session.
+  - Added the trial status to the main compositor page, its Learner quiz,
+    About, the Hyprland glossary entry, the windowing and hardware pages,
+    the desktop app survey, the peer-projects page, the session hub and
+    SDDM next link, and the session-and-desktop path checkpoint. The main
+    page now says the switch awaits the developer's Run instruction.
+  - Bumped corpus to 0.140.2 and updated the roadmap version headers, dev
+    row and delivered history, plus the development decision record.
+  - Passed make corpus, make corpus-and-test and make check-repo. Search
+    for "Northern Torch" finds the compositor page, and the reader
+    renders the new Learner and Expert paragraphs. No stage or install
+    action was taken and the command version stays 0.72.0.
+
+FAILED
+
+  Nothing.
+
+CHECKED AGAINST
+
+  - plans/P33-northern-torch.md, docs/corpus-authoring.md,
+    docs/plan-maintenance.md, work/README-work, knowledge/version.
+
+HANDOFF
+
+  - No command version change. Await Fred's development cycle; Test, Run
+    and Release each need his exact word.

@@ -3,13 +3,18 @@ WHATNOW
 What tam is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-11-28, with W160
+Updated: 2026-11-28, with W161
 
 STATE
 
-  Command 0.72.0 and corpus 0.140.1 are ready on dev after W159.
-  W160 corrected stale authority paths in docs/corpus-authoring.md
-  and repaired the component-coverage checker, which had been reading
+  Command 0.72.0 and corpus 0.140.2 are ready on dev after W161.
+  W161 put Northern Torch trial status in the corpus: `tam-pane` is
+  being tried, Hyprland remains the current default and recovery
+  session, fleet acceptance and the default switch are open, and
+  Sway/wlroots are not planned. The switch awaits the developer's Run
+  instruction. W160 corrected stale authority paths in
+  docs/corpus-authoring.md and repaired the component-coverage checker,
+  which had been reading
   the old product layout and reporting zero components and 93 unknown
   exemptions. It now sees 253 current components with no gaps; the
   generated corpus report sees 251 product components with no gaps.
@@ -52,7 +57,7 @@ WAITING FOR FRED
     pages or fill the remaining path gaps. The last audit was at
     corpus 0.89.0; new teaching pages need his direction.
   - Learner review and packaged acceptance for the current corpus.
-  - His development cycle for command 0.72.0 / corpus 0.140.1. Test,
+  - His development cycle for command 0.72.0 / corpus 0.140.2. Test,
     Run and Release need his exact word. The running Tamlinux is
     0.6.42.
 
@@ -71,6 +76,10 @@ WATCH OUT
   - `make corpus` regenerates `knowledge/component-coverage.json`; it
     inventories product components only, while the CLI also adds
     `tamlinux-tools/src`. Commit both when the tool changes.
+  - Northern Torch is a trial, not a shipped default: Hyprland is still
+    the current compositor and recovery session, and the `tam-pane`
+    default switch awaits the developer's Run instruction. Keep that
+    distinction in every corpus status statement.
   - Interactive pager whatis tests in tests/run.sh use the small
     fixture guide, not the live corpus. Verify new glossary names with
     a separate TAM_KNOWLEDGE_DIR=knowledge PTY check.

@@ -59,7 +59,7 @@
 <dt>Screen capture fails in an application</dt><dd>Wayland does not give every client global screen access. Use the compositor's screenshot key or a portal-based tool.</dd>
 <dt>A window has no border drawn by the compositor</dt><dd>Many Wayland toolkits draw their own title bars. That is toolkit policy, not a missing window manager.</dd>
 </dl>
-<aside class="tamlinux"><p><strong>On Tamlinux:</strong> <a href="glossary/h/hyprland.html">Hyprland</a> is the current Wayland compositor. The planned <code>tam-pane</code> compositor is intended to replace it later; Sway and wlroots are not planned.</p></aside>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> <a href="glossary/h/hyprland.html">Hyprland</a> is the current Wayland compositor. Northern Torch is the in-progress trial of Tamlinux's own <code>tam-pane</code> compositor; fleet acceptance and the daily-use default switch remain open. Sway and wlroots are not planned.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
 <details class="q"><summary>Who draws the buttons inside a Wayland application's window: the compositor or the application?</summary><p>The application, using a <a href="glossary/t/toolkit.html">toolkit</a> such as <a href="glossary/g/gtk.html">GTK</a> or <a href="glossary/q/qt.html">Qt</a>. The compositor places the finished surface, combines it with others and routes input. It does not normally draw widget contents.</p></details>
 </section>
