@@ -3,19 +3,25 @@ WHATNOW
 What tam is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-11-28, with W159
+Updated: 2026-11-28, with W160
 
 STATE
 
   Command 0.72.0 and corpus 0.140.1 are ready on dev after W159.
+  W160 corrected stale authority paths in docs/corpus-authoring.md
+  and repaired the component-coverage checker, which had been reading
+  the old product layout and reporting zero components and 93 unknown
+  exemptions. It now sees 253 current components with no gaps; the
+  generated corpus report sees 251 product components with no gaps.
+  Corpus, repository, component-coverage and tooling checks pass.
   W159 expanded the SFNT glossary title and breadcrumb to
   "SFNT (Scalable Font)" and carried the expansion in the summary
   and keywords. W158 added the Desktop > Typography series: a hub,
   fifteen three-level teaching pages, three paths, 107 new and 18
   refined glossary entries,
-  27 bibliography pages and the typography.* skill cells. Corpus, repository,
-  coverage, reader and whatis checks pass. No stage or install action was
-  taken; learner review and packaged acceptance need Fred's word.
+  27 bibliography pages and the typography.* skill cells. No stage or
+  install action was taken; learner review and packaged acceptance need
+  Fred's word.
   Claude's final C17 flags are in libtam 0.15.1 and tam-monitor on dev.
   Fred reports that the running Tamlinux is 0.6.42; that states the
   system in use, not a Test, Run or Release move.
@@ -42,6 +48,10 @@ NEXT
 WAITING FOR FRED
 
   - His choice of which documentation ideas to turn into plans.
+  - Whether to commission a new undefined-terms audit, add expert-level
+    pages or fill the remaining path gaps. The last audit was at
+    corpus 0.89.0; new teaching pages need his direction.
+  - Learner review and packaged acceptance for the current corpus.
   - His development cycle for command 0.72.0 / corpus 0.140.1. Test,
     Run and Release need his exact word. The running Tamlinux is
     0.6.42.
@@ -53,6 +63,14 @@ WATCH OUT
     shared claim when minting TCK IDs.
   - Generated corpus indexes trail page commits by one; commit them
     after the pages, then rerun make corpus.
+  - Component coverage reads `tamlinux/src/...`, not the old root-level
+    `commands/` and `desktop/` paths. When the product layout changes,
+    update the tool, both test fixtures and the exemptions together.
+  - Corpus checks fail on uncovered non-exempt components. Helpers may
+    be exempt with a reason and date; plugins and bindings may not.
+  - `make corpus` regenerates `knowledge/component-coverage.json`; it
+    inventories product components only, while the CLI also adds
+    `tamlinux-tools/src`. Commit both when the tool changes.
   - Interactive pager whatis tests in tests/run.sh use the small
     fixture guide, not the live corpus. Verify new glossary names with
     a separate TAM_KNOWLEDGE_DIR=knowledge PTY check.

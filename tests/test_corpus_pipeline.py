@@ -168,7 +168,7 @@ class CorpusPipeline(unittest.TestCase):
         self.reader.write_text(self.reader.read_text() + "# different reader\n")
         self.assertIn("2 rendered", self.ok("check"))
         product = Path(self.tmp.name) / "product"
-        (product / "commands/new-command").mkdir(parents=True)
+        (product / "src" / "commands" / "new-command").mkdir(parents=True)
         with patch.dict(os.environ, {"TAMLINUX_ROOT": str(product)}):
             self.ok()
         report = json.loads((self.root / "knowledge/component-coverage.json").read_text())

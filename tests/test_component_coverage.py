@@ -28,14 +28,15 @@ class ComponentCoverage(unittest.TestCase):
             self.tam / "tools" / "component-coverage-exemptions.tsv",
             "# id\tkind\treason\tdate\n",
         )
-        write(self.product / "commands" / "tam-demo" / "README", "demo\n")
-        write(self.product / "commands" / "tam-hidden-helper" / "README", "helper\n")
+        write(self.product / "src" / "commands" / "tam-demo" / "README", "demo\n")
+        write(self.product / "src" / "commands" / "tam-hidden-helper" / "README", "helper\n")
         write(
-            self.product / "desktop" / "plugins" / "fred.demo" / "manifest.json",
+            self.product / "src" / "desktop" / "plugins" / "fred.demo" / "manifest.json",
             "{}\n",
         )
         write(
             self.product
+            / "src"
             / "desktop"
             / "session"
             / "hypr"

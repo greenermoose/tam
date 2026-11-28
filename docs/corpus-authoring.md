@@ -58,15 +58,15 @@ to confirm it quickly.
 | Command and corpus versions | `src/version.h` (`TAM_COMMAND_VERSION`); `knowledge/version` | remembered numbers |
 | Make targets, compiler flags | `Makefile` | |
 | Example output | run the command and paste what it prints | output written from memory |
-| Keybindings | `tamlinux` repository: `desktop/session/hypr/tamlinux/bindings/*.lua`; readers can open `tam-menu-keybindings` | the live desktop (personal overrides), Omarchy or Hyprland defaults |
-| `tam-*` commands and their options | `tamlinux` repository: `commands/<name>`; standalone tools in `tamlinux-tools` | |
+| Keybindings | `tamlinux` repository: `keys/keybindings.md` and `src/desktop/session/hypr/tamlinux/bindings/*.lua`; readers can open `tam-menu-keybindings` | the live desktop (personal overrides), Omarchy or Hyprland defaults |
+| `tam-*` commands and their options | `tamlinux` repository: `src/commands/<name>/`; standalone tools in `tamlinux-tools/src/` | the old `commands/<name>/` path |
 | Bootloader, initramfs and rescue-media behavior | The UEFI specification and the relevant bootloader, image-generator or live-media manual; use the product repository for Tamlinux-specific configuration | menu labels, another distribution's defaults |
-| Login, session entry, SDDM | `tamlinux` repository: `desktop/native/integration/`, expected names in `desktop/tests/`; `tamlinux-packages` repository: `docs/sddm-cutover.md`, `docs/session-runtime.md` | |
+| Login, session entry, SDDM | `tamlinux` repository: `src/desktop/session/` and `tests/` (PAM and session expectations); `tamlinux-packages` repository: `docs/session-runtime.md`, `docs/console-startup.md` | the old `desktop/native/integration/` and `docs/sddm-cutover.md` paths |
 | Tamlinux versions, candidate letters, stages | `tamlinux` repository: `VERSIONING.md`, `VERSION` | |
-| Packaging, pins, deployment | `tamlinux-packages` repository: `flake.nix`, `flake.lock`, `nix/`, `docs/deployment.md` | |
+| Packaging, pins, deployment | `tamlinux-packages` repository: `contracts/`, `deliveries/`, `docs/deployment.md`, `docs/README`; pinned Git sources built with `make` and `make install` | Nix, Home Manager, `tam-bundle`, `flake.nix` |
 | Installed package versions | `pacman -Q <package>`; say which system you checked | |
-| Base-system and compositor direction | `tamlinux` repository: `plans/P3-base-operating-system.md` and `plans/P30-theme-system.md`; Hyprland is current, `tam-pane` is the planned own compositor, and Sway/wlroots are not planned | |
-| Which other operating systems Tamlinux watches, their roles, and Tam 2.0 microkernel research | `tamlinux` repository: `docs/plans/operating-system-horizons.md`; always written as research or planned | a project's own claims about Tamlinux, remembered roles |
+| Base-system and compositor direction | `tamlinux` repository: `plans/P03-base-operating-system.md`, `plans/P30-theme-system.md` and `plans/P33-northern-torch.md`; the released desktop is Arch/Hyprland, `tam-pane` is in Northern Torch trials and is the planned replacement, and Sway/wlroots are not planned | the old `P3-base-operating-system.md` path |
+| Which other operating systems Tamlinux watches, their roles, and Tam 2.0 microkernel research | `tamlinux` repository: `plans/P17-operating-system-horizons.md`; always written as research or planned | a project's own claims about Tamlinux, remembered roles |
 | Third-party tool flags | the tool's `--help` or manual page; if the tool is not installed, say it is optional and name its package | |
 | How agents work on Tamlinux | the repository's `AGENTS.md`; `tam-work --help` | |
 
@@ -222,7 +222,8 @@ unclassified/unmapped pages and anatomy warnings. Read it with
 page is a coverage claim, not learner validation or proof of mastery.
 
 `component-coverage.json` maps each product component
-(`tamlinux/commands/*`, `fred.*` plugins, binding `.lua` files, and `tamlinux-tools/src/*` tools) to corpus
+(`tamlinux/src/commands/*`, `tamlinux/src/desktop/plugins/fred.*`, Hyprland
+binding `.lua` files, and `tamlinux-tools/src/*` tools) to corpus
 pages that mention its exact name, or to an exemption in
 `tools/component-coverage-exemptions.tsv`. Read or refresh with
 `python3 tools/report-component-coverage.py` (and `--json` / `--check`).

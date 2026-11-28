@@ -2,10 +2,11 @@
 """Map Tamlinux product components to corpus page mentions (plan 26 W1).
 
 Inventory (sibling product trees, override with TAMLINUX_ROOT / TAMLINUX_TOOLS_ROOT):
-  - tamlinux/commands/<name>/          → kind command
-  - tamlinux/desktop/plugins/fred.*/   → kind plugin
-  - tamlinux/desktop/.../bindings/*.lua → kind bindings (one row per file)
-  - tamlinux-tools/src/<name>/ or *.c  → kind tool
+  - tamlinux/src/commands/<name>/       → kind command
+  - tamlinux/src/desktop/plugins/fred.*/ → kind plugin
+  - tamlinux/src/desktop/session/hypr/tamlinux/bindings/*.lua
+                                        → kind bindings (one row per file)
+  - tamlinux-tools/src/<name>/ or *.c   → kind tool
 
 A component is covered when any knowledge/*.html page contains its id as a
 whole word. Quality of teaching is out of scope; see corpus-style.md.
@@ -78,7 +79,7 @@ def tools_inventory(tools_root: Path) -> list[dict]:
 def inventory(product: Path | None, tools_root: Path | None = None) -> list[dict]:
     rows: list[dict] = []
     if product is not None:
-        commands = product / "commands"
+        commands = product / "src" / "commands"
         if commands.is_dir():
             for path in sorted(commands.iterdir()):
                 if path.is_dir() and not path.name.startswith("."):
@@ -87,7 +88,7 @@ def inventory(product: Path | None, tools_root: Path | None = None) -> list[dict
                         "kind": "command",
                         "source": os.path.relpath(path, product),
                     })
-        plugins = product / "desktop" / "plugins"
+        plugins = product / "src" / "desktop" / "plugins"
         if plugins.is_dir():
             for path in sorted(plugins.glob("fred.*")):
                 if path.is_dir():
@@ -97,7 +98,8 @@ def inventory(product: Path | None, tools_root: Path | None = None) -> list[dict
                         "source": os.path.relpath(path, product),
                     })
         bindings = (
-            product / "desktop" / "session" / "hypr" / "tamlinux" / "bindings"
+            product / "src" / "desktop" / "session" / "hypr" / "tamlinux"
+            / "bindings"
         )
         if bindings.is_dir():
             for path in sorted(bindings.glob("*.lua")):

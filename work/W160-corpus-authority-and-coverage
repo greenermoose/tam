@@ -1,0 +1,60 @@
+W160 CORPUS AUTHORITY AND COVERAGE
+
+Date: 2026-11-28
+AI harness: opencode 2.2.5
+AI model: big-pickle
+Commits: the commit that adds this record
+
+GUIDANCE
+
+  Fred asked, verbatim:
+
+    "Take a look at the knowledge corpus. What’s missing?"
+
+  He then said:
+
+    "Do everything you think is warranted at this point."
+
+DONE
+
+  - Surveyed the corpus without commissioning new work: command 0.72.0,
+    corpus 0.140.1, 1,943 pages, 40 paths and 81 skill cells; no
+    anatomy warnings or open missing-page notes. The last independent
+    undefined-terms audit is still from 2026-11-14 at corpus 0.89.0.
+  - Corrected the authority table in docs/corpus-authoring.md to the
+    live paths: keys/keybindings.md, src/commands, src/desktop/session
+    and tests, contracts/ and deliveries/ with make and make install,
+    plans P03/P17/P33, and session-runtime/console-startup docs.
+    Retired Nix, tam-bundle and old plan paths as authority.
+  - Pointed the component-coverage inventory and its help text at
+    tamlinux/src/commands, tamlinux/src/desktop/plugins and the
+    src/desktop/session/hypr/tamlinux/bindings Lua files. The CLI now
+    sees 253 current components: 199 covered, 54 exempt, no gaps.
+  - Added five helper exemptions found in the live inventory
+    (tam-agent, tam-session-bench, tam-show-done, tam-show-logo,
+    tam-vt-screenshot), removed stale tam-migrate-desktop, and fixed
+    the stale policy note about --check being off.
+  - Updated both test fixtures to the src/ layout and regenerated
+    knowledge/component-coverage.json. The corpus check records 251
+    product components: 197 covered, 54 exempt, no gaps, no unknown
+    exemptions; the CLI's two extra components come from
+    tamlinux-tools, which the corpus report does not inventory.
+  - Left unapproved work alone: no audit, expert-level pages, path
+    gaps or ideas/synthesis.md proposals were started. No version
+    bump, stage move, install, push, tag or release.
+  - Passed make corpus, make corpus-and-test, make check-repo and
+    git diff --check. The fixture-only glossary messages in the unit
+    test output are expected.
+
+FAILED
+
+  - The first make corpus-and-test run failed one pipeline test: its
+    fixture still made commands/new-command instead of
+    src/commands/new-command. Claimed tests/test_corpus_pipeline.py,
+    fixed the path and reran the full suite successfully.
+
+HANDOFF
+
+  - No product direction was needed for these fixes. Await Fred on the
+    audit, expert-level teaching, synthesis ideas and any Test, Run
+    or Release move; see WHATNOW.

@@ -1,7 +1,8 @@
 # Component coverage exemptions (plan 26 W1).
 # Columns: id	kind	reason	date
 # Policy: ballot 1A–6A, 7′B accepted 2026-11-04 — helpers exempt; hub siblings
-# exempt when family already mentioned; plugins/bindings never exempt; --check stays off.
+# exempt when family already mentioned; plugins/bindings never exempt.
+# The check is wired into corpus-check; uncovered non-exempt components fail.
 # id	kind	reason	date
 tam-audio-input-set-default	command	sibling under tam-audio-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-audio-output-set-default	command	sibling under tam-audio-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
@@ -41,7 +42,6 @@ tam-menu-select	command	sibling under tam-menu-*; family already mentioned in co
 tam-menu-share	command	sibling under tam-menu-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-menu-timezone	command	sibling under tam-menu-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-menu-tmux-keybindings	command	sibling under tam-menu-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
-tam-migrate-desktop	command	migration helper; not end-user guide material (ballot 2A)	2026-11-04
 tam-notification-battery	command	sibling under tam-notification-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-notification-time	command	sibling under tam-notification-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-notification-wait	command	sibling under tam-notification-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
@@ -96,3 +96,8 @@ tam-toggle-enabled	command	sibling under tam-toggle-*; family already mentioned 
 tam-toggle-hybrid-gpu	command	sibling under tam-toggle-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-update-firmware	command	sibling under tam-update-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
 tam-update-time	command	sibling under tam-update-*; family already mentioned in corpus (ballot 4A hub)	2026-11-04
+tam-agent	command	agent launcher helper; not end-user guide material	2026-11-28
+tam-session-bench	command	compositor startup benchmark helper; not user guide material	2026-11-28
+tam-show-done	command	menu terminal hold helper; not a user entry point	2026-11-28
+tam-show-logo	command	wordmark banner helper; not a user entry point	2026-11-28
+tam-vt-screenshot	command	console keypress capture helper; not a user entry point	2026-11-28
