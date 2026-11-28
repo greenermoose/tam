@@ -4,9 +4,9 @@
 knowledge system, combining an offline HTML/man/info/Arch-Wiki pager with
 a three-level teaching corpus.
 
-- **Current version:** command `0.72.0` / corpus `0.140.2` (branch `dev`)
+- **Current version:** command `0.72.0` / corpus `0.141.0` (branch `dev`)
 - **Current Command Version:** `0.72.0`.
-- **Current Corpus Version:** `0.140.2`.
+- **Current Corpus Version:** `0.141.0`.
 - **Progress:** 3 of 4 phases done (P1–P3 done on `dev`; P4 deferred on
   Fred's word)
 - **Versioning:** Command (`src/version.h`) and corpus
@@ -17,7 +17,7 @@ a three-level teaching corpus.
 
 | Branch | Command / corpus | Meaning |
 | --- | --- | --- |
-| `dev` | 0.72.0 / 0.140.2 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.14.0, derived CLI-aware search, canonical IDs, expanded curricula including the typography series, the expanded SFNT glossary title, and Northern Torch `tam-pane` trial status in the corpus. |
+| `dev` | 0.72.0 / 0.141.0 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.14.0, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, and Northern Torch `tam-pane` trial status in the corpus. |
 
 ## Phase summary
 
@@ -25,8 +25,8 @@ a three-level teaching corpus.
 | --- | --- | --- | --- | --- |
 | **P1** | 0.1–0.34 / 0.1–0.35 | Native C offline reader, five-part knowledge system, corpus build, pager keys, dev loop | [P1-knowledge-foundation.md](plans/P1-knowledge-foundation.md) | Done |
 | **P2** | 0.35–0.56 / 0.36–0.89 | Three-level pedagogy, sticky lens, folds/quizzes, goal paths, glossary & security curricula | [P2-pedagogy-and-levels.md](plans/P2-pedagogy-and-levels.md) | Done |
-| **P3** | 0.57–0.72 / 0.90–0.140 | Subject library, offline Arch Wiki, interactive sandboxes, derived search, `libtam`/C17, expanded curricula | [P3-subject-library-and-sandboxes.md](plans/P3-subject-library-and-sandboxes.md) | Done (2026-11-28) |
-| **P4** | 0.73+ / 0.141+ | Pending console/Foot candidate review, selected `ideas/synthesis.md` plans, deferred items | [P4-future-horizons.md](plans/P4-future-horizons.md) | Deferred |
+| **P3** | 0.57–0.72 / 0.90–0.141 | Subject library, offline Arch Wiki, interactive sandboxes, derived search, `libtam`/C17, expanded curricula | [P3-subject-library-and-sandboxes.md](plans/P3-subject-library-and-sandboxes.md) | Done (2026-11-28) |
+| **P4** | 0.73+ / 0.142+ | Pending console/Foot candidate review, selected `ideas/synthesis.md` plans, deferred items | [P4-future-horizons.md](plans/P4-future-horizons.md) | Deferred |
 
 ## Decided
 
@@ -67,8 +67,9 @@ a three-level teaching corpus.
 | **0.140.0 corpus** | Desktop > Typography series from the beginning of writing to research practice: formats, kernel fonts, shaping, foundries, printing history, glossary, sources and three paths | Done (2026-11-28) |
 | **0.140.1 corpus** | Expand the SFNT title and breadcrumb to "SFNT (Scalable Font)" and carry the expansion in the summary and keywords | Done (2026-11-28) |
 | **0.140.2 corpus** | State Northern Torch `tam-pane` trial status across the compositor, About, glossary, desktop, hardware and path pages | Done (2026-11-28) |
+| **0.141.0 corpus** | Desktop > Clipboards and copying series: copy/cut/paste/undo across systems, data types, memory ownership, rings and history, glossary terms, sources and the Clipboard fluency path | Done (2026-11-28) |
 
-### Phase P4: Future horizons (0.73+ / 0.141+) — [P4-future-horizons.md](plans/P4-future-horizons.md)
+### Phase P4: Future horizons (0.73+ / 0.142+) — [P4-future-horizons.md](plans/P4-future-horizons.md)
 
 | Version | Milestone | Status |
 | --- | --- | --- |

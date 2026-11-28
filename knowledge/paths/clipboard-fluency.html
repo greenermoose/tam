@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head>
+<title>Clipboard fluency</title>
+<meta name="kind" content="path">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert, windowing.learner">
+<meta name="topic" content="clipboard-fluency">
+<meta name="summary" content="Follow copying from everyday keys and mouse gestures through data formats and memory ownership to clipboard rings and diagnosis.">
+<meta name="keywords" content="path, clipboard, copy, paste, cut, undo, clipboard ring, X11, Wayland">
+<meta name="level" content="novice">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="path-category" content="start-here">
+<meta name="path-order" content="8">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / Clipboard fluency</p></nav>
+
+<p>This path follows a piece of copied text from a keystroke to the program that holds it, and then into the ring that remembers older copies. It begins with what a person sees and ends with the reason a paste can fail.</p>
+
+<p><strong>Outcome:</strong> You can copy, cut, paste and undo on the main desktop systems, explain what data formats travel, describe who owns the bytes in memory, and use a clipboard ring to recover an older item.</p>
+
+<p><strong>Prerequisites:</strong> none beyond reading</p>
+
+<p><strong>Time:</strong> About 40 minutes, including checkpoints and the capstone.</p>
+
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+
+<h2>Stage 1: Make a copy</h2>
+<ol>
+<li><a href="desktop/clipboards/copy-and-paste.html?level=2">Copy, cut, paste and undo across systems</a> &mdash; name the copy, paste, cut and undo chords for your system and choose the right mouse gesture.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why do Linux terminal applications often use Ctrl + Shift + C instead of Ctrl + C to copy?</i></summary><p>Because a terminal reserves <code>Ctrl + C</code> for interrupting the running program. The terminal emulator interprets the longer chord itself. Reread <a href="desktop/clipboards/copy-and-paste.html?level=1">Copy, cut, paste and undo across systems</a>.</p><p><strong>Expected sandbox state:</strong> The sample clipboard history opens with its fixed teaching entries; no real clipboard is read or changed.</p></details>
+</section>
+
+<h2>Stage 2: Choose what travels</h2>
+<ol>
+<li><a href="desktop/clipboards/data-types.html?level=2">What can be copied</a> &mdash; predict whether a paste will keep styling, become plain text, or bring a file or picture.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>You copy a web link and paste it into a plain-text editor. Why do you lose the clickable underline?</i></summary><p>The editor asks the source for a plain-text format, so styled HTML is not used. The characters arrive, but the formatting does not. Reread <a href="desktop/clipboards/data-types.html?level=1">What can be copied</a>.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 3: Find the owner</h2>
+<ol>
+<li><a href="desktop/clipboards/in-memory.html?level=2">How the clipboard works in memory</a> &mdash; trace a paste request to the application that supplied the bytes.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>You copy from a program, close it, and the paste fails. Which layer is responsible?</i></summary><p>On X11 the closed program may still have been the selection owner and no longer answers requests. A clipboard manager that eagerly stored the data would have kept it. Reread <a href="desktop/clipboards/in-memory.html?level=1">How the clipboard works in memory</a>.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 4: Go back one copy</h2>
+<ol>
+<li><a href="desktop/clipboards/rings-and-history.html?level=2">Clipboard rings and history</a> &mdash; walk a three-slot ring and recover an item that is no longer the newest.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why does a ring eventually lose an old item instead of growing forever?</i></summary><p>It has a fixed number of slots. A new copy overwrites the oldest slot, which bounds the memory used. Reread <a href="desktop/clipboards/rings-and-history.html?level=1">Clipboard rings and history</a>.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Capstone</h2>
+<p>Copy two short lines of text and one picture, then close the program you copied from. Paste the newest line, open the clipboard history, find the older line and paste it instead. Explain which store supplied each paste and whether undo can recover the clipboard itself.</p>
+<details class="solution">
+<p>Open the clipboard manager with <code>Meta + Ctrl + V</code>, type part of the older line to filter the list, select it and press <code>Return</code>. The newest paste came from the current clipboard selection; the older one came from the manager's saved history. Undo reverses edits in the destination document; it does not restore clipboard items. If the source program exited before a manager stored the data, that item is gone and must be copied again.</p>
+</details>
+
+<h2>Next paths</h2>
+<ul>
+<li><a href="paths/everyday-desktop.html">Everyday desktop tasks</a> &mdash; place clipboard work alongside capture, sound and display tasks.</li>
+<li><a href="paths/session-and-desktop.html">Session and desktop</a> &mdash; follow input from the keyboard through the compositor to the focused window.</li>
+</ul>
+</body></html>

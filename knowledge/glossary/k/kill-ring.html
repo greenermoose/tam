@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Kill ring</title>
+<meta name="topic" content="glossary-kill-ring">
+<meta name="summary" content="Kill ring: A bounded ring of recently killed text in Emacs and readline, replayed by yanking.">
+<meta name="keywords" content="glossary-kill-ring, kill, yank, Emacs, readline, ring">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/k/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/k/index.html">Terms beginning with K</a> / Kill ring</p></nav>
+
+<p>A kill ring is a bounded list of recently removed text in Emacs and GNU Readline, kept so that it can be put back.</p>
+<section data-level="novice"><p>When you remove text in Emacs, it does not simply vanish. It goes into a small ring of recent removals, so you can put back not only the last piece but an earlier one too.</p></section>
+<section data-level="learner"><p>In Emacs, <code>C + w</code> kills the region and <code>C + k</code> kills a line. <code>C + y</code> yanks the newest entry; pressing <code>M + y</code> immediately afterwards replaces that insertion with the next older entry. In a Readline shell, <code>Ctrl + K</code> and <code>Ctrl + U</code> kill text and <code>Ctrl + Y</code> yanks it, with <code>Alt + Y</code> rotating older entries.</p><details class="q"><summary><i>How is a kill ring different from undo?</i></summary><p>Undo reverses edits in one document. A kill ring stores removed text across documents and can be replayed somewhere else, even much later.</p></details></section>
+<section data-level="expert"><p>Emacs keeps the ring in a list whose maximum length is set by <code>kill-ring-max</code>; when it is full, adding a kill discards the oldest entry. Consecutive kills are concatenated into one ring entry, and yank-pop rotates the insertion in place rather than appending a second copy. Readline implements a separate kill ring for the current line editor. Neither is the system <a href="glossary/c/clipboard.html">clipboard</a>, though a graphical Emacs also exchanges selections with it.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/clipboards/rings-and-history.html">Clipboard rings and history</a></li><li><a href="glossary/c/clipboard-ring.html">Clipboard ring</a></li><li><a href="bibliography/gnu-emacs.html">GNU Emacs manuals</a></li></ul>
+</body></html>

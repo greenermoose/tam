@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Clipboard ring</title>
+<meta name="topic" content="glossary-clipboard-ring">
+<meta name="summary" content="Clipboard ring: A bounded set of recent copied items that you can cycle through oldest and newest.">
+<meta name="keywords" content="glossary-clipboard-ring, clipboard ring, ring, cycle, history, yank">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Clipboard ring</p></nav>
+
+<p>A clipboard ring is a small, fixed collection of recently copied items that you can step back through instead of losing all but the newest.</p>
+<section data-level="novice"><p>Think of several sticky notes in a circle. Copying adds a note at the front. When the circle is full, the oldest note falls off. A cycle key lets you look at the note before the newest one, then the one before that.</p></section>
+<section data-level="learner"><p>A ring has two useful ideas: a limited number of slots and a current position. On Tamlinux, <code>Meta + Ctrl + V</code> opens a list of up to 300 items and Up or Down moves the chosen row. In tam-clam, <code>Alt + V</code> cycles to an older item immediately after a paste. Emacs uses <code>M + y</code> after <code>C + y</code> to walk its <a href="glossary/k/kill-ring.html">kill ring</a>.</p><details class="q"><summary><i>Why does a ring not keep every item you have ever copied?</i></summary><p>Because it has a fixed number of slots. Once all slots are used, a new copy replaces the oldest entry, which bounds the memory it uses.</p></details></section>
+<section data-level="expert"><p>The classic implementation is a circular buffer: an array of N entries plus an index for the newest entry. Writing advances the index modulo N and overwrites the oldest slot. Cycling moves backwards from the newest until either the reader stops or the wrap boundary is reached. A history picker can present the same model with a newest-first list and a moving selection; the user-visible ring is the cycling behaviour, not necessarily the storage layout.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/clipboards/rings-and-history.html">Clipboard rings and history</a></li><li><a href="glossary/k/kill-ring.html">Kill ring</a></li><li><a href="glossary/c/clipboard-manager.html">Clipboard manager</a></li></ul>
+</body></html>

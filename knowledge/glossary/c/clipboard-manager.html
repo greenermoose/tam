@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Clipboard manager</title>
+<meta name="topic" content="glossary-clipboard-manager">
+<meta name="summary" content="Clipboard manager: A helper that preserves clipboard data and offers earlier items for reuse.">
+<meta name="keywords" content="glossary-clipboard-manager, clipboard manager, history, persistence, owner">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Clipboard manager</p></nav>
+
+<p>A clipboard manager is a helper that keeps copied material after the source application closes and lets you choose older items again.</p>
+<section data-level="novice"><p>Without a manager, the clipboard often forgets an item when the program you copied it from closes. A manager keeps a small history, so you can copy a sentence, copy something else, and still find the sentence later.</p></section>
+<section data-level="learner"><p>On Tamlinux the clipboard service keeps up to 300 text and image items, newest first, and <code>Meta + Ctrl + V</code> opens the searchable list. Windows offers clipboard history with <code>Win + V</code>. macOS has no built-in history; people add a third-party manager. Managers usually skip data that an application marks as sensitive, such as a password.</p><details class="q"><summary><i>Why might a copied password be missing from a clipboard history?</i></summary><p>The password manager marks the offered types as sensitive. A manager that respects that marker deliberately leaves the value out of its saved history.</p></details></section>
+<section data-level="expert"><p>On X11 a manager follows the freedesktop clipboard-manager convention: it claims the selection, requests the current content from the previous owner in every advertised target, stores a serialised copy, and re-offers it after the source exits. On Wayland a manager needs a privileged data-control protocol because core <code>wl_data_device</code> only lets the focused client read. Eager copying improves persistence but increases exposure of secrets held in memory.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a></li><li><a href="desktop/clipboards/rings-and-history.html">Clipboard rings and history</a></li><li><a href="glossary/c/clipboard-ring.html">Clipboard ring</a></li></ul>
+</body></html>

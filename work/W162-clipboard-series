@@ -1,0 +1,62 @@
+W162 CLIPBOARDS AND COPYING SERIES
+
+Date: 2026-11-28
+AI harness: opencode 2.2.5
+AI model: big-pickle
+Commits: the commit that adds this record
+
+GUIDANCE
+
+  Fred: "Add a full discussion of clipboards (ways to copy and paste
+  text) in various operating systems and applications. The goal is to
+  enable a person with no prior experience to gain the knowledge of
+  the world's top-most experts on how clipboards actually work in
+  terms of computer memory and human user interface. Be sure to
+  explain which mouse and keybindings are used in different systems
+  for copy, paste, cut, and undo. Also explain what data types can be
+  copied and pasted. Make sure the mental model for a clipboard ring
+  is well explained."
+
+  He chose a new corpus series, broad coverage of major systems and
+  applications, and a guided path with new glossary entries. He then
+  said: "Make it so."
+
+DONE
+
+  - Added Desktop > Clipboards and copying: a hub and four three-level
+    teaching pages (copy-and-paste, data-types, in-memory,
+    rings-and-history). The ring page walks a three-slot circular
+    buffer and separates rings from undo and from picker lists.
+  - Added the Clipboard fluency goal path (start-here, order 8, four
+    stages, 40 minutes) with checkpoints and a capstone.
+  - Added nine glossary entries: copy, cut, paste, undo, selection,
+    primary selection, clipboard manager, clipboard ring, kill ring.
+  - Added three bibliography pages (ICCCM, freedesktop clipboard
+    manager spec, xterm control sequences) and filed them in the
+    bibliography index by author, title, subject and level.
+  - Cross-linked the desktop hub, everyday tasks hub, clipboard task
+    page and the clipboard glossary entry.
+  - Corpus 0.141.0: bumped knowledge/version and the ROADMAP header,
+    dev row and delivered history. P3 corpus range now ends at 0.141;
+    P4 starts at 0.142.
+  - Checked Tamlinux facts against bindings/clipboard.lua, the
+    clipboard service QML and capture script, and tam-clam's
+    keys/keybindings.md for the Alt + V cycle binding.
+  - Checks passed: make corpus, make corpus-and-test, check-repo.py
+    and a TAM_KNOWLEDGE_DIR=knowledge build/tam show --pipe read of
+    all six new pages. Anatomy warnings are zero.
+
+FAILED
+
+  - The first make corpus rejected systems.learner as an unknown skill
+    ID. Replaced it with processes.expert, which fits process
+    lifetime and resource costs.
+  - The build then reported three learner sections missing a Try it
+    exercise. Added one to each of the three later teaching pages.
+
+HANDOFF
+
+  - The series is on dev with no install or stage move. Learner review
+    and packaged acceptance need Fred's word. Generated indexes trail
+    the page commit by one; commit them in a follow-up and rerun
+    make corpus.

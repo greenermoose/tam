@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Selection (clipboard)</title>
+<meta name="topic" content="glossary-selection">
+<meta name="summary" content="Selection: A named, owner-held transfer arrangement used by X11 to share clipboard data.">
+<meta name="keywords" content="glossary-selection, selection, X11, ICCCM, owner, target">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/s/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/s/index.html">Terms beginning with S</a> / Selection (clipboard)</p></nav>
+
+<p>In X11, a selection is a named channel whose data is held by an application, rather than a block of bytes stored by the display server.</p>
+<section data-level="novice"><p>Instead of one clipboard box owned by the system, X11 has several named channels. An application that copies something holds a channel and answers questions about its contents. Another application asks that owner for the data when it wants to paste.</p></section>
+<section data-level="learner"><p>The standard names are <code>PRIMARY</code>, used for mouse selection, <code>SECONDARY</code>, rarely used, and <code>CLIPBOARD</code>, used by copy and paste keys. Because the source application holds the data, closing it can make a paste fail. A <a href="glossary/c/clipboard-manager.html">clipboard manager</a> prevents this by taking ownership and storing the content itself.</p><details class="q"><summary><i>Why can copying a large picture in one application make the copy slow or the paste fail later?</i></summary><p>The owner may need to prepare the data on demand. If it exits before the paste request arrives, there is no one left to answer, unless a manager has already stored the content.</p></details></section>
+<section data-level="expert"><p>ICCCM defines the request and reply protocol. A client calls <code>SetSelectionOwner</code> on a window it owns, and requesting clients send <code>ConvertSelection</code>. The owner receives a <code>SelectionRequest</code> and writes the requested target into a property with <code>SelectionNotify</code>. <code>TARGETS</code> lists available formats, <code>MULTIPLE</code> batches requests, and <code>INCR</code> streams payloads too large for a single property write.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/clipboards/in-memory.html">How the clipboard works in memory</a></li><li><a href="glossary/p/primary-selection.html">Primary selection</a></li><li><a href="glossary/x/x11.html">X11</a></li></ul>
+</body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Paste</title>
+<meta name="topic" content="glossary-paste">
+<meta name="summary" content="Paste: Insert the current clipboard contents into a document or input field.">
+<meta name="keywords" content="glossary-paste, paste, insert, clipboard, middle click">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / Paste</p></nav>
+
+<p>To paste is to insert whatever is currently on the <a href="glossary/c/clipboard.html">clipboard</a> into the window that has focus.</p>
+<section data-level="novice"><p>Paste finishes the journey that copy or cut began. Select a spot with the mouse or keyboard, press the paste keys, and the copied material appears there. Pasting does not empty the clipboard, so you can paste the same thing many times.</p></section>
+<section data-level="learner"><p>The usual keys are <code>Ctrl + V</code> on Windows and Linux and <code>Cmd + V</code> on macOS. On X11 you can also paste the <a href="glossary/p/primary-selection.html">primary selection</a> by clicking the middle mouse button over the text you want to replace. In terminals, <code>Ctrl + Shift + V</code> or <code>Shift + Insert</code> are common. A terminal in <a href="glossary/b/bracketed-paste.html">bracketed paste</a> mode holds a multi-line paste for review instead of running each line immediately.</p><details class="q"><summary><i>Why does paste sometimes insert plain words and sometimes keep bold, links and colours?</i></summary><p>The receiving application chooses which offered format it wants. A plain-text field asks for text; a word processor can ask for a richer format.</p></details></section>
+<section data-level="expert"><p>Paste is a request to the selection owner, not a read from a fixed address. On X11 the client converts the selection into a chosen target and may stream large transfers with <code>INCR</code>. On Wayland the client receives a file descriptor with <code>wl_data_offer.receive</code>. The resulting bytes are interpreted by the destination, which can refuse, transform or sanitise them.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/clipboards/copy-and-paste.html">Copy, cut, paste and undo across systems</a></li><li><a href="desktop/clipboards/data-types.html">What can be copied</a></li><li><a href="glossary/c/copy.html">Copy</a></li></ul>
+</body></html>

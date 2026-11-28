@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head>
+<title>Clipboard rings and history</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert">
+<meta name="topic" content="clipboard-rings-and-history">
+<meta name="summary" content="How a fixed-size clipboard ring holds recent copies, how cycling reaches older items, and how rings differ from undo and history lists.">
+<meta name="keywords" content="clipboard ring, kill ring, clipboard history, circular buffer, cycle, yank, yank-pop, Vim registers, readline, undo">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/clipboards/index.html">
+<meta name="paths" content="clipboard-fluency:4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/clipboards/index.html">Clipboards and copying</a> / Clipboard rings and history</p></nav>
+
+<p>The ordinary clipboard holds only the newest copy. A clipboard ring or history keeps earlier ones as well, so you can paste something you copied a few steps ago. This page builds the idea from a circle of slots and explains how editors, shells and Tamlinux put it to work.</p>
+
+<section data-level="novice">
+<h2>What this is</h2>
+<p>A <a href="glossary/c/clipboard-ring.html">clipboard ring</a> is a small, fixed collection of recently copied or cut items. Instead of forgetting everything except the newest copy, a ring keeps several. You can step back through them and choose an older one.</p>
+<h3>Why it matters</h3>
+<p>You copy a sentence, then copy something else, and suddenly the sentence you wanted is gone from the clipboard. With a ring, the sentence is still there. You open the history or press a cycle key and choose it again.</p>
+<h3>How to think about it</h3>
+<p>Imagine five numbered sticky notes arranged in a circle, with an arrow pointing to the newest one. Every time you copy, you write a new note and move the arrow to it. When all five places are taken, the new note goes on top of the oldest one. To find an older copy, you follow the circle backwards from the arrow.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/clipboard-ring.html">Clipboard ring</a></dt><dd>A bounded set of recent copies you can cycle through.</dd>
+<dt><a href="glossary/k/kill-ring.html">Kill ring</a></dt><dd>The name Emacs and shells give to their ring of removed text.</dd>
+<dt><a href="glossary/c/clipboard-manager.html">Clipboard manager</a></dt><dd>A helper that stores copies and offers them for reuse.</dd>
+<dt><a href="glossary/u/undo.html">Undo</a></dt><dd>A step backwards through edits in one document, separate from the clipboard.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Walk a three-slot ring</h2>
+<p><strong>Goal:</strong> you will be able to follow a new copy into a ring, predict which item falls out, and step back to an older item.</p>
+<p><strong>Learning path:</strong> <a href="paths/clipboard-fluency.html?level=2">Start at the beginning</a> or <a href="desktop/clipboards/in-memory.html?level=2">go back to how memory works</a>.</p>
+
+<h3>A ring with three slots</h3>
+<p>Read the table from top to bottom. The arrow marks the newest item. When a copy arrives and all slots are full, the oldest item is replaced.</p>
+<table>
+<tr><th>Action</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th><th>Newest</th></tr>
+<tr><td>Start</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>none</td></tr>
+<tr><td>Copy "alpha"</td><td>alpha</td><td>&mdash;</td><td>&mdash;</td><td>alpha</td></tr>
+<tr><td>Copy "beta"</td><td>alpha</td><td>beta</td><td>&mdash;</td><td>beta</td></tr>
+<tr><td>Copy "gamma"</td><td>alpha</td><td>beta</td><td>gamma</td><td>gamma</td></tr>
+<tr><td>Copy "delta"</td><td>delta</td><td>beta</td><td>gamma</td><td>delta</td></tr>
+<tr><td>Copy "epsilon"</td><td>delta</td><td>epsilon</td><td>gamma</td><td>epsilon</td></tr>
+</table>
+<p>After "epsilon", the order from newest to oldest is epsilon, delta, gamma. Alpha and beta have fallen off the ring. Nothing grows without limit: every new copy overwrites one old slot.</p>
+
+<h3>Cycling versus choosing from a list</h3>
+<p>There are two common ways to reach an older copy:</p>
+<ul>
+<li><strong>Cycle:</strong> paste, then press a second key to replace what you just pasted with the next older item. Press again to go older still. In Emacs this is <code>C + y</code> then <code>M + y</code>; in a Readline shell it is <code>Ctrl + Y</code> then <code>Alt + Y</code>. In tam-clam, <code>Alt + V</code> cycles to an older entry right after a paste.</li>
+<li><strong>Choose from a list:</strong> open a history picker, filter it by typing, select a row and paste it. This is a newest-first list rather than a ring: the selection moves down the list and stops at the end.</li>
+</ul>
+
+<h3>Worked example: open the history</h3>
+<tam-sandbox title="Try it: Open the clipboard history"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Open the clipboard history">
+  <tam-cmd match="tam-shell clipboard toggle" goal="true">
+    <out>Sample: clipboard history opened, newest item first</out>
+  </tam-cmd>
+  <tam-init>Try: tam-shell clipboard toggle</tam-init>
+  <tam-hint after="1">Type part of an earlier item to filter the list.</tam-hint>
+  <tam-hint after="2">Choosing a row makes that item the current clipboard.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not read your system clipboard. On Tamlinux the real shortcut is <code>Meta + Ctrl + V</code>, which runs this command.</p>
+<h3>What just happened</h3>
+<ol>
+<li>The service displayed its saved items, newest first, up to 300 of them.</li>
+<li>Filtering narrows the list without changing the clipboard.</li>
+<li>Choosing a row asks the service to offer that item again, making it the current clipboard.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Copy three short words in order: apple, then berry, then cherry. Open the clipboard history with <code>Meta + Ctrl + V</code> and confirm that cherry is first and apple is last. Choose apple and paste it. Now copy a fourth word and check where apple sits in the list.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The item I want is not in the list</dt><dd>The ring is full and newer copies pushed it out. Copy it again at the source.</dd>
+<dt>Cycling does nothing</dt><dd>Most cycle keys must be pressed immediately after a paste. Paste again, then press the cycle key.</dd>
+<dt>Undo did not bring back my old copy</dt><dd>Undo belongs to the document. Open the clipboard history or use a ring command for clipboard items.</dd>
+</dl>
+<aside class="tamlinux"><p>Tamlinux keeps up to 300 text and image items, skips copies marked sensitive, and opens the searchable list with <code>Meta + Ctrl + V</code>. The shell command behind the shortcut is <code>tam-shell clipboard toggle</code>.</p></aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>In a three-slot ring holding gamma, beta and alpha from newest to oldest, you copy delta. Which item is lost?</i></summary><p>Alpha, the oldest. The new copy takes the oldest slot, leaving delta, gamma and beta.</p></details>
+<details class="q"><summary><i>Why can an editor ring hold text that is no longer on the system clipboard?</i></summary><p>The ring belongs to the editor and stores removed text itself. The system clipboard holds only the current item, so a newer copy elsewhere does not erase the editor's ring.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: ring behaviour by system</h2>
+<table>
+<tr><th>System</th><th>Ring or history</th><th>Newest item</th><th>Cycle to older</th></tr>
+<tr><td>Emacs</td><td>Kill ring, maximum set by <code>kill-ring-max</code></td><td>Yank with <code>C + y</code></td><td><code>M + y</code> (yank-pop) immediately after a yank</td></tr>
+<tr><td>Vim</td><td>Unnamed register <code>"</code> and numbered registers <code>0</code> to <code>9</code></td><td>Yank or delete into a register; <code>p</code> / <code>P</code> put it</td><td>Name the register explicitly, e.g. <code>"1p</code></td></tr>
+<tr><td>Readline shells</td><td>Kill ring for the current line editor</td><td><code>Ctrl + Y</code> yanks the last kill</td><td><code>Alt + Y</code> rotates older kills</td></tr>
+<tr><td>Tamlinux shell</td><td>History of up to 300 text and image items</td><td><code>Meta + V</code> pastes the current clipboard</td><td><code>Meta + Ctrl + V</code> picker; in tam-clam <code>Alt + V</code> cycles after a paste</td></tr>
+<tr><td>Windows</td><td>Clipboard history, optional cloud sync</td><td><code>Ctrl + V</code></td><td><code>Win + V</code> opens the history</td></tr>
+<tr><td>macOS</td><td>No built-in history</td><td><code>Cmd + V</code></td><td>A third-party clipboard manager supplies a ring or picker</td></tr>
+</table>
+
+<h3>How it works: the circular buffer</h3>
+<p>The classic implementation is an array of N slots plus a head index. To add an item, write it at the head and advance the head with <code>head = (head + 1) mod N</code>. After N writes every slot is used, and the next write overwrites the slot the head points at, which is the oldest. The newest item is at <code>(head - 1) mod N</code>. Cycling walks backwards from there, subtracting one modulo N until the reader stops.</p>
+<p>This gives constant-time insertion and a fixed memory bound, which is why rings are common in editors and shells. A history picker uses the same bounded list but presents it newest-first and moves a selection through rows; it usually does not wrap from the oldest row back to the newest. The user-visible ring is the cycling behaviour, not necessarily the storage layout.</p>
+<p>Emacs concatenates consecutive kills into a single ring entry, so a sequence of deletions can be yanked back as one block. Vim separates registers by intent: register <code>0</code> holds the last yank, numbered registers <code>1</code> to <code>9</code> hold recent deletions, and <code>"*</code> and <code>"+</code> access the system selection on graphical builds. A Readline ring lives only for the current line editor session and does not exchange with the desktop clipboard.</p>
+
+<h3>A ring is not an undo history</h3>
+<p>Undo reverses edits within one document, usually through a stack or a branching tree of operations and their inverses. A ring stores data that was copied or removed, can be used across documents, and often survives a document being closed. Undoing a paste removes the inserted text from the document; it does not rewind the clipboard or the ring. Recovering an older copied item is a clipboard operation, not a document operation.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Wrapping can surprise a reader: after the oldest slot, a cyclic ring returns to the newest. A finite list picker stops instead.</li>
+<li>Consecutive-kill grouping means one ring entry may hold several edits. Yanking it back restores them together.</li>
+<li>A manager that stores images and rich text uses far more memory per slot than plain text, so a 300-item limit is a bound on entries, not on bytes.</li>
+<li>Sensitive data must not enter a ring. Tamlinux skips copies flagged as sensitive; an editor ring that ignores such hints can retain a secret long after the source window closed.</li>
+<li>Persistence is a separate choice. Some managers write the ring to disk, so old copies survive a logout; others keep it only in memory.</li>
+</ul>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does pressing a cycle key twice after one paste reach two different older items instead of pasting two copies?</i></summary><p>The cycle command replaces the insertion made by the preceding paste with the next ring entry. Repeated presses rotate the same insertion in place, so the document gains one item while the ring position moves backwards.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="gnu-emacs"><a href="bibliography/gnu-emacs.html">GNU Emacs manuals</a></cite> for the kill ring, <cite data-ref="vim"><a href="bibliography/vim.html">Vim documentation</a></cite> for registers, <cite data-ref="bash"><a href="bibliography/bash.html">GNU Bash manual</a></cite> for Readline, <cite data-ref="clipboard-manager-spec"><a href="bibliography/clipboard-manager-spec.html">Clipboard Manager specification</a></cite> for X11 managers, <cite data-ref="windows-docs"><a href="bibliography/windows-docs.html">Windows app documentation</a></cite> and <cite data-ref="apple-docs"><a href="bibliography/apple-docs.html">Apple platform documentation</a></cite> for platform histories.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a> &mdash; the Tamlinux history task page.</li>
+<li><a href="paths/clipboard-fluency.html">Clipboard fluency</a> &mdash; revisit the path from the start.</li>
+</ul>
+</body></html>

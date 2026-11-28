@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Primary selection</title>
+<meta name="topic" content="glossary-primary-selection">
+<meta name="summary" content="Primary selection: X11's mouse-driven selection, pasted with the middle mouse button.">
+<meta name="keywords" content="glossary-primary-selection, primary, selection, middle click, X11">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / Primary selection</p></nav>
+
+<p>The primary selection is the X11 <a href="glossary/s/selection.html">selection</a> that many programs fill as soon as you highlight text with the mouse.</p>
+<section data-level="novice"><p>On many Linux desktops you can highlight a word, click the middle mouse button somewhere else, and the word appears there. No copy key is needed. Middle-click pastes the highlighted text, not necessarily the last thing you copied with a key.</p></section>
+<section data-level="learner"><p>Selecting text in an X11 application usually claims <code>PRIMARY</code>. Pressing <code>Ctrl + C</code> claims <code>CLIPBOARD</code> as well, so the two selections can hold different data. Clicking the middle button pastes from <code>PRIMARY</code>; <code>Ctrl + V</code> pastes from <code>CLIPBOARD</code>. Core Wayland has no equivalent primary selection, so middle-click pasting depends on the compositor and toolkit.</p><details class="q"><summary><i>You copy a sentence, then highlight a different word, then middle-click. Which text is pasted?</i></summary><p>The highlighted word, because middle-click asks for <code>PRIMARY</code> while <code>Ctrl + V</code> would ask for <code>CLIPBOARD</code>.</p></details></section>
+<section data-level="expert"><p>The convention is documented in the X11 inter-client conventions and the freedesktop clipboard specification. Ownership is held by a client window and can change on a drag or a new highlight. Applications may refuse to claim <code>PRIMARY</code> when a selection is made by keyboard, and secure toolkits may require a user gesture before serving it.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/clipboards/copy-and-paste.html">Copy, cut, paste and undo across systems</a></li><li><a href="glossary/s/selection.html">Selection (clipboard)</a></li><li><a href="glossary/x/x11.html">X11</a></li></ul>
+</body></html>

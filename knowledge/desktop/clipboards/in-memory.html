@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html><head>
+<title>How the clipboard works in memory</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert, processes.expert">
+<meta name="topic" content="clipboard-in-memory">
+<meta name="summary" content="Who owns clipboard bytes in memory, lazy and eager transfer, and how X11, Wayland, Windows and macOS keep a copy alive.">
+<meta name="keywords" content="clipboard, memory, selection owner, lazy transfer, eager copy, X11, INCR, Wayland, data control, pasteboard server, persistence">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/clipboards/index.html">
+<meta name="paths" content="clipboard-fluency:3">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/clipboards/index.html">Clipboards and copying</a> / How the clipboard works in memory</p></nav>
+
+<p>The clipboard is not always a box of bytes sitting in the operating system. On many desktops the program you copied from keeps the data in its own memory and answers requests from other programs. This page explains who holds the data, when it is produced, and why closing the source can make a paste fail.</p>
+
+<section data-level="novice">
+<h2>What this is</h2>
+<p>When you copy something, it does not always move into a system-owned box. Often the program you copied from keeps the data and promises to hand it over if another program asks. The clipboard is an arrangement between programs, not necessarily a place where the data is stored.</p>
+<h3>Why it matters</h3>
+<p>This explains a puzzle you may have seen: you copy text from a program, close that program, and the paste no longer works. The program that was holding the data has gone, so there is no one left to answer the request.</p>
+<h3>How to think about it</h3>
+<p>Think of a shop that offers a catalogue instead of a warehouse. The item stays in the shop until someone orders it. If the shop closes before the order arrives, the item cannot be delivered. A clipboard manager is like a second shop that buys a copy early and keeps it open.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/clipboard.html">Clipboard</a></dt><dd>The arrangement that lets one program hand data to another.</dd>
+<dt>Owner</dt><dd>The program currently responsible for supplying the clipboard's contents.</dd>
+<dt><a href="glossary/c/clipboard-manager.html">Clipboard manager</a></dt><dd>A helper that stores copied data so it survives the source program closing.</dd>
+<dt>Memory</dt><dd>The working storage a running program uses while it is open.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Find out who supplies a paste</h2>
+<p><strong>Goal:</strong> you will be able to explain why a paste can depend on a program that is still running, and how a clipboard manager changes that.</p>
+<p><strong>Learning path:</strong> <a href="paths/clipboard-fluency.html?level=2">Start at the beginning</a> or <a href="desktop/clipboards/data-types.html?level=2">go back to data types</a>.</p>
+
+<h3>Two ways to hold a copy</h3>
+<table>
+<tr><th>Approach</th><th>What happens at copy time</th><th>What happens at paste time</th><th>If the source closes</th></tr>
+<tr><td>Lazy transfer</td><td>The source keeps the data in its own memory and advertises what it can offer.</td><td>The destination asks; the source produces and sends the bytes.</td><td>The paste can fail because the owner is gone.</td></tr>
+<tr><td>Eager transfer</td><td>A manager asks for the data immediately and stores its own copy.</td><td>The destination reads from the manager, which becomes the owner.</td><td>The data survives because the manager still holds it.</td></tr>
+</table>
+
+<h3>Worked example: ask for the current text</h3>
+<tam-sandbox title="Try it: Request the current clipboard text"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Request the current clipboard text">
+  <tam-cmd match="wl-paste -t text/plain" goal="true">
+    <out>Sample: the current owner supplied this text on request</out>
+  </tam-cmd>
+  <tam-init>Try: wl-paste -t text/plain</tam-init>
+  <tam-hint after="1">The paste command asks the current owner for a named format.</tam-hint>
+  <tam-hint after="2">Nothing is stored by the paste command itself; the owner answers it.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not read your system clipboard. <code>wl-paste</code> is a real Wayland command; the equivalent on X11 is <code>xclip -selection clipboard -o</code>.</p>
+<h3>What just happened</h3>
+<ol>
+<li>The paste command asked the display system who owns the current clipboard.</li>
+<li>The display system passed the request to that owner.</li>
+<li>The owner produced the bytes and sent them back; no central clipboard copy was required.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Open a scratch note and copy a line from a document. Close the document, then paste into the note. Repeat with a second line, but this time open the clipboard history before pasting. Compare the two results: without a stored copy the paste may fail, while the history item remains available.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The paste is empty after the source closed</dt><dd>The source was the owner and used lazy transfer. Copy again, or use a clipboard manager that stores items eagerly.</dd>
+<dt>A large image pastes only partly</dt><dd>The transfer may have been streamed in pieces and interrupted. Copy again and keep the source open until the paste completes.</dd>
+<dt>The clipboard holds something unexpected</dt><dd>Another program took ownership by copying something newer. Only one item is the current clipboard, though a history can keep older ones.</dd>
+</dl>
+<aside class="tamlinux"><p>On Tamlinux, the clipboard service saves text and image items into a history of up to 300 entries. When you open it with <code>Meta + Ctrl + V</code> and choose an older item, the service becomes the owner and offers that item again.</p></aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why can closing the program you copied from break a later paste?</i></summary><p>On a lazy-transfer desktop the source program owns the clipboard data in its own memory. When it exits, it can no longer answer paste requests, so the data is lost unless a clipboard manager stored a copy earlier.</p></details>
+<details class="q"><summary><i>What does a clipboard manager do that changes this?</i></summary><p>It asks for the data at copy time, stores its own copy, and takes ownership of the selection. Later pastes are answered by the manager, so the original source no longer needs to be running.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: ownership by platform</h2>
+<table>
+<tr><th>Platform</th><th>Where the data lives</th><th>Transfer model</th></tr>
+<tr><td>X11</td><td>In the memory of the client that called <code>SetSelectionOwner</code></td><td>Lazy conversion requests; large data streamed with <code>INCR</code></td></tr>
+<tr><td>Wayland</td><td>In the memory of the client that created the <code>wl_data_source</code></td><td>Lazy transfer through <code>wl_data_offer.receive</code> and a file descriptor</td></tr>
+<tr><td>Windows</td><td>In a system-managed global memory object, opened with the clipboard format</td><td>The source places data in the system clipboard; the system owns its lifetime</td></tr>
+<tr><td>macOS</td><td>In a pasteboard server process, with data supplied by the source on request</td><td>Promised data can be produced lazily by the source; the server brokers the request</td></tr>
+<tr><td>Terminals (OSC 52)</td><td>In the host clipboard, written by the terminal emulator on the program's behalf</td><td>Base64 text carried in an escape sequence over the terminal connection</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>On X11, ownership is a property of a window. A client calls <code>SetSelectionOwner</code> for a selection atom such as <code>CLIPBOARD</code> or <code>PRIMARY</code>. A requesting client sends <code>ConvertSelection</code>; the X server forwards a <code>SelectionRequest</code> to the owner, which writes the chosen target into a property and sends <code>SelectionNotify</code>. The <code>TARGETS</code> target lists what the owner can supply. For data too large for one property write, the owner offers <code>INCR</code> and the two clients stream the payload through successive property writes. The server brokers the messages but does not keep a copy of the data.</p>
+<p>On Wayland, the compositor owns the protocol objects but not the bytes. A source creates a <code>wl_data_source</code>, and the compositor delivers a <code>wl_data_offer</code> to the focused client. The destination calls <code>wl_data_offer.receive</code> with a MIME type and receives a file descriptor to read from. The source writes the bytes to that descriptor. Because core <code>wl_data_device</code> only grants access to the focused client, a clipboard manager needs a privileged data-control protocol to observe and store clipboard changes.</p>
+<p>Windows keeps the clipboard in the system: an application opens the clipboard, places data in a global memory object under a format, and closes it. The system remains the owner, so data survives the source exiting, at the cost of a central copy and the need to allocate and share memory. macOS uses a pasteboard server that brokers requests; an application can promise a type and produce it only when another application asks, combining a central broker with lazy generation.</p>
+<p>A clipboard manager on X11 follows a defined handover: it claims the selection, requests the current content in every advertised target, stores a serialised copy, and re-offers the targets itself. Eager copying improves persistence but creates additional memory copies of everything ever copied, which is a privacy cost.</p>
+
+<h3>Advanced usage examples</h3>
+<pre data-risk="read-only"><code>xclip -selection clipboard -t TARGETS -o    # inspect the owner's target list
+xclip -selection clipboard -o               # request the current CLIPBOARD data
+wl-paste --list-types                       # inspect Wayland MIME offers
+wl-paste -t text/uri-list                   # request a specific representation
+</code></pre>
+<p>Each command is a client of its desktop's clipboard protocol; none reads a fixed file.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Ownership is exclusive. A new copy replaces the old owner, and a program that takes ownership for a drag may drop it when the drag ends.</li>
+<li>Lazy conversion means the destination's request can block while the source renders an image or formats text. A slow owner makes paste appear to hang.</li>
+<li>Eager managers force conversion of every advertised target, which can be expensive or can fail for promised types the source never intended to materialise.</li>
+<li>Sensitive data is the privacy boundary. A manager that eagerly stores every copy can retain passwords or tokens in memory and on disk. Tamlinux's capture step skips copies marked with a sensitive state or password-manager hint.</li>
+<li>Remote sessions introduce two clipboards on two machines and a synchronisation agent that relays transfers. Ownership then belongs to the relay on each side, not to the original application.</li>
+</ul>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary><i>On X11 the server brokers the messages but is not the owner. What practical difference does that make when an application exits?</i></summary><p>The server still knows the selection atom but no client answers conversion requests, so the data is effectively gone. A manager that eagerly copied the data becomes the new owner and keeps the paste working.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="icccm"><a href="bibliography/icccm.html">Inter-Client Communication Conventions Manual</a></cite> and <cite data-ref="x11-protocol"><a href="bibliography/x11-protocol.html">X Window System Protocol</a></cite> for selection ownership and <code>INCR</code>; <cite data-ref="clipboard-manager-spec"><a href="bibliography/clipboard-manager-spec.html">Clipboard Manager specification</a></cite> for the handover; <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">Wayland protocol</a></cite> for data offers; <cite data-ref="windows-docs"><a href="bibliography/windows-docs.html">Windows app documentation</a></cite>, <cite data-ref="apple-docs"><a href="bibliography/apple-docs.html">Apple platform documentation</a></cite> and <cite data-ref="osc52"><a href="bibliography/osc52.html">xterm Control Sequences</a></cite> for the other platforms.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/clipboards/rings-and-history.html">Clipboard rings and history</a> &mdash; see how a manager presents the copies it stored.</li>
+<li><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a> &mdash; use the Tamlinux clipboard manager.</li>
+</ul>
+</body></html>

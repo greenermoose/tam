@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html><head>
+<title>Copy, cut, paste and undo across systems</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert, devices.novice">
+<meta name="topic" content="clipboard-across-systems">
+<meta name="summary" content="Keys and mouse gestures for copying, cutting, pasting and undoing on Windows, macOS, Linux, terminals, editors and touch screens.">
+<meta name="keywords" content="clipboard, copy, paste, cut, undo, redo, mouse, keybinding, Meta C, Meta V, Ctrl C, Cmd C">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/clipboards/index.html">
+<meta name="paths" content="clipboard-fluency:1">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/clipboards/index.html">Clipboards and copying</a> / Copy, cut, paste and undo across systems</p></nav>
+
+<p>Different systems use different keys and mouse gestures to copy, cut, paste and undo. The idea is the same everywhere: you choose some content, hand a duplicate to the system, and put it somewhere else.</p>
+
+<section data-level="novice">
+<h2>What these four actions do</h2>
+<p><a href="glossary/c/copy.html">Copy</a> puts a duplicate of something on the <a href="glossary/c/clipboard.html">clipboard</a> and leaves the original alone. <a href="glossary/c/cut.html">Cut</a> puts the duplicate on the clipboard and removes the original. <a href="glossary/p/paste.html">Paste</a> inserts what the clipboard is holding into the place you choose. <a href="glossary/u/undo.html">Undo</a> takes back the last edit in the program you are using.</p>
+<h3>Why it matters</h3>
+<p>These four actions let you move a sentence from a web page into a note, move a file into a folder, or correct a mistake without retyping. They are among the first things people learn on a new computer because they work in almost every program.</p>
+<h3>How to think about it</h3>
+<p>Imagine a small tray beside your desk. Copy lays a photocopy on the tray, cut moves the original onto it, and paste takes a sheet from the tray and puts it into your document. Undo is a separate eraser that works only inside the document, not on the tray.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/clipboard.html">Clipboard</a></dt><dd>The temporary holding place for the last thing you copied or cut.</dd>
+<dt><a href="glossary/k/keybinding.html">Keybinding</a></dt><dd>A key or key combination that tells a program to do something.</dd>
+<dt><a href="glossary/m/modifier-key.html">Modifier key</a></dt><dd>A key such as Ctrl, Cmd or Meta that you hold while pressing another key.</dd>
+<dt><a href="glossary/u/undo.html">Undo</a></dt><dd>A step backwards through the edits in one document.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Choose the right chord for your system</h2>
+<p><strong>Goal:</strong> you will be able to copy, cut, paste and undo in the system in front of you, with keys or with the mouse.</p>
+<p><strong>Before you start:</strong> highlight some text in a document you can safely change. A new, empty note is ideal.</p>
+<p>Start with the <a href="paths/clipboard-fluency.html">Clipboard fluency</a> path if you are reading this page as part of that lesson.</p>
+<h3>Key and pointer reference</h3>
+<table>
+<tr><th>System or application</th><th>Copy</th><th>Cut</th><th>Paste</th><th>Undo / redo</th></tr>
+<tr><td>Windows</td><td><code>Ctrl + C</code></td><td><code>Ctrl + X</code></td><td><code>Ctrl + V</code></td><td><code>Ctrl + Z</code> / <code>Ctrl + Y</code></td></tr>
+<tr><td>Windows clipboard history</td><td><code>Win + V</code> opens earlier items</td><td>&mdash;</td><td>Choose a row to paste it</td><td>&mdash;</td></tr>
+<tr><td>macOS</td><td><code>Cmd + C</code></td><td><code>Cmd + X</code></td><td><code>Cmd + V</code></td><td><code>Cmd + Z</code> / <code>Shift + Cmd + Z</code></td></tr>
+<tr><td>Linux desktop applications</td><td><code>Ctrl + C</code></td><td><code>Ctrl + X</code></td><td><code>Ctrl + V</code></td><td><code>Ctrl + Z</code> / <code>Ctrl + Shift + Z</code></td></tr>
+<tr><td>Linux terminal emulators</td><td><code>Ctrl + Shift + C</code></td><td><code>Ctrl + Shift + X</code> where supported</td><td><code>Ctrl + Shift + V</code> or <code>Shift + Insert</code></td><td>The program inside the terminal decides</td></tr>
+<tr><td>X11 mouse selection</td><td>Highlight text to claim the <a href="glossary/p/primary-selection.html">primary selection</a></td><td>&mdash;</td><td>Middle-click to paste the highlight</td><td>&mdash;</td></tr>
+<tr><td>Tamlinux</td><td><code>Meta + C</code></td><td><code>Meta + X</code></td><td><code>Meta + V</code></td><td>Usually <code>Ctrl + Z</code> in the focused app</td></tr>
+<tr><td>Tamlinux history</td><td>&mdash;</td><td>&mdash;</td><td><code>Meta + Ctrl + V</code> opens the picker</td><td>&mdash;</td></tr>
+<tr><td>Vim</td><td><code>yy</code> yanks a line</td><td><code>dd</code> deletes a line</td><td><code>p</code> after, <code>P</code> before the cursor</td><td><code>u</code> / <code>Ctrl + R</code></td></tr>
+<tr><td>Emacs</td><td><code>C + w</code> kills the region, <code>M + w</code> copies it</td><td><code>C + w</code> or <code>C + k</code></td><td><code>C + y</code></td><td><code>C + /</code> or <code>C + _</code></td></tr>
+<tr><td>Readline shells</td><td><code>Ctrl + K</code>, <code>Ctrl + U</code> kill parts of the line</td><td>Same kill commands</td><td><code>Ctrl + Y</code> yanks the kill</td><td><code>Ctrl + _</code> undo</td></tr>
+<tr><td>Android and iOS</td><td>Long-press text, then Copy from the menu</td><td>Long-press, then Cut</td><td>Long-press the input field, then Paste</td><td>Shake or the on-screen undo control in many apps</td></tr>
+</table>
+<p>A modifier key can be named differently in documentation: Ctrl on Windows and Linux, Cmd on macOS, Meta on Tamlinux. The physical key with the operating-system symbol is the Meta key on Tamlinux.</p>
+<h3>Mouse and touch gestures</h3>
+<p>On Windows and macOS, drag across text to select it, double-click to select a word, and triple-click to select a line or paragraph in many editors. A right-click on Windows, or a two-finger tap on a Mac trackpad, opens a menu with Copy, Cut and Paste.</p>
+<p>On X11, dragging over text also claims the <a href="glossary/p/primary-selection.html">primary selection</a>. A middle click pastes that highlight, which is separate from the clipboard used by <code>Ctrl + C</code>. Core Wayland does not provide that primary selection, so middle-click paste depends on the compositor and the application. The Windows middle button usually scrolls instead of pasting.</p>
+<p>On a touch screen there is no right button and no middle button. You press and hold to select, drag the selection handles, and choose Copy, Cut or Paste from the menu that appears.</p>
+<h3>Try it: open the clipboard history</h3>
+<tam-sandbox title="Try it: Open the clipboard history"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Open the clipboard history">
+  <tam-cmd match="tam-shell clipboard toggle" goal="true">
+    <out>Sample: clipboard history opened</out>
+  </tam-cmd>
+  <tam-init>Try: tam-shell clipboard toggle</tam-init>
+  <tam-hint after="1">The list holds recent items for this user.</tam-hint>
+  <tam-hint after="2">Choosing a row copies it back to the clipboard.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not inspect or alter your system.</p>
+<h3>What just happened</h3>
+<ol>
+<li>A universal shortcut sent a copy chord to the focused application, which put the selection on the clipboard.</li>
+<li>The clipboard service recorded the item, up to 300 of them.</li>
+<li>The history shortcut opened a searchable list instead of pasting the newest item.</li>
+</ol>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The paste goes into the wrong window</dt><dd>Paste goes to the window with focus. Click the destination first.</dd>
+<dt>Ctrl + C does not copy inside a terminal</dt><dd>The terminal reserves that chord for interrupting a program. Use the terminal's copy chord or selection gesture.</dd>
+<dt>Undo restored the document but not my older copied text</dt><dd>Undo and the clipboard are separate. Open the clipboard history or an editor ring for older copies.</dd>
+</dl>
+<aside class="tamlinux"><p>On Tamlinux, <code>Meta + C</code>, <code>Meta + V</code> and <code>Meta + X</code> are universal shortcuts defined in <code>bindings/clipboard.lua</code>. In a terminal they send <code>Ctrl + Insert</code>, <code>Shift + Insert</code> and <code>Ctrl + X</code> instead, because terminals interpret ordinary control keys themselves.</p></aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>You copy a line in a terminal, then paste into a browser. Which chords are most likely to work?</i></summary><p><code>Ctrl + Shift + C</code> to copy in the terminal and <code>Ctrl + V</code> to paste in the browser. <code>Ctrl + C</code> in the terminal interrupts the running program rather than copying, and <code>Ctrl + Shift + V</code> in a browser may open a different browser command.</p></details>
+<details class="q"><summary><i>Why is undo not a clipboard command?</i></summary><p>Undo reverses edits kept by one document. The clipboard holds data for transfer between documents and programs, so its older items live in a clipboard manager or a ring instead of the document's undo stack.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: who interprets a chord</h2>
+<table>
+<tr><th>Layer</th><th>What receives the chord</th><th>Consequence</th></tr>
+<tr><td>Application</td><td>Toolkit command bindings</td><td>Copy, cut, paste and undo are actions in the application, not operating-system calls.</td></tr>
+<tr><td>Terminal emulator</td><td>Emulator before the child program</td><td><code>Ctrl + C</code> usually becomes an interrupt; the emulator may offer selection copy and bracketed paste.</td></tr>
+<tr><td>Compositor or desktop</td><td>Universal shortcuts</td><td>A chord is rewritten into the chord the focused application expects, including layer-shell panels.</td></tr>
+<tr><td>Console</td><td>Kernel virtual terminal, no clipboard protocol</td><td>Copy and paste are provided by terminal programs through escape sequences such as OSC 52.</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Both <a href="glossary/x/x11.html">X11</a> and <a href="glossary/w/wayland.html">Wayland</a> leave copy and paste verbs to each application. The display system supplies a way to offer and request data; the application decides which key runs the offer. That is why the same <code>Ctrl + C</code> can copy in a browser, interrupt in a shell, and do nothing in a full-screen game.</p>
+<p>A universal desktop shortcut is a translation layer. Tamlinux's binding detects whether the focused window is a terminal and sends the appropriate chord to the surface with explicit modifiers, so the physical Meta key does not leak into the injected combination. Graphical applications receive <code>Ctrl + C</code>, <code>Ctrl + V</code> and <code>Ctrl + X</code>; terminals receive the insert-key equivalents.</p>
+<p>On a phone, the input method owns the selection menu and calls the platform clipboard service. There is no global key chord because there is no keyboard; platform APIs provide the same four actions to every app that declares them.</p>
+<h3>Advanced usage examples</h3>
+<pre data-risk="read-only"><code>wl-copy 'example text'          # Wayland: offer text
+wl-paste                        # Wayland: request text
+xclip -selection clipboard      # X11: read the CLIPBOARD selection
+xclip -selection primary -o     # X11: read the PRIMARY selection
+pbcopy &lt; file.txt                # macOS: put a file on the pasteboard
+pbpaste                         # macOS: read the pasteboard
+printf 'text' | clip            # Windows: put text on the clipboard
+</code></pre>
+<p>These commands are illustrations of the platform services, not a portable clipboard language. Each talks to its own desktop's clipboard mechanism.</p>
+<h3>Edge cases</h3>
+<ul>
+<li>A chord may be consumed by the compositor before the application sees it; a full-screen application can therefore lose copy and paste.</li>
+<li>Remote desktop sessions often redirect the clipboard, creating two owners on two machines and a synchronisation delay.</li>
+<li>Emacs and Readline use <code>M + y</code> and <code>Alt + Y</code> to rotate older kills; those rings are not the system clipboard.</li>
+<li>An accessibility tool that remaps modifiers can change which physical key counts as Meta, Ctrl or Cmd.</li>
+</ul>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary><i>Why can a desktop-wide "copy" shortcut not simply read the selected text itself?</i></summary><p>Selection is owned by the focused application and may exist only in its memory. The compositor does not know where the selection lives or which format to request. Sending the application's own copy action lets the owner offer the data through the clipboard protocol.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="x11-protocol"><a href="bibliography/x11-protocol.html">X Window System Protocol</a></cite> and <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">Wayland protocol</a></cite> for the display protocols; <cite data-ref="windows-docs"><a href="bibliography/windows-docs.html">Windows app documentation</a></cite>, <cite data-ref="apple-docs"><a href="bibliography/apple-docs.html">Apple platform documentation</a></cite> and <cite data-ref="android-docs"><a href="bibliography/android-docs.html">Android developer documentation</a></cite> for platform conventions; <cite data-ref="gnu-emacs"><a href="bibliography/gnu-emacs.html">GNU Emacs manuals</a></cite>, <cite data-ref="vim"><a href="bibliography/vim.html">Vim documentation</a></cite> and <cite data-ref="osc52"><a href="bibliography/osc52.html">xterm Control Sequences</a></cite> for editor and terminal behaviour.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/clipboards/data-types.html">What can be copied</a> &mdash; see what travels when you paste.</li>
+<li><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a> &mdash; use the Tamlinux clipboard manager.</li>
+</ul>
+</body></html>

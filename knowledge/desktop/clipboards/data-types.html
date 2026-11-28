@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html><head>
+<title>What can be copied</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert">
+<meta name="topic" content="clipboard-data-types">
+<meta name="summary" content="Text, rich text, images, files, links and tabular data on the clipboard, and how a destination chooses one offered format.">
+<meta name="keywords" content="clipboard, data type, MIME, UTF-8, rich text, HTML, RTF, image, file URI, paste as plain text, sensitive data">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/clipboards/index.html">
+<meta name="paths" content="clipboard-fluency:2">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/clipboards/index.html">Clipboards and copying</a> / What can be copied</p></nav>
+
+<p>A clipboard can carry far more than plain words. This page explains the kinds of data a copy can hold, why the same copy pastes differently in different programs, and how to choose a plain-text paste when styling gets in the way.</p>
+
+<section data-level="novice">
+<h2>What this is</h2>
+<p>When you copy something, the source program can put several versions of it on the <a href="glossary/c/clipboard.html">clipboard</a> at once. A piece of text from a web page might be offered as styled text with its links and colours, and also as bare words. The program you paste into picks the version it understands.</p>
+<h3>Why it matters</h3>
+<p>This is why a paragraph pasted into a word processor keeps its bold and italics, while the same paragraph pasted into a plain note becomes just characters. Neither paste is wrong: each destination chose a different version of the same copy.</p>
+<h3>How to think about it</h3>
+<p>Imagine a gift shop that wraps the same present in several boxes: one with ribbons, one in plain paper. The giver offers all the boxes. The receiver takes the one they can open. The present is the same; the wrapping depends on the receiver.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/clipboard.html">Clipboard</a></dt><dd>The temporary place that holds what you copied until something else replaces it.</dd>
+<dt><a href="glossary/p/paste.html">Paste</a></dt><dd>Inserting the clipboard's contents into the place you choose.</dd>
+<dt>Format</dt><dd>One way of representing copied data, such as plain words, styled text or a picture.</dd>
+<dt>Plain text</dt><dd>Characters with no styling at all: no bold, no colour, no links.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Choose the version you want</h2>
+<p><strong>Goal:</strong> you will be able to name the common clipboard data types and explain why a paste keeps styling in one program but not in another.</p>
+<p><strong>Learning path:</strong> <a href="paths/clipboard-fluency.html?level=2">Start at the beginning</a> or <a href="desktop/clipboards/copy-and-paste.html?level=2">go back to copy and paste keys</a>.</p>
+
+<h3>Common data types</h3>
+<table>
+<tr><th>What you copied</th><th>What the clipboard may offer</th><th>What you usually get</th></tr>
+<tr><td>Words from a document</td><td>Plain text and styled text</td><td>Styled text in a word processor, plain text in a code editor</td></tr>
+<tr><td>A web page link</td><td>Plain text of the address, styled HTML with a clickable label, and a link</td><td>The address alone in most editors; a clickable link in a chat or mail app</td></tr>
+<tr><td>A picture</td><td>Image data, and sometimes a file reference</td><td>The image itself in an editor; a file you can save in a file manager</td></tr>
+<tr><td>A file in a file manager</td><td>A reference to that file, not a copy of its contents</td><td>The file is moved or copied when you paste into a folder</td></tr>
+<tr><td>Cells from a spreadsheet</td><td>Plain text with tabs and newlines, plus a table format</td><td>A grid of cells in a spreadsheet; tab-separated rows in a text editor</td></tr>
+<tr><td>Text in a terminal</td><td>Plain text only, often through an escape sequence</td><td>Characters pasted into the command line</td></tr>
+</table>
+
+<h3>Worked example: see what a copy offers</h3>
+<tam-sandbox title="Try it: List the offered clipboard formats"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Find the plain-text format in the offer list">
+  <tam-cmd match="wl-paste --list-types" goal="true">
+    <out>Sample: text/html</out>
+    <out>Sample: text/plain;charset=utf-8</out>
+    <out>Sample: UTF8_STRING</out>
+    <out>Sample: image/png</out>
+    <out>Sample: text/uri-list</out>
+  </tam-cmd>
+  <tam-init>Try: wl-paste --list-types</tam-init>
+  <tam-hint after="1">The source offers several formats at the same time.</tam-hint>
+  <tam-hint after="2">A plain-text editor asks for a text format such as text/plain.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not read your system clipboard. On Wayland, <code>wl-paste --list-types</code> really does list the formats offered by the current owner. <code>xclip -selection clipboard -t TARGETS -o</code> does the same on X11.</p>
+<h3>What just happened</h3>
+<ol>
+<li>One copy produced a list of formats, not a single block of data.</li>
+<li>Each name describes a different way to represent the same content.</li>
+<li>The destination will request one of these names; that choice decides what appears on the screen.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Copy a styled sentence from a web page. Paste it into a plain text editor, then into a word processor, and compare what arrived. Now use the destination's paste-as-plain-text command and paste again. Write down which formats from the offer list survived each paste.</p>
+
+<h3>Paste as plain text</h3>
+<p>Most applications have a way to drop styling. Look for <strong>Paste as plain text</strong>, <strong>Paste and match style</strong>, or a shortcut such as <code>Ctrl + Shift + V</code> on Linux and Windows or <code>Shift + Option + Cmd + V</code> on macOS. In a terminal, pasting is usually plain text by nature: the characters become command input, and a terminal in <a href="glossary/b/bracketed-paste.html">bracketed paste</a> mode holds them for review before the shell acts on them.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The paste brought unwanted colours or fonts</dt><dd>Use the application's paste-as-plain-text command instead of the ordinary paste.</dd>
+<dt>A picture pasted as a file link, or a file pasted as a picture</dt><dd>The source offered both forms and the destination asked for a different one. Try dropping the item onto the target window instead, which often chooses the file form.</dd>
+<dt>Only garbled characters appeared</dt><dd>The text was encoded in a character set the destination did not expect. Modern systems use <a href="bibliography/unicode-standard.html">Unicode</a> in UTF-8, but older data may not.</dd>
+</dl>
+<aside class="tamlinux"><p>On Tamlinux, the clipboard service captures text and image items for its history. It deliberately skips a copy that the source marks as sensitive, so a password offered with a sensitive hint is not saved into the history list.</p></aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>You copy styled text, then paste into two programs. One keeps the styling and one does not. Did the copy go wrong?</i></summary><p>No. The source offered both a styled and a plain version. Each program requested the format it supports, so both pastes succeeded with different versions of the same copy.</p></details>
+<details class="q"><summary><i>Why does pasting a file into a folder behave differently from pasting text into a note?</i></summary><p>A file copy puts a reference to the file on the clipboard. The folder understands that reference and performs a file operation; a text editor does not, so it either ignores the copy or inserts the file's address as text.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: format names by system</h2>
+<table>
+<tr><th>System</th><th>Names used for offered data</th><th>Notes</th></tr>
+<tr><td>X11</td><td>Target atoms such as <code>UTF8_STRING</code>, <code>STRING</code>, <code>text/html</code>, <code>image/png</code>, <code>TARGETS</code></td><td>Many targets use MIME type names; older ones use X-specific atoms.</td></tr>
+<tr><td>Wayland</td><td>MIME types such as <code>text/plain;charset=utf-8</code> and <code>text/uri-list</code></td><td>The Wayland clipboard protocol carries a list of MIME types.</td></tr>
+<tr><td>Windows</td><td>Clipboard formats such as <code>CF_UNICODETEXT</code>, <code>CF_HDROP</code>, <code>CF_BITMAP</code>, and registered formats like <code>HTML Format</code></td><td><code>CF_HDROP</code> is the file-drop format used for copying files.</td></tr>
+<tr><td>macOS</td><td>Uniform Type Identifiers such as <code>public.utf8-plain-text</code>, <code>public.html</code>, <code>public.png</code></td><td>The pasteboard groups one or more representations of each item.</td></tr>
+<tr><td>Android and iOS</td><td>MIME types through the platform clipboard API</td><td>Plain text and URIs are the common cases; rich content uses platform-specific providers.</td></tr>
+<tr><td>Terminals</td><td>OSC 52 carries base64-encoded text</td><td>The terminal emulator writes to or reads from the host clipboard.</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Copy is a negotiation, not a single write. The source advertises a set of types it can produce. The destination asks for one of them. On X11 the request is a <code>ConvertSelection</code> with a target atom, answered by the owner with <code>SelectionNotify</code>; <code>TARGETS</code> is the meta-target that lists the available targets. On Wayland the owner sends a <code>wl_data_offer</code> describing its MIME types and the client calls <code>wl_data_offer.receive</code> with the type it wants. Windows clipboard formats and macOS pasteboard types play the same role in their own APIs.</p>
+<p>Because conversion is lazy, a source may generate a requested representation only when asked. A web page can turn selected HTML into plain text on demand; it need not prepare every form at copy time. This is why the offer list can be long while the actual work happens at paste time.</p>
+<p><a href="glossary/p/primary-selection.html">Primary selection</a> on X11 follows the same negotiation through the <code>PRIMARY</code> selection rather than <code>CLIPBOARD</code>. Core Wayland has no primary selection, so middle-click paste there is a compositor or toolkit feature rather than a protocol one.</p>
+
+<h3>Advanced usage examples</h3>
+<pre data-risk="read-only"><code>xclip -selection clipboard -t TARGETS -o    # list X11 clipboard targets
+wl-paste --list-types                       # list Wayland clipboard MIME types
+xclip -selection clipboard -t UTF8_STRING -o # ask for one specific target
+wl-copy -t text/plain 'words'               # offer text with an explicit type
+</code></pre>
+<p>These are illustrations of the negotiation, not portable commands: each uses its own display protocol.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>A source may advertise a type it cannot actually serve. A paste that asks for that type receives nothing even though the offer looked valid.</li>
+<li>Large images and many files may be streamed in pieces rather than held as one block. An <a href="glossary/c/clipboard-manager.html">eager clipboard manager</a> must finish the transfer before the source exits or it will save a partial item.</li>
+<li>Sensitive data is a security boundary. Password managers may offer a type that tells managers not to record the value; Tamlinux's capture step skips copies marked this way. A clipboard ring that ignores the hint can leak a secret into a long-lived history.</li>
+<li>A file URI list refers to files on the source machine. Over a remote desktop, those paths may not exist at the destination, so a file paste can fail even when the text of the URI arrives.</li>
+<li>Rich text can carry more than visible styling: hidden spans, comments and metadata may travel with it. Paste as plain text is also a hygiene step when content comes from an untrusted page.</li>
+</ul>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary><i>A program advertises text/html but a plain-text editor asks for text/plain. What must the source do for the paste to succeed?</i></summary><p>The source must generate a plain-text representation on request. Advertising a type is a promise to serve it; the actual bytes are produced during the conversion step. If the source refuses or cannot convert, the editor receives nothing.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="icccm"><a href="bibliography/icccm.html">Inter-Client Communication Conventions Manual</a></cite> and <cite data-ref="clipboard-manager-spec"><a href="bibliography/clipboard-manager-spec.html">Clipboard Manager specification</a></cite> for X11 targets and ownership; <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">Wayland protocol</a></cite> for MIME offers; <cite data-ref="windows-docs"><a href="bibliography/windows-docs.html">Windows app documentation</a></cite> and <cite data-ref="apple-docs"><a href="bibliography/apple-docs.html">Apple platform documentation</a></cite> for platform formats; <cite data-ref="osc52"><a href="bibliography/osc52.html">xterm Control Sequences</a></cite> for terminal transfer; <cite data-ref="unicode-standard"><a href="bibliography/unicode-standard.html">Unicode Standard</a></cite> for text encoding.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/clipboards/in-memory.html">How the clipboard works in memory</a> &mdash; see who holds the data between copy and paste.</li>
+<li><a href="desktop/clipboards/rings-and-history.html">Clipboard rings and history</a> &mdash; recover an older copy.</li>
+</ul>
+</body></html>

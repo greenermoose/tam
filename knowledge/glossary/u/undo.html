@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Undo</title>
+<meta name="topic" content="glossary-undo">
+<meta name="summary" content="Undo: Reverse the most recent edit in an application, kept in that application's own history.">
+<meta name="keywords" content="glossary-undo, undo, redo, history, edit">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/u/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A&ndash;Z</a> / <a href="glossary/u/index.html">Terms beginning with U</a> / Undo</p></nav>
+
+<p>Undo reverses the last change you made in an application, using a history kept by that application.</p>
+<section data-level="novice"><p>If you delete a word by mistake, undo puts it back. Press it again to step further back through your edits. Undo belongs to the document you are editing, not to the <a href="glossary/c/clipboard.html">clipboard</a>.</p></section>
+<section data-level="learner"><p>The usual keys are <code>Ctrl + Z</code> on Windows and Linux and <code>Cmd + Z</code> on macOS. Redo moves forward again: <code>Ctrl + Y</code> or <code>Ctrl + Shift + Z</code> on Windows and Linux, and <code>Shift + Cmd + Z</code> on macOS. Pasting is normally an edit, so undo removes a paste; undo does not restore an older clipboard item. For that, use a <a href="glossary/c/clipboard-ring.html">clipboard history</a>.</p><details class="q"><summary><i>You paste a paragraph, then copy something else. Will undo bring back the old clipboard?</i></summary><p>No. Undo reverses the paste inside the document. Copying changed the clipboard, and that is a separate store with its own history or ring.</p></details></section>
+<section data-level="expert"><p>Undo systems usually keep a stack or a tree of edit commands and their inverse operations, often grouped into transactions by time and typing bursts. Editors that support branching undo keep a tree so an undone edit is not destroyed when a new edit is made. A <a href="glossary/k/kill-ring.html">kill ring</a> is not an undo history: it keeps data that was removed, and it can survive across documents and sessions.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/clipboards/copy-and-paste.html">Copy, cut, paste and undo across systems</a></li><li><a href="glossary/c/cut.html">Cut</a></li><li><a href="desktop/clipboards/rings-and-history.html">Clipboard rings and history</a></li></ul>
+</body></html>
