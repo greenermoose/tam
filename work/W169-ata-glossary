@@ -1,0 +1,46 @@
+W169 ATA GLOSSARY PAGE
+
+Asked (verbatim):
+  Add a glossary page to the tam knowledge corpus for ATA. Make
+  sure to include the meaning in parentheses after ATA in the
+  title of the page.
+
+AI harness: muse 1.4.25 (Muse Code 1.4.25 (1.4.25-R9361.1)).
+AI model: Muse Spark; no logged model ID in the session store.
+Transcript: Retained privately by the author.
+
+Done:
+  - Added knowledge/glossary/a/ata.html titled ATA (Advanced
+    Technology Attachment), topic glossary-ata, with novice,
+    learner (including a Check yourself question) and expert
+    sections, and Learn more links to SATA and ATA Secure Erase.
+  - Added the matching A hub row before ATA Secure Erase.
+  - Corpus version 0.145.0 (minor: new page); ROADMAP.md and
+    docs/plans/development.md decision record updated; indexes
+    rebuilt.
+
+Checked against:
+  knowledge/glossary/s/sata.html and
+  knowledge/glossary/a/atx.html (page pattern, titles, links),
+  knowledge/glossary/a/ata-secure-erase.html (sibling page),
+  docs/corpus-authoring.md, tam AGENTS.md (corpus lane),
+  work/README-work, `make corpus` and `make corpus-and-test`
+  output, build/tam show --pipe glossary-ata rendering.
+
+Failed / blocked:
+  - None.
+
+Commits:
+  - a4ffd8d Corpus 0.145.0: glossary page for ATA (Advanced
+    Technology Attachment)
+
+Next:
+  - Nothing unless Fred asks for learner review or a push.
+
+Verified:
+  - make corpus-and-test: passed (corpus checks, component
+    coverage, tooling unit tests, check-repo).
+  - build/tam show --pipe glossary-ata: expanded title and all
+    three level sections render.
+  - git status shows only claimed paths; no session IDs, home
+    paths or private repo names in the diff.
