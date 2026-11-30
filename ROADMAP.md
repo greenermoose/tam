@@ -4,9 +4,9 @@
 knowledge system, combining an offline HTML/man/info/Arch-Wiki pager with
 a three-level teaching corpus.
 
-- **Current version:** command `0.73.0` / corpus `0.146.0` (branch `dev`)
+- **Current version:** command `0.73.0` / corpus `0.146.1` (branch `dev`)
 - **Current Command Version:** `0.73.0`.
-- **Current Corpus Version:** `0.146.0`.
+- **Current Corpus Version:** `0.146.1`.
 - **Progress:** 3 of 4 phases done (P1–P3 done on `dev`; P4 deferred on
   Fred's word)
 - **Versioning:** Command (`src/version.h`) and corpus
@@ -17,7 +17,7 @@ a three-level teaching corpus.
 
 | Branch | Command / corpus | Meaning |
 | --- | --- | --- |
-| `dev` | 0.73.0 / 0.146.0 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including media sanitisation, typography and clipboards, `tam wipe`, Northern Torch `tam-pane` trial status, the `tam-pane` default in `tam-start`, and the timekeeping series (quartz, system time, Earth time). |
+| `dev` | 0.73.0 / 0.146.1 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including media sanitisation, typography and clipboards, `tam wipe`, Northern Torch `tam-pane` trial status, the `tam-pane` default in `tam-start`, and the timekeeping series (quartz, system time, Earth time). |
 
 ## Phase summary
 
@@ -80,6 +80,7 @@ a three-level teaching corpus.
 | **0.145.0 corpus** | Glossary page for ATA (Advanced Technology Attachment), with A-index row and Learn more links to SATA and ATA Secure Erase | Done (2026-11-30) |
 | **0.145.1 corpus** | Clarified NVMe | Done (2026-11-30) | Clarified NVMe |
 | **0.146.0 corpus** | Timekeeping series: quartz-crystal glossary entry, quartz-clock teaching page, Linux system-time teaching page, and Earth-timekeeping teaching page (zones, date line, seasons, tides, calendars) | Done (2026-11-30) |
+| **0.146.1 corpus** | Expand the JEDEC glossary title to JEDEC (Solid State Technology Association); J hub row matches | Done (2026-11-30) |
 
 ### Phase P4: Future horizons (0.73+ / 0.142+) — [P4-future-horizons.md](plans/P4-future-horizons.md)
 
