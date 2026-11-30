@@ -4,7 +4,8 @@
 #include <stddef.h>
 #include <wchar.h>
 
-/* Decode one UTF-8 character. Invalid bytes become a one-cell replacement. */
+/* Step over one grapheme cluster and report its first code point and cells.
+ * Controls and invalid bytes are one-cell U+FFFD steps of their own. */
 int tam_cells_next(const char *s, size_t len, size_t *offset,
                      size_t *byte_len, wchar_t *wc, int *cells);
 size_t tam_cells_width(const char *s, size_t len);

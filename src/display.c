@@ -1,30 +1,36 @@
-#ifndef _XOPEN_SOURCE
-#define _XOPEN_SOURCE 700
-#endif
 #include "display.h"
 
-#include <errno.h>
-#include <string.h>
+#include <stdint.h>
+#include <tam_uni.h>
 
+static int is_control(uint32_t cp)
+{
+    return cp < 0x20 || (cp >= 0x7f && cp < 0xa0);
+}
+
+/* One step is one extended grapheme cluster (UAX #29) sized by libtam's
+ * Unicode table, so a flag, ZWJ emoji or base with combining marks moves and
+ * measures as one unit, independent of the locale. Control characters and
+ * invalid bytes stay single steps shown as a one-cell U+FFFD, as before; CR
+ * and LF are therefore two steps. */
 int tam_cells_next(const char *s, size_t len, size_t *offset,
                      size_t *byte_len, wchar_t *wc, int *cells)
 {
     if (s == NULL || offset == NULL || *offset >= len) return 0;
-    mbstate_t state;
-    memset(&state, 0, sizeof(state));
-    wchar_t value;
-    size_t n = mbrtowc(&value, s + *offset, len - *offset, &state);
-    if (n == (size_t)-1 || n == (size_t)-2 || n == 0) {
-        n = 1;
-        value = 0xfffd;
-    }
-    int width = wcwidth(value);
-    if (value == 0xfffd || width < 0) {
-        value = 0xfffd;
+    const char *p = s + *offset;
+    size_t rest = len - *offset;
+    uint32_t cp = 0;
+    size_t n = tam_utf8_decode(p, rest, &cp);
+    int width;
+    if (cp == 0xfffd || is_control(cp)) {
+        cp = 0xfffd;
         width = 1;
+    } else {
+        n = tam_uni_grapheme_next(p, rest);
+        width = tam_uni_cluster_width(p, n);
     }
     if (byte_len != NULL) *byte_len = n;
-    if (wc != NULL) *wc = value;
+    if (wc != NULL) *wc = (wchar_t)cp;
     if (cells != NULL) *cells = width;
     *offset += n;
     return 1;
