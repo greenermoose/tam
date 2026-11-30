@@ -2,6 +2,7 @@
 #include "address.h"
 #include "fold.h"
 #include "html_scan.h"
+#include "num.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -88,9 +89,10 @@ static int is_open(const char *set, unsigned id)
 {
     const char *p = set ? set : "";
     while (*p) {
-        char *end;
-        unsigned long n = strtoul(p, &end, 10);
-        if (end == p) return 0;
+        size_t digits = strspn(p, "0123456789");
+        uint64_t n = 0;
+        if (tam_parse_u64(p, digits, 10, 0, &n) != 0) return 0;
+        const char *end = p + digits;
         if (n == id) return 1;
         if (*end != '.') break;
         p = end + 1;
@@ -153,7 +155,7 @@ static void transform(transform_t *x, size_t from, size_t to, buf_t *out,
                 cls(s, t, "q") && cls(s, t, "open") ? "Model answer" : "Answer";
             char value[32] = "0", line[160];
             tam_tag_attr(s, &t, "data-tam-fold", value, sizeof(value));
-            unsigned id = (unsigned)strtoul(value, NULL, 10);
+            unsigned id = (unsigned)num_ufield(value, 0);
             int opened = is_open(x->open, id);
             tam_fold_t *next = realloc(x->folds, (x->nfolds + 1) * sizeof(*next));
             if (!next) { x->failed = 1; return; }

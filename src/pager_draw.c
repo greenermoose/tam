@@ -25,6 +25,7 @@
 #include <unistd.h>
 
 #include "pager_int.h"
+#include "num.h"
 
 static void outn(const char *s, size_t n);
 static void emit_location_line(pager_t *st, int width, const linkref_t *sel);
@@ -61,7 +62,7 @@ int tam_terminal_width(void)
     }
     const char *c = getenv("COLUMNS");
     if (c != NULL) {
-        int v = atoi(c);
+        int v = (int)num_field(c, 0);
         if (v > 0) {
             g_last_width = v;
             return g_last_width;

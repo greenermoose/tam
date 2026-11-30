@@ -3,6 +3,7 @@
 #include "ask.h"
 #include "index.h"
 #include "version.h"
+#include "num.h"
 
 #include <arpa/inet.h>
 #include <ctype.h>
@@ -205,7 +206,7 @@ static bool parse_http_url(const char *url, char *host, size_t host_sz, int *por
         if (hlen >= host_sz) hlen = host_sz - 1;
         memcpy(host, p, hlen);
         host[hlen] = '\0';
-        *port = atoi(colon + 1);
+        *port = (int)num_lead(colon + 1, 0);
     } else if (slash != NULL) {
         size_t hlen = (size_t)(slash - p);
         if (hlen >= host_sz) hlen = host_sz - 1;
@@ -400,7 +401,7 @@ static int http_request(const char *host, int port, const char *method, const ch
         if (proto != NULL) {
             const char *sp = strchr(proto, ' ');
             if (sp != NULL) {
-                *status_code = atoi(sp + 1);
+                *status_code = (int)num_lead(sp + 1, 0);
             }
         }
     }

@@ -492,6 +492,7 @@ static void blocklist_free(blocklist_t *bl)
 /* ------------------------------------------------------------------------- */
 
 #include "html_entities.inc"
+#include "num.h"
 
 static int compare_entity(const void *key, const void *entry)
 {
@@ -1230,9 +1231,8 @@ static void parser_handle_tag(parser_t *p, const char *src, const tam_tag_t *t)
             p->cell_colspan = 1;
             char *cs = extract_attr(s, end, "colspan");
             if (cs != NULL) {
-                char *endp = NULL;
-                unsigned long val = strtoul(cs, &endp, 10);
-                if (endp != cs && val >= 1 && val <= 64) {
+                unsigned long val = num_ufield(cs, 0);
+                if (val >= 1 && val <= 64) {
                     p->cell_colspan = (size_t)val;
                 }
                 free(cs);
@@ -1274,7 +1274,7 @@ static size_t parse_tam_sandbox(parser_t *p, const char *src, size_t n,
     spec.lesson = tam_sandbox_parse_lesson(lesson_str);
     free(lesson_str);
     char *rows_str = extract_attr(as, ae, "rows");
-    spec.rows = rows_str ? atoi(rows_str) : 4;
+    spec.rows = rows_str ? (int)num_field(rows_str, 0) : 4;
     free(rows_str);
     if (spec.rows < 2) spec.rows = 2;
     if (spec.rows > 16) spec.rows = 16;
@@ -1349,7 +1349,7 @@ static size_t parse_tam_sandbox(parser_t *p, const char *src, size_t n,
                     file_mode = extract_attr(src + t.attrs, src + t.end, "mode");
                     file_owner = extract_attr(src + t.attrs, src + t.end, "owner");
                     char *sz = extract_attr(src + t.attrs, src + t.end, "size");
-                    file_size = sz ? (size_t)strtoul(sz, NULL, 10) : 0;
+                    file_size = (size_t)num_ufield(sz, 0);
                     free(sz);
                     int self_closing = (t.end >= 2 && src[t.end - 2] == '/');
                     if (self_closing) {
@@ -1383,7 +1383,7 @@ static size_t parse_tam_sandbox(parser_t *p, const char *src, size_t n,
                     cur_rule.cwd = extract_attr(src + t.attrs, src + t.end, "cwd");
                     cur_rule.note = extract_attr(src + t.attrs, src + t.end, "hint");
                     char *ex = extract_attr(src + t.attrs, src + t.end, "exit");
-                    cur_rule.exit_code = ex ? atoi(ex) : 0;
+                    cur_rule.exit_code = (int)num_field(ex, 0);
                     free(ex);
                     char *gl = extract_attr(src + t.attrs, src + t.end, "goal");
                     cur_rule.is_goal = (gl && (strcmp(gl, "true") == 0 ||
@@ -1456,7 +1456,7 @@ static size_t parse_tam_sandbox(parser_t *p, const char *src, size_t n,
             } else if (strcmp(t.name, "tam-hint") == 0) {
                 if (!t.closing) {
                     char *af = extract_attr(src + t.attrs, src + t.end, "after");
-                    hint_after = af ? atoi(af) : 1;
+                    hint_after = af ? (int)num_field(af, 0) : 1;
                     free(af);
                     if (hint_after < 1) hint_after = 1;
                     cap_tag = "tam-hint";

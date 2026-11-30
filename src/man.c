@@ -11,6 +11,7 @@
 #include "pager.h"
 #include "render.h"
 #include "tldr.h"
+#include "num.h"
 
 #include <ctype.h>
 #include <dirent.h>
@@ -104,7 +105,7 @@ static char *uri_decode(const char *text)
         if (text[i] == '%' && i + 2 < n && isxdigit((unsigned char)text[i + 1]) &&
             isxdigit((unsigned char)text[i + 2])) {
             char hex[3] = {text[i + 1], text[i + 2], 0};
-            out[used++] = (char)strtoul(hex, NULL, 16);
+            out[used++] = (char)num_hex2(hex);
             i += 2;
         } else if (text[i] == '+') out[used++] = ' ';
         else out[used++] = text[i];
@@ -868,8 +869,8 @@ tam_document_t *tam_man_uri_document(const char *uri, int width)
         char *offset_text = uri_parameter(uri, "offset");
         size_t offset = 0;
         if (offset_text != NULL) {
-            char *end = NULL; unsigned long parsed = strtoul(offset_text, &end, 10);
-            if (end != offset_text && *end == '\0' && parsed <= 100000) offset = (size_t)parsed;
+            unsigned long parsed = num_ufield(offset_text, ULONG_MAX);
+            if (parsed <= 100000) offset = (size_t)parsed;
         }
         free(offset_text);
         char *pattern = section_mode ? NULL : literal_apropos_pattern(query);

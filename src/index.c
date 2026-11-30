@@ -3,6 +3,7 @@
 #include "depth.h"
 #include "index.h"
 #include "man.h"
+#include "num.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -352,7 +353,7 @@ static void load_paths_projection(tam_index_t *idx, const char *root)
             p->summary = cols[4] ? strdup(cols[4]) : strdup("");
             p->skills = cols[5] ? split_list(cols[5], &p->num_skills) : NULL;
             p->category = cols[6] && cols[6][0] ? strdup(cols[6]) : strdup("");
-            p->order = (cols[7] && cols[7][0]) ? atoi(cols[7]) : 0;
+            p->order = (int)num_field(cols[7], 0);
             p->outcome = cols[8] ? strdup(cols[8]) : strdup("");
             p->prerequisites = cols[9] ? strdup(cols[9]) : strdup("");
             p->time = cols[10] ? strdup(cols[10]) : strdup("");
@@ -365,7 +366,7 @@ static void load_paths_projection(tam_index_t *idx, const char *root)
                 if (re != NULL) {
                     p->steps = re;
                     tam_path_step_t *st = &p->steps[p->num_steps++];
-                    st->step = atoi(cols[2]);
+                    st->step = (int)num_field(cols[2], 0);
                     st->path = strdup(cols[3]);
                     st->title = cols[4] && cols[4][0] ? strdup(cols[4]) : strdup(cols[3]);
                 }
@@ -428,7 +429,7 @@ static void load_search_projection(tam_index_t *idx, const char *root)
                         tam_search_term_t *term = &e->search_terms[e->num_search_terms++];
                         term->term = strdup(cols[1]);
                         term->stem = strdup(cols[2]);
-                        term->weight = cols[3] != NULL ? atoi(cols[3]) : 0;
+                        term->weight = (int)num_field(cols[3], 0);
                         term->source = cols[4] != NULL && cols[4][0] != '\0'
                                        ? strdup(cols[4]) : strdup("text");
                     }
@@ -561,14 +562,14 @@ tam_index_t *tam_index_load(const char *root)
                 entry->levels = tam_level_parse_list(entry->level);
                 entry->track = (cols[6] && cols[6][0]) ? strdup(cols[6]) : strdup("use");
                 entry->prereqs = split_list(cols[7], &entry->num_prereqs);
-                entry->rev = (cols[8] && cols[8][0]) ? atoi(cols[8]) : 0;
+                entry->rev = (int)num_field(cols[8], 0);
                 entry->updated = (cols[9] && cols[9][0]) ? strdup(cols[9]) : strdup("");
             } else {
                 entry->level = NULL;
                 entry->levels = TAM_LEVEL_ALL;
                 entry->track = (cols[5] && cols[5][0]) ? strdup(cols[5]) : strdup("use");
                 entry->prereqs = split_list(cols[6], &entry->num_prereqs);
-                entry->rev = (cols[7] && cols[7][0]) ? atoi(cols[7]) : 0;
+                entry->rev = (int)num_field(cols[7], 0);
                 entry->updated = (cols[8] && cols[8][0]) ? strdup(cols[8]) : strdup("");
             }
 

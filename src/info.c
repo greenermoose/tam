@@ -12,6 +12,7 @@
 #include "render.h"
 #include "tldr.h"
 #include "documentation.h"
+#include "num.h"
 
 #include <ctype.h>
 #include <dirent.h>
@@ -239,7 +240,7 @@ static void parse_tables(const char *buf, size_t len, int *is_indirect,
 
                 const char *val = colon + 1;
                 while (val < buf + len && (*val == ' ' || *val == '\t')) val++;
-                long off = atol(val);
+                long off = num_lead(val, 0);
 
                 if (nind >= cap) {
                     cap *= 2;
@@ -302,7 +303,7 @@ static void parse_tables(const char *buf, size_t len, int *is_indirect,
                     nname[nlen] = '\0';
 
                     while (del < buf + len && (*del == '\x7f' || *del == ' ' || *del == '\t')) del++;
-                    long off = atol(del);
+                    long off = num_lead(del, 0);
 
                     if (ntags >= cap) {
                         cap *= 2;

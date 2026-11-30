@@ -47,6 +47,7 @@
 #define TAM_EXIT_FAILURE 1
 
 #include "corpus.h"
+#include "num.h"
 
 static char *trim_in_place(char *s);
 static const struct passwd *cultivar_passwd(void);
@@ -140,9 +141,8 @@ static const struct passwd *cultivar_passwd(void)
 {
     const char *pk = getenv("PKEXEC_UID");
     if (geteuid() == 0 && pk != NULL && pk[0] != '\0') {
-        char *end = NULL;
-        unsigned long uid = strtoul(pk, &end, 10);
-        if (end != pk && *end == '\0') {
+        uint64_t uid = 0;
+        if (tam_parse_u64(pk, strlen(pk), 10, 0, &uid) == 0 && uid <= UINT32_MAX) {
             const struct passwd *pw = getpwuid((uid_t)uid);
             if (pw != NULL) {
                 return pw;

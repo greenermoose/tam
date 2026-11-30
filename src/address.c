@@ -9,6 +9,7 @@
 #include "man.h"
 #include "tldr.h"
 #include "views.h"
+#include "num.h"
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -272,9 +273,8 @@ int tam_addr_fold_id(const char *href, unsigned *id)
 {
     if (id != NULL) *id = 0;
     if (href == NULL || strncmp(href, "tam:fold:", 9) != 0) return 0;
-    char *end = NULL;
-    unsigned long v = strtoul(href + 9, &end, 10);
-    if (end == href + 9 || *end != '\0' || v == 0 || v > (unsigned)-1)
+    unsigned long v = num_ufield(href + 9, 0);
+    if (v == 0 || v > (unsigned)-1)
         return 0;
     if (id != NULL) *id = (unsigned)v;
     return 1;
@@ -284,9 +284,8 @@ int tam_addr_sandbox_id(const char *href, unsigned *id)
 {
     if (id != NULL) *id = 0;
     if (href == NULL || strncmp(href, "tam:sandbox:", 12) != 0) return 0;
-    char *end = NULL;
-    unsigned long v = strtoul(href + 12, &end, 10);
-    if (end == href + 12 || *end != '\0' || v == 0 || v > (unsigned)-1)
+    unsigned long v = num_ufield(href + 12, 0);
+    if (v == 0 || v > (unsigned)-1)
         return 0;
     if (id != NULL) *id = (unsigned)v;
     return 1;

@@ -26,6 +26,7 @@
 #include <unistd.h>
 
 #include "pager_int.h"
+#include "num.h"
 
 static int nearest_logical_line(const tam_document_t *doc, size_t block,
                          size_t offset, int fallback, int prefer_blank);
@@ -785,7 +786,7 @@ static int fold_here(const pager_t *st, unsigned *id, int *shown)
             href = st->links[i].href;
     }
     if (href == NULL) return 0;
-    *id = (unsigned)strtoul(href + 9, NULL, 10);
+    *id = (unsigned)num_ufield(href + 9, 0);
     *shown = 0;
     for (size_t i = 0; i < st->doc->nfolds; i++)
         if (st->doc->folds[i].id == *id) *shown = st->doc->folds[i].open != 0;
@@ -836,7 +837,7 @@ void reveal_next(pager_t *st)
 {
     for (size_t i = 0; i < st->nlinks; i++) {
         if (st->links[i].line_start < (size_t)st->cursor_line || strncmp(st->links[i].href, "tam:fold:", 9)) continue;
-        unsigned id = (unsigned)strtoul(st->links[i].href + 9, NULL, 10);
+        unsigned id = (unsigned)num_ufield(st->links[i].href + 9, 0);
         if (id < st->nfold_open && st->fold_open[id]) continue;
         toggle_fold(st, id); return;
     }

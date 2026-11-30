@@ -2,6 +2,7 @@
 
 #include "sandbox.h"
 #include "render.h"
+#include "num.h"
 #include <tam_uni.h>
 
 #include <ctype.h>
@@ -883,9 +884,9 @@ static int exec_single_cmd(tam_sandbox_state_t *st, const char *cmd_str,
         const char *fname = NULL;
         for (size_t i = 1; i < argc; i++) {
             if (strcmp(argv[i], "-n") == 0 && i + 1 < argc) {
-                nlines = (size_t)atoi(argv[++i]);
+                { long n = num_field(argv[++i], 0); nlines = n > 0 ? (size_t)n : 0; }
             } else if (argv[i][0] == '-' && isdigit((unsigned char)argv[i][1])) {
-                nlines = (size_t)atoi(argv[i] + 1);
+                { long n = num_field(argv[i] + 1, 0); nlines = n > 0 ? (size_t)n : 0; }
             } else {
                 fname = argv[i];
             }

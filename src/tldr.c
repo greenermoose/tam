@@ -16,6 +16,7 @@
 #include "render.h"
 #include "terminal.h"
 #include "version.h"
+#include "num.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -46,7 +47,7 @@ static char *uri_decode(const char *src)
             isxdigit((unsigned char)src[r + 1]) &&
             isxdigit((unsigned char)src[r + 2])) {
             char hex[3] = {src[r + 1], src[r + 2], '\0'};
-            out[w++] = (char)strtoul(hex, NULL, 16);
+            out[w++] = (char)num_hex2(hex);
             r += 3;
         } else if (src[r] == '+') {
             out[w++] = ' ';
@@ -930,7 +931,7 @@ static tam_document_t *tldr_list_document(const char *tldr_root, const char *uri
     char *offset_str = uri_parameter(uri, "offset");
     size_t offset = 0;
     if (offset_str != NULL) {
-        unsigned long v = strtoul(offset_str, NULL, 10);
+        unsigned long v = num_ufield(offset_str, 0);
         if (v <= 100000) offset = (size_t)v;
         free(offset_str);
     }
@@ -1170,7 +1171,7 @@ tam_document_t *tam_tldr_uri_document(const char *uri, int width, int plain_outp
         char *offset_str = uri_parameter(uri, "offset");
         size_t offset = 0;
         if (offset_str != NULL) {
-            unsigned long v = strtoul(offset_str, NULL, 10);
+            unsigned long v = num_ufield(offset_str, 0);
             if (v <= 100000) offset = (size_t)v;
             free(offset_str);
         }
