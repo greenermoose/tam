@@ -453,6 +453,7 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Corpus 0.145.0 (minor): add the ATA (Advanced Technology Attachment) glossary page with novice/learner/expert sections, an A hub row, and Learn more links to SATA and ATA Secure Erase. Command version unchanged.
 - **2026-11-30:** Corpus 0.144.1 (patch): expand bare-acronym glossary
   titles to MPFR (Multiple Precision Floating-Point Reliable Library) and
   MPC (GNU Multiple Precision Complex Library), per their manuals, with

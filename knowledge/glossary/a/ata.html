@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>ATA (Advanced Technology Attachment)</title>
+<meta name="topic" content="glossary-ata">
+<meta name="summary" content="ATA: The storage-drive interface and command family behind PATA ribbon cables and modern SATA.">
+<meta name="keywords" content="glossary-ata, ata, advanced technology attachment, pata, ide, sata">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/a/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / ATA (Advanced Technology Attachment)</p></nav>
+
+<p>ATA is the family of standards that connects storage drives to a computer and carries the commands that read and write them.</p>
+<section data-level="novice"><p>Older desktop computers linked their hard drives with wide, flat ribbon cables; those were ATA cables. Modern machines use thin SATA cables instead, but the drives still speak the same ATA command language underneath.</p></section>
+<section data-level="learner"><p>The original parallel wiring is now called PATA (Parallel ATA) to distinguish it from its serial successor, <a href="glossary/s/sata.html">SATA</a> (Serial ATA). A PATA ribbon tops out around 133 MB/s shared across two drives on one cable, while SATA gives each drive its own point-to-point link up to 6 Gbit/s. On Linux both kinds of drive usually appear as <code>/dev/sda</code>, <code>/dev/sdb</code>, and so on, because one driver layer handles the whole ATA family.</p><details class="q"><summary><i>If PATA and SATA use such different cables, why do both kinds of disks show up the same way on Linux?</i></summary><p>The cables and signalling changed, but the ATA command set stayed compatible, so Linux drives both through one ATA driver layer that presents each disk as an ordinary SCSI-style block device.</p></details></section>
+<section data-level="expert"><p>The ATA command set (IDENTIFY DEVICE, READ/WRITE DMA, SMART self-monitoring, and the SECURITY ERASE UNIT family used by <a href="glossary/a/ata-secure-erase.html">ATA Secure Erase</a>) is maintained as the T13 standard and survives each transport change. PATA carried 16-bit words over 40- or 80-conductor ribbon with UDMA modes to 133 MB/s; Serial ATA encapsulates the same commands in Frame Information Structures over differential serial pairs at 1.5/3.0/6.0 Gbit/s, usually exposed through AHCI with Native Command Queuing. In Linux, <code>libata</code> implements link negotiation and error recovery and surfaces the devices through the SCSI <code>sd</code> layer, which is why ATA error counters also appear in SMART telemetry.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="glossary/s/sata.html">SATA (Serial ATA)</a></li><li><a href="glossary/a/ata-secure-erase.html">ATA Secure Erase</a></li></ul>
+</body></html>
