@@ -453,6 +453,9 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Corpus 0.143.0 (minor): glossary page for NIST SP 800-88
+  (Guidelines for Media Sanitization), linked from the N letter hub, the NIST
+  glossary entry and Media sanitisation. Command version unchanged.
 - **2026-11-30:** Corpus 0.142.0 (minor): Security > Media sanitisation series
   capturing Muse notes on NIST SP 800-88 Rev. 2 Clear/Purge/Destroy, IEEE 2883
   techniques, certificates, USB erase workflow, tools (Blancco/Compudopt,

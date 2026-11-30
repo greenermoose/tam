@@ -1,0 +1,33 @@
+W166-nist-800-88-glossary
+
+Asked (verbatim):
+  Write a page in the knowledge corpus glossary for NIST SP 800-88.
+
+Done:
+  - knowledge/glossary/n/nist-800-88.html (three-level glossary entry).
+  - Linked from glossary/n/index.html, glossary/n/nist.html and
+    glossary/m/media-sanitisation.html Learn more lists.
+  - Corpus version 0.143.0; ROADMAP.md and docs/plans/development.md
+    decision record updated; indexes rebuilt.
+
+Checked against:
+  knowledge/bibliography/nist-800-88.html,
+  knowledge/security/media-sanitization/nist-media-sanitization.html,
+  knowledge/glossary/c/clear.html, knowledge/glossary/p/purge.html,
+  knowledge/glossary/m/media-sanitisation.html,
+  docs/corpus-authoring.md.
+
+Failed / blocked:
+  - None.
+
+Commits:
+  - (filled after commit)
+
+Next:
+  - Rerun make corpus after the page commit and commit any index
+    follow-up if page history columns change.
+
+Verified:
+  - make corpus-and-test: passed (1996 pages)
+  - tam show --pipe glossary/n/nist-800-88.html: OK
+  - tam explain "NIST SP 800-88": glossary page listed first

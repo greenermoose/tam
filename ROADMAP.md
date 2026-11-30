@@ -4,9 +4,9 @@
 knowledge system, combining an offline HTML/man/info/Arch-Wiki pager with
 a three-level teaching corpus.
 
-- **Current version:** command `0.73.0` / corpus `0.142.0` (branch `dev`)
+- **Current version:** command `0.73.0` / corpus `0.143.0` (branch `dev`)
 - **Current Command Version:** `0.73.0`.
-- **Current Corpus Version:** `0.142.0`.
+- **Current Corpus Version:** `0.143.0`.
 - **Progress:** 3 of 4 phases done (P1–P3 done on `dev`; P4 deferred on
   Fred's word)
 - **Versioning:** Command (`src/version.h`) and corpus
@@ -17,7 +17,7 @@ a three-level teaching corpus.
 
 | Branch | Command / corpus | Meaning |
 | --- | --- | --- |
-| `dev` | 0.73.0 / 0.142.0 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including media sanitisation, typography and clipboards, `tam wipe`, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
+| `dev` | 0.73.0 / 0.143.0 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including media sanitisation, typography and clipboards, `tam wipe`, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
 
 ## Phase summary
 
@@ -74,6 +74,7 @@ a three-level teaching corpus.
 | **0.141.0 corpus** | Desktop > Clipboards and copying series: copy/cut/paste/undo across systems, data types, memory ownership, rings and history, glossary terms, sources and the Clipboard fluency path | Done (2026-11-28) |
 | **0.141.1 corpus** | Update the start menu (`tam-start`) sample output to reflect the `tam-pane` desktop default | Done (2026-11-28) |
 | **0.142.0 corpus** | Security > Media sanitisation series: NIST SP 800-88 Rev. 2 Clear/Purge/Destroy, certificates, workflow, tools, traps, wording, glossary, sources and the Erase storage before handover path | Done (2026-11-30) |
+| **0.143.0 corpus** | Glossary page for NIST SP 800-88 (Guidelines for Media Sanitization), with N-index and related Learn more links | Done (2026-11-30) |
 
 ### Phase P4: Future horizons (0.73+ / 0.142+) — [P4-future-horizons.md](plans/P4-future-horizons.md)
 
