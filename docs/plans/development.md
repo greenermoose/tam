@@ -453,6 +453,12 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Corpus 0.144.1 (patch): expand bare-acronym glossary
+  titles to MPFR (Multiple Precision Floating-Point Reliable Library) and
+  MPC (GNU Multiple Precision Complex Library), per their manuals, with
+  matching M hub rows. Other W167 pages audited: bc already parenthesised;
+  GCalc, KNumber, libqalculate and libquadmath are proper names, unchanged.
+  Command version unchanged.
 - **2026-11-30:** Corpus 0.144.0 (minor): Math libraries on Linux.
   Eight glossary pages (GMP, MPFR, MPC, libquadmath, GNU bc, libqalculate,
   GCalc, KNumber), the math-libraries teaching page in

@@ -1,0 +1,52 @@
+W168 ACRONYM EXPANSIONS IN GLOSSARY TITLES
+
+Asked (verbatim):
+  Add what the acryonyms mean, e.g. ACRONYM (Meaning) to the
+  glossary pages for MPFR and MPC. Look for any other glossary
+  pages you added that don't define their meaning in their
+  glossary title, and fix those, too.
+
+  go
+
+AI harness: muse 1.4.25 (Muse Code 1.4.25 (1.4.25-R9361.1)).
+AI model: Muse Spark; no logged model ID in the session store.
+Transcript: Retained privately by the author.
+
+Done:
+  - Retitled glossary/m/mpfr.html to MPFR (Multiple Precision
+    Floating-Point Reliable Library) and glossary/m/mpc.html to
+    MPC (GNU Multiple Precision Complex Library); wording taken
+    from each project's manual title page. Breadcrumb trails
+    and glossary/m/index.html hub rows match.
+  - Audited the other W167 additions: bc already carries a
+    parenthetical; GCalc, KNumber, libqalculate and libquadmath
+    are proper names, not acronyms; GMP already expanded. No
+    further changes.
+  - Corpus version 0.144.1; ROADMAP.md and
+    docs/plans/development.md decision record updated; indexes
+    rebuilt.
+
+Checked against:
+  MPFR 4.2.0 manual title page, MPC 1.4.1 manual title page
+  (The GNU Multiple Precision Complex Library),
+  multiprecision.org introduction and documentation pages,
+  knowledge/glossary/g/gmp.html and g/index.html title
+  pattern, W167 commit file list, docs/corpus-authoring.md,
+  tam AGENTS.md (corpus lane), work/README-work.
+
+Failed / blocked:
+  - None.
+
+Commits:
+  - TBD at close.
+
+Next:
+  - Nothing unless Fred asks for learner review or a push.
+
+Verified:
+  - make corpus-and-test: passed (corpus checks, component
+    coverage, tooling unit tests, check-repo).
+  - build/tam show --pipe glossary-mpfr and glossary-mpc:
+    expanded titles render.
+  - git status shows only claimed paths; no session IDs, home
+    paths or private repo names in the diff.
