@@ -241,6 +241,7 @@ static void print_tam_help(int tier)
             "  tam hi                        first-run orientation\n"
             "  tam show [PAGE]               open guide or specific page\n"
             "  tam inspect                   inspect system components\n\n"
+            "  tam wipe                      purge approved drives from live USB\n"
             "  tam upgrade                   check and install available versions\n"
             "  tam switch STAGE              select a source stage or roll back\n\n"
             "Essential Options:\n"
@@ -282,6 +283,7 @@ static void print_tam_help(int tier)
             "      browse or view offline Arch Wiki documentation with hyperlinked references\n"
             "  tam ask [--json] [--model MODEL] [--server URL] QUESTION\n"
             "      query a local AI model for answers from the guide to any question\n\n"
+            "  tam wipe [--list | --review RUN_DIR]\n"
             "  tam upgrade [--check|--apply] [--channel STAGE] [--json]\n"
             "  tam switch STAGE [--version X.Y.Z --corpus-version A.B.C]\n"
             "      discover, build and switch pinned tam source generations\n\n"
@@ -1103,6 +1105,49 @@ static int cmd_search(int n, char **args)
     return 0;
 }
 
+/* Like the source-upgrade helper, use the installed executable's location
+ * and the source-tree layout. Never resolve a privileged helper via PATH. */
+static int cmd_wipe(int argc, char **argv)
+{
+    char path[PATH_MAX + 1];
+    ssize_t length = readlink("/proc/self/exe", path, PATH_MAX);
+    if (length < 0 || length == PATH_MAX)
+        goto missing;
+    path[length] = '\0';
+    char *leaf = strrchr(path, '/');
+    if (!leaf)
+        goto missing;
+    size_t remaining = sizeof(path) - (size_t)(++leaf - path);
+    const char *name = "tam-wipe";
+    if (strlen(name) >= remaining)
+        goto missing;
+    memcpy(leaf, name, strlen(name) + 1);
+    if (access(path, X_OK) != 0) {
+        name = "../bin/tam-wipe";
+        if (strlen(name) >= remaining)
+            goto missing;
+        memcpy(leaf, name, strlen(name) + 1);
+    }
+
+    char **args = calloc((size_t)argc + 2, sizeof(*args));
+    if (!args) {
+        perror("tam wipe");
+        return 1;
+    }
+    args[0] = path;
+    for (int i = 0; i < argc; ++i)
+        args[i + 1] = argv[i];
+    if (setenv("TAM_WIPE_VERSION", TAM_COMMAND_VERSION, 1) == 0)
+        execv(path, args);
+    perror("tam: cannot start the wipe helper");
+    free(args);
+    return 1;
+
+missing:
+    fprintf(stderr, "tam: cannot locate the wipe helper\n");
+    return 1;
+}
+
 int main(int argc, char **argv)
 {
     /* A failed check is reported as such, not as a pending update. */
@@ -1210,6 +1255,9 @@ int main(int argc, char **argv)
     }
     if (strcmp(arg, "ask") == 0) {
         return tam_cmd_ask(argc - 2, argv + 2);
+    }
+    if (strcmp(arg, "wipe") == 0) {
+        return cmd_wipe(argc - 2, argv + 2);
     }
     if (strcmp(arg, "upgrade") == 0) {
         return tam_cmd_upgrade(argc - 2, argv + 2);

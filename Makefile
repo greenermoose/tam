@@ -32,6 +32,7 @@ CULTIVAR_ROOT ?=
 DOCDIR ?= /usr/share/doc
 DATADIR  ?= $(PREFIX)/share/tamlinux/knowledge
 MANDIR   ?= $(PREFIX)/share/man
+WIPEDIR ?= $(PREFIX)/share/tamlinux/wipe
 BASHCOMPDIR ?= $(PREFIX)/share/bash-completion/completions
 
 PKG_CONFIG ?= pkg-config
@@ -170,6 +171,7 @@ _test: _test-command
 
 _test-command: command $(BUILD)/tam-test
 	@$(RUN_TIMED) "Command integration tests (tests/run.sh)" tests/run.sh $(CURDIR)/$(BUILD)/tam-test
+	@$(RUN_TIMED) "Wipe tests (test_wipe.py)" python3 -B -m unittest discover -s tests -p 'test_wipe.py' -q
 	@$(RUN_TIMED) "Upgrade tests (test_upgrade.py)" python3 -B -m unittest discover -s tests -p 'test_upgrade.py' -q
 	@$(RUN_TIMED) "Renderer golden tests (tests/render.sh)" tests/render.sh $(CURDIR)/$(TAM)
 
@@ -279,6 +281,9 @@ install: all
 	install -m 755 bin/tam-info $(DESTDIR)$(BINDIR)/tam-info
 	install -m 755 bin/tam-tldr $(DESTDIR)$(BINDIR)/tam-tldr
 	install -m 755 bin/tam-archwiki $(DESTDIR)$(BINDIR)/tam-archwiki
+	install -d $(DESTDIR)$(WIPEDIR)
+	install -m 644 bin/wipe-profiles.json $(DESTDIR)$(WIPEDIR)/profiles.json
+	install -m 755 bin/tam-wipe $(DESTDIR)$(BINDIR)/tam-wipe
 	install -m 755 bin/tam-upgrade $(DESTDIR)$(BINDIR)/tam-upgrade
 	rm -rf $(DESTDIR)$(DATADIR)
 	install -d $(DESTDIR)$(DATADIR)
@@ -296,6 +301,8 @@ uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/tam-info
 	rm -f $(DESTDIR)$(BINDIR)/tam-tldr
 	rm -f $(DESTDIR)$(BINDIR)/tam-archwiki
+	rm -f $(DESTDIR)$(WIPEDIR)/profiles.json
+	rm -f $(DESTDIR)$(BINDIR)/tam-wipe
 	rm -f $(DESTDIR)$(BINDIR)/tam-upgrade
 	rm -rf $(DESTDIR)$(DATADIR)
 	rm -rf $(DESTDIR)$(PREFIX)/share/doc/arch-wiki/tam

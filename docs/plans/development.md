@@ -120,6 +120,7 @@ identity after the index commit, without repeating content validation.
 | `tam install` `plan`/`apply`/`verify` | Not implemented | Unimplemented installer verbs report truthfully and exit non-zero; they follow the product installation framework. |
 | `tam search [--json] TERM...` | Implemented | Returns a ranked list of corpus pages. Exact page names outrank shared keywords, and full term coverage outranks partial coverage. Use `--json` for scripting. |
 | `tam ask <question>` | Implemented | Opt-in, grounded question answering over the corpus with mandatory citations; never starts a daemon. |
+| `tam wipe [--list \| --review RUN_DIR]` | Source implemented; live image and hardware qualification pending | Inventory and offline firmware Purge from a Linux VT with reviewed media profiles and per-drive records. See the [wipe station guide](../wipe.md). |
 | `tam upgrade` / `tam switch STAGE` | Implemented in source; real source-build acceptance pending | Discover Development/Test/Run/Release, compare independent versions, build selected source into isolated development-prefix generations, pin releases and recover. [TCK6–TCK8](upgrade.md) records implementation and remaining acceptance. |
 
 `--pipe` explicitly requests text. `--terse` provides minimal machine tokens for piping situations; `--verbose` provides exhaustive details and diagnostics; default output adheres to the "Goldilocks" screen budget (≤24 lines). Redirected output contains no terminal
@@ -451,6 +452,8 @@ record remains explicit in that plan and the index; it is not silently closed.
   without interactive consent.
 
 ## Decision record
+
+- **2026-11-30:** Command 0.73.0 (minor) adds offline `tam wipe` with native NVMe and SATA sanitization backends, scoped drive approval, and text and JSON evidence. The production approval list is empty pending qualification. Corpus version unchanged by this feature.
 
 - **2026-11-30:** Command 0.72.3 (patch): libtam P04 consumer migration. Every strtol/strtoul/atoi/atol in src/ goes through src/num.h (num_field, num_ufield, num_lead, num_hex2) on libtam's tam_parse: corpus index columns, fold and sandbox link IDs, page attributes (colspan, rows, size, exit, after), Arch Wiki, tldr and man offsets, Info tag-table offsets, percent escapes, the Ollama port and HTTP status, PKEXEC_UID, COLUMNS and the sandbox head -n. Whole fields no longer accept a numeric prefix with trailing text (an attribute of 2x was read as 2; now it falls back to its default). Corpus version unchanged.
 - **2026-11-30:** Command 0.72.2 (patch): libtam P08 consumer migration. `tam_cells_next` in src/display.c steps by extended grapheme cluster (`tam_uni_grapheme_next`) and sizes each with `tam_uni_cluster_width` instead of `mbrtowc` + `wcwidth`, so flags, ZWJ emoji and combining accents measure and move as one unit, independent of the locale. Controls and invalid bytes stay one-cell U+FFFD steps of their own (CR and LF remain two steps). Render golden tests/render/clusters pins table alignment. Corpus version unchanged.

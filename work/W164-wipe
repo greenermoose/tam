@@ -1,0 +1,42 @@
+W164 OFFLINE DRIVE PURGE
+
+Date: 2026-11-30
+AI harness: codex 0.172.0
+AI model: gpt-6.2-sol
+Commits: This work is recorded in the same commit.
+
+GUIDANCE
+
+  Fred: "Add a wipe command to tam so we can do an NIST SP 800-88 Rev. 2
+  purge of laptops we acquire before putting Tamlinux on them. For ideas,
+  consider hdparm, nvme-cli, nwipe, and similar programs. The goal is to
+  be able to put tam on a USB drive, boot from that USB, and run tam wipe
+  on a laptop to erase its physical storage media and be able to produce
+  a certificate of erasure with details of the sanitization to the NIST
+  SP 800-88 Rev. 2 Purge standard. I must be able to run tam wipe from a
+  kernal VT after booting into Arch Linux core or a similar rootstock.
+  We will be creating an ISO that has tam at /usr/bin/tam. I believe the
+  kernel will be loaded into memory and run from the USB drive so that
+  we're able to wipe all the other physical storage media of the laptop."
+
+  Fred: "Implement the plan."
+
+DONE
+
+  - Command 0.73.0 adds tam wipe, its Linux ioctl helper, and guidance
+    for live boot, qualification, and retaining per-drive evidence.
+  - Built the C command. Command integration, renderer and upgrade
+    tests pass. Eighteen wipe fixtures pass, including refused
+    submissions and separate verification and validation.
+
+FAILED
+
+  - The repository checker reports the pre-existing sandbox/playpen
+    map mismatch and an overlapping session's unfinished plan index.
+  - Archiso VT and drive firmware paths await live qualification. The
+    production image profile list is empty. No device was erased.
+
+HANDOFF
+
+  - Use docs/wipe.md when assembling the wipe ISO and qualifying
+    authorized sacrificial media. Keep the default profile list empty.

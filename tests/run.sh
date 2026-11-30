@@ -99,7 +99,7 @@ pass "--help, -h, help, --terse, and --verbose"
 # The command version is asserted here; the corpus version comes from the
 # corpus itself, so a corpus release needs no change to this file.
 corpus_version=$(cat "$knowledge/version")
-"$TAM" --version | grep -q '^tam command 0.72.3' || fail "--version missing command version"
+"$TAM" --version | grep -q '^tam command 0.73.0' || fail "--version missing command version"
 TAM_TEST_BIN="$TAM" python3 -B tests/test_bundle_identity.py || fail "bundle identity and ownership"
 python3 -B tests/test_documentation.py || fail "optional documentation and native identity"
 "$TAM" --version | grep -q "^knowledge corpus $corpus_version" || fail "--version missing corpus version"
@@ -110,6 +110,12 @@ python3 -B tests/test_documentation.py || fail "optional documentation and nativ
 if "$TAM" -v extra >/dev/null 2>&1; then fail "-v with extra args exited 0"; fi
 iso "$TAM" --version | grep -q 'unavailable' || fail "missing cultivar metadata note"
 pass "--version, -v, and -V"
+
+# Wipe help must work from a command build without a live image.
+wipe_help=$(iso "$TAM" wipe --help) || fail "tam wipe --help failed"
+printf '%s\n' "$wipe_help" | grep -q '^usage: tam wipe' || fail "wipe usage missing"
+printf '%s\n' "$wipe_help" | grep -q -- '--review' || fail "wipe review option missing"
+pass "wipe help is available offline"
 
 # Source upgrade help and argument validation remain offline and write-free.
 upgrade_help=$(iso "$TAM" upgrade --help) || fail "tam upgrade --help failed"

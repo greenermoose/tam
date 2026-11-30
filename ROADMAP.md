@@ -4,8 +4,8 @@
 knowledge system, combining an offline HTML/man/info/Arch-Wiki pager with
 a three-level teaching corpus.
 
-- **Current version:** command `0.72.0` / corpus `0.141.1` (branch `dev`)
-- **Current Command Version:** `0.72.3`.
+- **Current version:** command `0.73.0` / corpus `0.141.1` (branch `dev`)
+- **Current Command Version:** `0.73.0`.
 - **Current Corpus Version:** `0.141.1`.
 - **Progress:** 3 of 4 phases done (P1–P3 done on `dev`; P4 deferred on
   Fred's word)
@@ -17,7 +17,7 @@ a three-level teaching corpus.
 
 | Branch | Command / corpus | Meaning |
 | --- | --- | --- |
-| `dev` | 0.72.3 / 0.141.1 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
+| `dev` | 0.73.0 / 0.141.1 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
 
 ## Phase summary
 
@@ -66,6 +66,7 @@ a three-level teaching corpus.
 | **0.72.1 command** | Build against `libtam` 0.20.7 and pin it in `source-build.json` | Done (2026-11-30) |
 | **0.72.2 command** | Measure and step text by grapheme cluster with `libtam`'s Unicode 17.0.0 table instead of `wcwidth` | Done (2026-11-30) |
 | **0.72.3 command** | Read numbers in indexes, page attributes, links and arguments with `libtam`'s strict `tam_parse` | Done (2026-11-30) |
+| **0.73.0 command** | Offline drive Purge and per-drive evidence with [tam wipe](docs/wipe.md) | Source implemented; live image and hardware qualification pending |
 | **0.139.1 corpus** | Retarget Tamlinux C compile standard from C11 to C17 across active code and current docs (following 0.139.0 path metadata) | Done (2026-11-26) |
 | **0.140.0 corpus** | Desktop > Typography series from the beginning of writing to research practice: formats, kernel fonts, shaping, foundries, printing history, glossary, sources and three paths | Done (2026-11-28) |
 | **0.140.1 corpus** | Expand the SFNT title and breadcrumb to "SFNT (Scalable Font)" and carry the expansion in the summary and keywords | Done (2026-11-28) |

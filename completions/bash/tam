@@ -6,7 +6,7 @@ _tam_completions() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    local subcommands="show welcome hello hi explain whatis search man info tldr archwiki inspect check install ask upgrade switch help"
+    local subcommands="show welcome hello hi explain whatis search man info tldr archwiki inspect check install ask wipe upgrade switch help"
     local global_flags="--help -h --pipe --terse --verbose --version -v -V"
 
     if [ "$COMP_CWORD" -eq 1 ]; then
@@ -84,6 +84,13 @@ _tam_completions() {
                 COMPREPLY=()
             else
                 COMPREPLY=($(compgen -W "--model --server --json --pipe --help -h" -- "$cur"))
+            fi
+            ;;
+        wipe)
+            if [[ "$prev" == --review ]]; then
+                compopt -o dirnames
+            else
+                COMPREPLY=( $(compgen -W '--list --review --help' -- "$cur") )
             fi
             ;;
         upgrade)

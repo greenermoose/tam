@@ -71,6 +71,9 @@ tam \- terminal entry point, offline guide, and system inspector for Tamlinux
 .RI [ --server \ URL ]
 .IR QUESTION
 .br
+.B tam wipe
+.RI [ --list | --review \ RUN_DIR ]
+.br
 .B tam upgrade
 .RI [ --check | --apply ]
 .RI [ --channel \ STAGE ]
@@ -256,6 +259,15 @@ Tamlinux installation framework overview. Component installation commands will b
 .TP
 .B tam ask \fR[\fB\-\-json\fR] [\fB\-\-model\fR \fIMODEL\fR] [\fB\-\-server\fR \fIURL\fR] \fIQUESTION\fR
 Ask a grounded question answered strictly from the offline knowledge corpus via a local LLM inference server (e.g. Ollama). Strictly offline by default; requires explicit interactive consent to download models; never runs background daemons; mandates source citations.
+.TP
+.B tam wipe \fR[\fB\-\-list\fR | \fB\-\-review\fR \fIRUN_DIR\fR]
+Purge an approved internal drive from a root kernel VT on the x86-64 wipe USB.
+List mode reads the detected inventory without modifying storage.
+Interactive mode requires a separate mounted ext4 or FAT report USB and
+explicit confirmation for each drive. Review mode takes an existing attempt
+directory on that report volume. Accepted verification yields a text
+certificate and JSON evidence. Use a live image with an exact reviewed
+profile for each eligible model and firmware.
 .TP
 .B tam upgrade \fR[\fB\-\-check|\-\-apply\fR] [\fB\-\-channel\fR \fISTAGE\fR] [\fB\-\-json\fR]
 Checks Development, Test, Run and Release source metadata from the fixed public tam repository. Checks require curl and bounded HTTPS requests; ordinary help, version reporting and guide browsing remain offline.
