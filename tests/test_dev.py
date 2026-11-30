@@ -422,6 +422,55 @@ class DevLoopTest(unittest.TestCase):
         self.assertNotIn("0.33.7 corpus", roadmap.split("## 4.", 1)[1])
         self.assertIn("\n| **0.32.1 command** | Fix helper | Done (2026-10-20) | Fix helper |\n\n## 4.", roadmap)
 
+    def test_history_rows_append_after_last_version_row_in_phases_roadmap(self):
+        root, _ = self.make_fixture()
+        roadmap_path = root / "ROADMAP.md"
+        roadmap_path.write_text(
+            """# tam roadmap
+
+- **Current version:** command `0.32.0` / corpus `0.33.6` (branch `dev`)
+- **Current Command Version:** `0.32.0`.
+- **Current Corpus Version:** `0.33.6`.
+
+| Branch | Command / corpus | Meaning |
+| --- | --- | --- |
+| `dev` | 0.32.0 / 0.33.6 | Newest source; installed only in the developer's `~/.local` prefix. |
+
+## Phases and milestones
+
+### Phase P3: Subject library (0.57-0.72 / 0.90-0.140)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **0.33.6 corpus** | Guide root index wording | Done (2026-10-20) |
+
+### Phase P4: Future horizons (0.73+ / 0.142+)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **TBD** | Follow-up plans | Deferred |
+| **TBD** | Installer execution | Deferred |
+
+## How a milestone is done
+
+Milestones pass checks.
+""",
+            encoding="utf-8",
+        )
+        dev_mod.apply_corpus_version_edits(
+            root, "0.33.6", "0.33.7", "Clarify using index", "2026-10-20"
+        )
+        roadmap = roadmap_path.read_text()
+        self.assertIn(
+            "| **0.33.7 corpus** | Clarify using index | Done (2026-10-20) | Clarify using index |",
+            roadmap,
+        )
+        # The delivered row joins the delivered phase table, ahead of P4 and its TBD rows.
+        p3_table = roadmap.split("### Phase P3", 1)[1].split("### Phase P4", 1)[0]
+        self.assertIn("| **0.33.7 corpus** |", p3_table)
+        p4_table = roadmap.split("### Phase P4", 1)[1].split("## How a milestone is done", 1)[0]
+        self.assertNotIn("0.33.7 corpus", p4_table)
+
     def test_version_bump_fails_loudly_without_a_delivered_history_table(self):
         root, _ = self.make_fixture()
         roadmap_path = root / "ROADMAP.md"

@@ -338,7 +338,10 @@ def write_staged(texts):
             path.write_text(text, encoding="utf-8")
 
 
-HISTORY_HEADING_RE = re.compile(r"^## [0-9]+\. Delivered history$", re.M)
+HISTORY_HEADING_RE = re.compile(
+    r"^## (?:[0-9]+\. Delivered history|Phases and milestones)$", re.M
+)
+VERSION_ROW_RE = re.compile(r"^\|\s*\*\*\d+\.\d+\.\d+[^\n]*\|[ \t]*$", re.M)
 
 
 def history_row_present(text, ver_str, kind):
@@ -348,11 +351,16 @@ def history_row_present(text, ver_str, kind):
 
 
 def insert_history_row(texts, roadmap, ver_str, kind, summary, today):
-    """Append the version's row to the end of the Delivered history table.
+    """Append the version's row after the last delivered version row.
 
-    The table is found by its section heading, wherever the section sits, and
-    a missing section or table fails loudly: make check-repo requires the row.
-    An existing row for the version is left as it is.
+    The section is found by its heading, wherever the section sits: the
+    current '## Phases and milestones' section (whose phase tables hold the
+    delivered rows alongside TBD follow-ups) or a legacy
+    '## N. Delivered history' section. The row goes after the last row whose
+    bold cell opens with a version number, so TBD and phase-summary rows
+    never capture it. A missing section or table fails loudly: make
+    check-repo requires the row. An existing row for the version is left as
+    it is.
     """
     text = staged_text(texts, roadmap)
     if history_row_present(text, ver_str, kind):
@@ -360,14 +368,20 @@ def insert_history_row(texts, roadmap, ver_str, kind, summary, today):
     heading = HISTORY_HEADING_RE.search(text)
     if heading is None:
         raise DevError(
-            f"{roadmap.name}: no '## N. Delivered history' section for the {ver_str} {kind} row; "
+            f"{roadmap.name}: no Delivered history section ('## Phases and milestones' "
+            f"or '## N. Delivered history') for the {ver_str} {kind} row; "
             "no version file was changed (run make check-repo)"
         )
     next_heading = re.compile(r"^## ", re.M).search(text, heading.end())
     section_end = next_heading.start() if next_heading else len(text)
-    last_row = None
-    for m in re.finditer(r"^\|[^\n]*\|[ \t]*$", text[heading.end():section_end], flags=re.M):
-        last_row = m
+    section = text[heading.end():section_end]
+    version_rows = list(VERSION_ROW_RE.finditer(section))
+    if version_rows:
+        last_row = version_rows[-1]
+    else:
+        last_row = None
+        for m in re.finditer(r"^\|[^\n]*\|[ \t]*$", section, flags=re.M):
+            last_row = m
     if last_row is None:
         raise DevError(
             f"{roadmap.name}: the Delivered history section has no table for the {ver_str} {kind} row; "
