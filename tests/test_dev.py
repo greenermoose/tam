@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import pty
+import re
 import select
 import shutil
 import subprocess
@@ -470,6 +471,34 @@ Milestones pass checks.
         self.assertIn("| **0.33.7 corpus** |", p3_table)
         p4_table = roadmap.split("### Phase P4", 1)[1].split("## How a milestone is done", 1)[0]
         self.assertNotIn("0.33.7 corpus", p4_table)
+
+    def test_index_paths_cover_all_makefile_index_outputs(self):
+        # The Makefile's INDEX (used by install's check-clean-tree) and
+        # dev.py's INDEX_PATHS (polled by the index follow-up commit) must
+        # name the same generated outputs; when 0.137.0 added the derived
+        # search/anchors indexes to the Makefile only, make dev left them
+        # uncommitted and install-corpus refused the dirty tree.
+        makefile = (Path(DEV_SCRIPT).parents[1] / "Makefile").read_text()
+        chunks = []
+        for line in makefile.splitlines():
+            if not chunks:
+                m = re.match(r"^INDEX\s*:?=\s*(.*)$", line)
+                if m:
+                    chunks.append(m.group(1))
+            elif chunks[-1].rstrip().endswith("\\"):
+                chunks[-1] = chunks[-1].rstrip()[:-1] + line
+            else:
+                break
+        self.assertTrue(chunks, "Makefile INDEX definition not found")
+        make_outputs = set(" ".join(chunks).split())
+        self.assertEqual(
+            set(dev_mod.INDEX_PATHS), make_outputs,
+            "dev.py INDEX_PATHS drifted from the Makefile INDEX outputs",
+        )
+        self.assertTrue(
+            set(dev_mod.INDEX_PATHS) <= set(dev_mod.GENERATED_EXACT),
+            "every step-7 index path must also classify as generated, never edit",
+        )
 
     def test_version_bump_fails_loudly_without_a_delivered_history_table(self):
         root, _ = self.make_fixture()

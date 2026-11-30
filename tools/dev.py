@@ -34,6 +34,8 @@ GENERATED_EXACT = frozenset({
     "knowledge/index.kinds.tsv",
     "knowledge/index.skills.tsv",
     "knowledge/index.paths.tsv",
+    "knowledge/index.search.tsv",
+    "knowledge/index.anchors.tsv",
     "knowledge/coverage.json",
     "knowledge/component-coverage.json",
     "knowledge/.build_id",
@@ -45,6 +47,8 @@ INDEX_PATHS = (
     "knowledge/index.kinds.tsv",
     "knowledge/index.skills.tsv",
     "knowledge/index.paths.tsv",
+    "knowledge/index.search.tsv",
+    "knowledge/index.anchors.tsv",
     "knowledge/coverage.json",
     "knowledge/component-coverage.json",
 )
