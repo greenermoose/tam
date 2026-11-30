@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><title>MPC</title>
+<meta name="topic" content="glossary-mpc">
+<meta name="summary" content="A C library for correctly rounded complex-number arithmetic.">
+<meta name="keywords" content="MPC, complex arithmetic, complex floating point, correct rounding, GNU MPC, complex numbers">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / MPC</p></nav>
+<p>MPC does arithmetic on complex numbers with the same correct-rounding guarantee that <a href="glossary/m/mpfr.html">MPFR</a> gives to real numbers.</p>
+<section data-level="novice"><p>A complex number has two parts: a real part and an imaginary part, written like 3 + 4i. MPC stores each part as a high-precision value and defines addition, multiplication, square roots, and similar operations on the pair, so programs that work with waves, signals, or electrical circuits get trustworthy answers.</p></section>
+<section data-level="learner"><p>MPC is built on <a href="glossary/g/gmp.html">GMP</a> and <a href="glossary/m/mpfr.html">MPFR</a>: each part of a complex value is an <code>mpfr_t</code> float at the program's chosen <a href="glossary/p/precision.html">precision</a>, and MPC operations round the pair correctly under the active <a href="glossary/r/rounding.html">rounding</a> mode. That matters because naive complex formulas can lose digits badly; the textbook multiplication of two complex values, for example, can <a href="glossary/o/overflow.html">overflow</a> intermediate terms even when the true result fits. MPC uses rearranged algorithms that avoid those spurious failures. Calculator stacks reach it through system packages such as libmpc, which GNOME Calculator and KCalc count among their numeric dependencies.</p><details class="q"><summary>Why not just store two ordinary doubles and combine them with the textbook formulas?</summary><p>Because the intermediate steps can overflow, underflow, or cancel even when the final answer is representable. MPC evaluates the parts with extra care and rounds the pair correctly, so the library result stays trustworthy where hand-rolled formulas fail.</p></details></section>
+<section data-level="expert"><p>MPC follows the same design contract as MPFR lifted to the complex plane: operations behave as if computed exactly and rounded once per part, with branch cuts for multi-valued functions matching the C99 and IEEE conventions for complex elementary functions. Internally it manages working precision above the target precision to guarantee the final rounding, which makes complex transcendental functions the most expensive operations in the stack. MPC never stands alone: it needs MPFR for the real and imaginary limbs and GMP underneath that, so depending on MPC pulls in all three GNU libraries. Programs that only need real arithmetic link MPFR without MPC; anything evaluating complex roots, impedances, or spectra at controlled precision wants the full triple.</p></section>
+<p>See also: <a href="glossary/g/gmp.html">GMP</a>; <a href="glossary/m/mpfr.html">MPFR</a>; <a href="glossary/p/precision.html">Precision</a>; <a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a>.</p>
+<h2>Sources and further reading</h2><p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

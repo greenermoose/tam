@@ -1,0 +1,74 @@
+W167-math-libraries
+
+Asked (verbatim):
+  Find the tam knowledge corpus in the tam repo. I believe there is
+  already some information about numeric representation. Make sure that
+  all these libraries have a definition page in the glossary. Update
+  other knowledge corpus pages as necessary to ensure that the topic is
+  fully covered. The goal is for a reader with no background to be able
+  to become an expert in math libraries on Linux.
+
+  Here is a transcript with another muse session so you understand what
+  knowledge I want to capture:
+
+  [Calculator and library notes supplied: Qalculate! (libqalculate,
+  GMP + MPFR, mpq_t/mpfr_t, interval bounds, ex-CLN v2.0), GNOME
+  Calculator (GCalc, MPFR + MPC over GMP, 1000-bit internal, Vala),
+  galculator (__float128 via libquadmath, 112-bit, fixed precision),
+  KCalc (KNumber, GMP + MPFR + MPC), SpeedCrunch (HNumber from GNU bc
+  code, 150-digit ceiling, 50 shown, 256-bit integers, Qt-only);
+  pacman -S commands for all five calculators.]
+
+  go
+
+  commit
+
+AI harness: muse 1.4.25 (Muse Code 1.4.25 (1.4.25-R9361.1)).
+AI model: Muse Spark; no logged model ID in the session store.
+Transcript: Retained privately by the author.
+
+Done:
+  - Eight three-level glossary pages: glossary/g/gmp.html,
+    glossary/m/mpfr.html, glossary/m/mpc.html,
+    glossary/l/libquadmath.html, glossary/b/bc.html,
+    glossary/l/libqalculate.html, glossary/g/gcalc.html,
+    glossary/k/knumber.html.
+  - New teaching page
+    knowledge/programming/numeric/math-libraries.html (novice,
+    learner, expert plus quizzes; no new path step).
+  - Cross-links: numeric hub Explore row, fractions page See also
+    link and MPFR table row, arbitrary-precision GMP link.
+  - Corpus version 0.144.0; ROADMAP.md and
+    docs/plans/development.md decision record updated; indexes
+    rebuilt. Desktop apps survey page left untouched (recorded
+    Tamlinux judgement, not general knowledge).
+
+Checked against:
+  knowledge/programming/numeric/*.html,
+  knowledge/glossary/f/floating-point.html,
+  knowledge/glossary/i/ieee-754.html,
+  knowledge/glossary/a/arbitrary-precision.html,
+  knowledge/glossary/p/precision.html,
+  knowledge/glossary/b/bcd.html, knowledge/glossary/b/blas.html,
+  docs/corpus-authoring.md, docs/templates/single.html,
+  tools/lint-corpus.py, tam AGENTS.md (corpus lane), work/README-work,
+  public-ai-blame.md and the ai-blame skill,
+  pacman -Q/-Si qalculate-gtk gmp mpfr libmpc, /usr/lib/libquadmath.
+
+Failed / blocked:
+  - None. tam-work binary resolves only inside the tam checkout;
+    claims were made from there.
+
+Commits:
+  - (filled when the session closes)
+
+Next:
+  - Nothing unless Fred asks for learner review or a push.
+
+Verified:
+  - tools/lint-corpus.py on all new and edited pages: clean.
+  - make corpus: 2005 pages, indexes current.
+  - make corpus-and-test: passed (zebra and 128-bit placement
+    warnings are pre-existing in untouched files).
+  - build/tam show --pipe math-libraries and glossary-mpfr: OK.
+  - index.search.tsv carries the new topics and keywords.

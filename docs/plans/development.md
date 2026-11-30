@@ -453,6 +453,10 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Corpus 0.144.0 (minor): Math libraries on Linux.
+  Eight glossary pages (GMP, MPFR, MPC, libquadmath, GNU bc, libqalculate,
+  GCalc, KNumber), the math-libraries teaching page in
+  programming/numeric/, and numeric cross-links. Command version unchanged.
 - **2026-11-30:** Corpus 0.143.0 (minor): glossary page for NIST SP 800-88
   (Guidelines for Media Sanitization), linked from the N letter hub, the NIST
   glossary entry and Media sanitisation. Command version unchanged.

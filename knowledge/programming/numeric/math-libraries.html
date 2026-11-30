@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Math libraries on Linux</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="math-libraries">
+<meta name="summary" content="How GMP, MPFR, MPC, quad floats and decimal code power Linux calculators.">
+<meta name="keywords" content="math library, GMP, MPFR, MPC, libquadmath, quad precision, GNU bc, decimal arithmetic, qalculate, gnome calculator, kcalc, galculator, speedcrunch, correct rounding, arbitrary precision">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/numeric/index.html">
+<meta name="prereqs" content="fractions-and-floating-point">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/numeric/index.html">Numbers in computers</a> / Math libraries on Linux</p></nav>
+
+<p>Five Linux calculators can show the same sum, yet compute with different machinery underneath. This page maps that machinery so you can pick the right tool and the right library.</p>
+
+<section data-level="novice">
+<h2>Same sums, different engines</h2>
+<p>A calculator is two things: the buttons you see and the engine that does the arithmetic. On Linux the visible choices include Qalculate!, GNOME Calculator, galculator, KCalc, and SpeedCrunch, installable on Arch Linux with <code>pacman -S qalculate-gtk</code>, <code>pacman -S gnome-calculator</code>, <code>pacman -S galculator</code>, <code>pacman -S kcalc</code>, and <code>pacman -S speedcrunch</code>. Three of them share one engine family, and two go their own way.</p>
+<h3>Why it matters</h3>
+<p>The engine decides how many digits you can trust. An engine that rounds early can turn a long chain of sums into a wrong answer; an engine that tracks uncertainty tells you when to stop trusting the last digits. Picking a calculator without knowing its engine is like buying a car without asking what fuel it takes.</p>
+<h3>How to think about it</h3>
+<p>Picture three calculators sharing one big, careful library, one carrying a fixed long ruler, and one counting in decimal the way you learned at school. The shared library is the most careful, the ruler is the fastest, and the decimal counter is the most familiar.</p>
+</section>
+
+<section data-level="learner">
+<h2>Meet the two camps</h2>
+<p><strong>Goal:</strong> explain which calculators share machinery and what each camp gains and gives up.</p>
+<p>The shared camp is a stack of three GNU libraries. <a href="glossary/g/gmp.html">GMP</a> does exact integers and rationals of unbounded size. <a href="glossary/m/mpfr.html">MPFR</a> builds floating-point arithmetic on GMP at any precision the program chooses, rounding every operation correctly. <a href="glossary/m/mpc.html">MPC</a> builds complex-number arithmetic on both. Qalculate! computes through <a href="glossary/l/libqalculate.html">libqalculate</a>, GNOME Calculator through <a href="glossary/g/gcalc.html">GCalc</a>, and KCalc through <a href="glossary/k/knumber.html">KNumber</a>, and all three engines rest on this same stack. A normal C double carries only 53 bits, about 15 to 16 decimal digits, and cannot even hold 0.1 exactly; these calculators pick wider precisions and stay correct inside them.</p>
+<p>The outliers each choose something smaller. galculator uses <a href="glossary/l/libquadmath.html">libquadmath</a> <code>__float128</code>: 112-bit binary arithmetic with about 34 decimal digits at fixed precision, so it starts instantly with no big-number library to load but cannot grow precision on demand. SpeedCrunch uses its own HNumber type derived from <a href="glossary/b/bc.html">GNU bc</a> number code: decimal arithmetic that stores a <code>bc_num</code> internally, capped at 150 digits with up to 50 shown and integers up to 256 bits. Decimal storage makes <code>0.1 + 0.2</code> behave as school arithmetic says it should, and the build needs only Qt, with no GMP, MPFR, or MPC.</p>
+<h3>What just happened</h3>
+<p>One family buys correctness by choosing precision per value and rounding each step provably right; the two loners buy simplicity by fixing the rules in advance, quad binary in one case and bounded decimal in the other. The price of the shared stack is larger dependencies and slower arithmetic; the price of the loners is a ceiling they cannot pass.</p>
+<h3>Try it</h3>
+<p>Open any two of the calculators and evaluate <code>1/3 &times; 3</code>, then subtract the result from 1. The shared-stack calculators show the leftover explicitly or absorb it in guarded precision; the fixed-precision ones show you exactly where their ruler ends. Predict which camp shows the cleaner zero before you press equals.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Both calculators agree.</dt><dd>Short sums rarely separate the camps. Chain dozens of operations, or divide numbers that have no exact binary form, and the engines start to disagree in the last digits.</dd>
+<dt>You expected the decimal one to win everywhere.</dt><dd>Decimal storage fixes decimal inputs such as 0.1, but 1/3 still repeats in base ten. Bounded decimal is familiar, not exact.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Which three calculators share the GMP plus MPFR plus MPC stack?</i></summary>
+<p>Qalculate! (through libqalculate), GNOME Calculator (through GCalc), and KCalc (through KNumber). galculator uses libquadmath and SpeedCrunch uses bc-derived decimal code.</p>
+</details>
+<details class="q">
+<summary><i>Why can galculator start faster yet never exceed 34 digits?</i></summary>
+<p>It uses the compiler's fixed 128-bit float type with no allocator or precision bookkeeping in the arithmetic path. Fixed means fast, and fixed means capped.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: engines and trade-offs</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Engine</th><th>Core types</th><th>Precision</th><th>Strengths</th><th>Limits</th></tr>
+<tr><td><a href="glossary/l/libqalculate.html">libqalculate</a> (Qalculate!)</td><td>GMP <code>mpq_t</code>, MPFR <code>mpfr_t</code>, upper and lower bounds</td><td>Chosen per value, interval-tracked</td><td>Exact rationals, units, uncertainty bounds</td><td>Large dependency, bound bookkeeping cost</td></tr>
+<tr><td><a href="glossary/g/gcalc.html">GCalc</a> (GNOME Calculator)</td><td>MPFR and MPC over GMP</td><td>1000 bits internal, rounded for display</td><td>Huge headroom, simple display</td><td>Full GNU closure, wrapper overhead</td></tr>
+<tr><td><a href="glossary/k/knumber.html">KNumber</a> (KCalc)</td><td>GMP integers, MPFR floats</td><td>Chosen per value</td><td>Four modes over one value, KDE integration</td><td>Full GNU triple as dependency</td></tr>
+<tr><td><a href="glossary/l/libquadmath.html">libquadmath</a> (galculator)</td><td><code>__float128</code>, 112-bit binary</td><td>Fixed, about 34 digits</td><td>Tiny, fast, no allocator</td><td>Cannot grow; 0.1 still inexact</td></tr>
+<tr><td><a href="glossary/b/bc.html">bc-derived HNumber</a> (SpeedCrunch)</td><td>Decimal <code>bc_num</code></td><td>Fixed, 150 digits internal, 50 shown, 256-bit integers</td><td>Decimal-correct change, Qt-only build</td><td>Hard ceiling; decimal division needs scale discipline</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Correct rounding means each operation returns what the infinitely precise result would round to, so error stays bounded by half a unit in the last place per step. The shared stack pays for that guarantee with per-value precision metadata and limb allocation; GCalc's 1000-bit policy pushes the rounding floor hundreds of digits below any interactive display. Fixed engines skip the bookkeeping: quad floats round in software at 113 significand bits, and bc-derived decimals truncate division at the configured scale. Interval engines such as libqalculate go one step further and propagate both bounds, making error growth visible instead of merely bounded.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Rational numerator growth: repeated GMP rational arithmetic can swell denominators through GCD steps; convert to float or round when ratios stop being informative.</li>
+<li>Double rounding through display: engines that round wide then round again for show are safe only because the internal width is enormous; narrowing GCalc-style headroom without analysis reintroduces the hazard.</li>
+<li>Silent quad saturation: <code>__float128</code> rounds past 34 digits without warning, so document the assumption instead of treating quad output as exact.</li>
+<li>Decimal scale dependence: bc-style division truncates at scale, so auditing a SpeedCrunch chain means checking the scale, not just the digits.</li>
+<li>Complex intermediates: naive complex formulas overflow where MPC's rearranged algorithms do not; real-only programs should not hand-roll complex pairs.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a>; <a href="glossary/a/arbitrary-precision.html">Arbitrary precision</a>; <a href="glossary/p/precision.html">Precision</a>; <a href="glossary/i/ieee-754.html">IEEE 754</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="glossary/g/gmp.html">GMP</a>, <a href="glossary/m/mpfr.html">MPFR</a>, <a href="glossary/m/mpc.html">MPC</a>, <a href="glossary/l/libquadmath.html">libquadmath and __float128</a>, <a href="glossary/b/bc.html">bc</a>, <a href="glossary/l/libqalculate.html">libqalculate</a>, <a href="glossary/g/gcalc.html">GCalc</a>, <a href="glossary/k/knumber.html">KNumber</a>, <a href="programming/numeric/integers.html">Whole numbers in binary memory</a>, <a href="programming/numeric/fast-numerical-computing.html">Fast numerical computing</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/numeric/fast-numerical-computing.html">Fast numerical computing</a> &mdash; how vector and matrix libraries trade precision for speed at scale.</li>
+<li><a href="programming/numeric/integers.html">Whole numbers in binary memory</a> &mdash; the integer side of the story, including arbitrary-precision integers.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="paths/numeric-systems.html">Numbers and how computers use them</a> &mdash; the five-stage path through this track.</li>
+<li><a href="glossary/a/arbitrary-precision.html">Arbitrary precision</a> &mdash; the growth idea behind the shared stack.</li>
+</ul>
+</body>
+</html>

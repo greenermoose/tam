@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><title>GCalc</title>
+<meta name="topic" content="glossary-gcalc">
+<meta name="summary" content="The Vala number library behind GNOME Calculator, computing at 1000 bits.">
+<meta name="keywords" content="GCalc, libgcalc, GNOME Calculator, gnome-calculator, MPFR, MPC, 1000 bits, Vala">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/g/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/g/index.html">Terms beginning with G</a> / GCalc</p></nav>
+<p>GCalc is the number engine of GNOME Calculator, written in Vala and computing far more precisely than it displays.</p>
+<section data-level="novice"><p>GNOME Calculator looks simple, with basic, scientific, financial, and programming modes, and it runs natively on modern Wayland desktops. Underneath, GCalc does every sum at very high internal precision and only rounds at the moment it shows you the answer, so display rounding almost never corrupts the next step of a chained calculation.</p></section>
+<section data-level="learner"><p>GCalc depends on <a href="glossary/m/mpfr.html">MPFR</a> and <a href="glossary/m/mpc.html">MPC</a>, with <a href="glossary/g/gmp.html">GMP</a> underneath them, which puts GNOME Calculator in the same arithmetic family as Qalculate! despite being a completely separate codebase in a different language. The widely cited internal working precision is 1000 bits, roughly 300 decimal digits, after which results are rounded for display. That headroom means ordinary chains of school, finance, or programming-mode arithmetic never approach the rounding floor, while keeping the visible behaviour of a pocket calculator.</p><details class="q"><summary>If GCalc computes at 1000 bits, why does the display show only a few digits?</summary><p>Display and computation are separate jobs. Computing wide and rounding once at the end keeps intermediate steps exact, while showing every carried digit would bury the answer in noise.</p></details></section>
+<section data-level="expert"><p>The Vala implementation wraps MPFR and MPC in GObject-style number types, trading raw throughput for integration with the GNOME platform: reference counting, introspection, and UI data flow come free, while number-heavy loops pay wrapper overhead per operation. Depending on GCalc pulls in the full GNU numeric closure (MPFR, MPC, GMP), so its installed footprint resembles the other shared-stack calculators rather than the lightweight <a href="glossary/l/libquadmath.html">libquadmath</a> route. The 1000-bit working precision is a policy choice, not a hardware limit: it is large enough that double rounding through display is harmless for interactive use, and small enough that single MPFR values stay cheap. Programs reusing GCalc inherit that policy along with the engine.</p></section>
+<p>See also: <a href="glossary/m/mpfr.html">MPFR</a>; <a href="glossary/m/mpc.html">MPC</a>; <a href="glossary/p/precision.html">Precision</a>; <a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a>.</p>
+<h2>Sources and further reading</h2><p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

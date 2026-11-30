@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><title>KNumber</title>
+<meta name="topic" content="glossary-knumber">
+<meta name="summary" content="The number type behind KCalc, spanning simple, scientific, statistic and base modes.">
+<meta name="keywords" content="KNumber, KCalc, kcalc, KDE calculator, GMP, MPFR, numeral system, statistics mode">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/k/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/k/index.html">Terms beginning with K</a> / KNumber</p></nav>
+<p>KNumber is the number type that powers KCalc, the KDE calculator, across its simple, scientific, statistics, and numeral-system modes.</p>
+<section data-level="novice"><p>KCalc is the calculator that ships with KDE. It handles everyday sums, scientific functions, statistics, and switching between binary, octal, decimal, and hexadecimal. KNumber is the shared code underneath all four modes, so a value typed in one mode keeps its meaning when viewed in another.</p></section>
+<section data-level="learner"><p>KNumber requires <a href="glossary/g/gmp.html">GMP</a> at build time and links against the GMP and <a href="glossary/m/mpfr.html">MPFR</a> libraries; its install-time dependencies include the GMP, MPC, and MPFR system libraries. The float side moved to MPFR specifically to improve floating-point precision over whatever came before, which is the same upgrade story the rest of the shared stack tells: exact integers from GMP, correctly rounded floats from MPFR. That puts KCalc in the same arithmetic family as Qalculate! and GNOME Calculator, with the KDE integration as the visible difference.</p><details class="q"><summary>What do the four KCalc modes share?</summary><p>One KNumber value. The modes are different views and function sets over the same underlying number, so switching bases never re-parses an approximation.</p></details></section>
+<section data-level="expert"><p>KNumber's dependency shape is the full GNU triple at the packaging level: build tooling needs GMP headers, while the runtime closure covers GMP, MPFR, and MPC libraries. The MPFR migration for floats follows the standard pattern of carrying extra working precision per value and rounding once at display, which fixes the classic failure of binary-mode conversions amplifying double rounding. Statistics accumulations benefit most, since long sums of similar-magnitude values stay stable longer at MPFR precisions than in doubles. As with the other shared-stack calculators, embedding KNumber outside KCalc means accepting the whole triple as a dependency.</p></section>
+<p>See also: <a href="glossary/g/gmp.html">GMP</a>; <a href="glossary/m/mpfr.html">MPFR</a>; <a href="glossary/p/precision.html">Precision</a>; <a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a>.</p>
+<h2>Sources and further reading</h2><p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>
