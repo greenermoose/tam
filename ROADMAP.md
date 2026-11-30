@@ -5,7 +5,7 @@ knowledge system, combining an offline HTML/man/info/Arch-Wiki pager with
 a three-level teaching corpus.
 
 - **Current version:** command `0.72.0` / corpus `0.141.1` (branch `dev`)
-- **Current Command Version:** `0.72.0`.
+- **Current Command Version:** `0.72.1`.
 - **Current Corpus Version:** `0.141.1`.
 - **Progress:** 3 of 4 phases done (P1–P3 done on `dev`; P4 deferred on
   Fred's word)
@@ -17,7 +17,7 @@ a three-level teaching corpus.
 
 | Branch | Command / corpus | Meaning |
 | --- | --- | --- |
-| `dev` | 0.72.0 / 0.141.1 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.14.0, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
+| `dev` | 0.72.1 / 0.141.1 | Active development on `dev`: C17 compile standard, learning-path presentation, `libtam` 0.20.7, derived CLI-aware search, canonical IDs, expanded curricula including the typography and clipboards series, the expanded SFNT glossary title, Northern Torch `tam-pane` trial status, and the `tam-pane` default in `tam-start`. |
 
 ## Phase summary
 
@@ -63,6 +63,7 @@ a three-level teaching corpus.
 | **0.63–0.69 / 0.100–0.128** | Interactive `<tam-sandbox>` simulations across 229 pages, `tam-bud` & Info support, networking/windowing/kernel curricula | Done (2026-11-25) |
 | **0.70–0.71 / 0.129–0.138** | `libtam` 0.10–0.14 adoption, canonical IDs, derived CLI-aware search, databases/email/texting/lifecycle curricula, goal-path contracts | Done (2026-11-26) |
 | **0.72.0 command** | Learning-path presentation: friendly intro, in-page menu, fixed categories, and outcome/prerequisites/time details in `tam:paths` | Done (2026-11-26) |
+| **0.72.1 command** | Build against `libtam` 0.20.7 and pin it in `source-build.json` | Done (2026-11-30) |
 | **0.139.1 corpus** | Retarget Tamlinux C compile standard from C11 to C17 across active code and current docs (following 0.139.0 path metadata) | Done (2026-11-26) |
 | **0.140.0 corpus** | Desktop > Typography series from the beginning of writing to research practice: formats, kernel fonts, shaping, foundries, printing history, glossary, sources and three paths | Done (2026-11-28) |
 | **0.140.1 corpus** | Expand the SFNT title and breadcrumb to "SFNT (Scalable Font)" and carry the expansion in the summary and keywords | Done (2026-11-28) |

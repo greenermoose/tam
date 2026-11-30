@@ -452,6 +452,7 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Command 0.72.1 (patch): build against libtam 0.20.7 and pin it in source-build.json (047afbb). The build now refuses an older libtam (pkg-config floor and a TAM_VERSION guard in src/tam.c). `make test-command` passes against 0.20.7, as it did against 0.15.2. tam-upgrade still accepts pins from libtam 0.8.0 so older tam commits remain installable. Corpus version unchanged. Recorded in libtam work/W36.
 - **2026-11-28:** Corpus 0.140.2 (patch): the developer asked that the
   knowledge corpus say Tamlinux is trialing its own `tam-pane` compositor
   under Northern Torch. Following `plans/P33-northern-torch.md`, the corpus
