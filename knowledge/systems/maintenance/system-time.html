@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>How a Linux host knows the time</title>
+<meta name="topic" content="system-time">
+<meta name="summary" content="How Linux keeps the date and time: the battery clock, the running kernel clock, time zones, and network correction.">
+<meta name="keywords" content="system time, date, time, clock, RTC, real-time clock, timezone, UTC, NTP, timedatectl, hwclock, chrony, systemd-timesyncd, system-time">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/maintenance/index.html">
+<meta name="kind" content="explanation">
+<meta name="skills" content="troubleshooting.novice, troubleshooting.learner, troubleshooting.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/maintenance/index.html">System Maintenance and Reliability</a> / How a Linux host knows the time</p></nav>
+
+<p>This page explains where a Linux computer gets the date and time you see, from its battery-powered clock through the running system clock to time zones and network correction.</p>
+<h2>Before this</h2><p><a href="hardware/foundations/quartz-clock.html">How a quartz crystal keeps time for a computer</a></p>
+<p>Your computer's sense of time is a stack of three answers: a clock that runs while the power is off, a clock that runs while the system is up, and a translation of that raw count into your town's local time. Each layer fixes a weakness of the one below.</p>
+
+<section data-level="novice">
+<h2>Three clocks in one computer</h2>
+<p>First, a small battery-powered hardware clock keeps ticking while the machine is off, so it wakes up knowing roughly what day it is. Second, once Linux starts, the <a href="glossary/k/kernel.html">kernel</a> runs its own software clock that counts forward from what the hardware clock said, paced by the steady quartz beat. Third, the system translates that count into local time for your town, and quietly checks accurate clocks over the network to correct any drift.</p>
+<h3>How to think about it</h3>
+<p>Think of a traveler with a wristwatch, a notebook, and a phone. The wristwatch (hardware clock) runs during the flight. The notebook (system clock) counts the minutes of each meeting once the day starts. The phone call home (network time) checks the real hour and fixes the notebook when it drifted.</p>
+<h3>Why the translation matters</h3>
+<p>The machine counts in one worldwide time, but you read the clock in your town's time. The same moment is a different wall-clock hour in Sydney and in Fred's city, and may even be a different date. That translation is called the time zone, and getting it wrong makes every timestamp on the machine misleading.</p>
+<h3>New words</h3>
+<dl>
+<dt>Hardware clock (RTC)</dt>
+<dd>A battery-powered clock that keeps time while the computer is off. Linux reads it once at startup.</dd>
+<dt>System clock</dt>
+<dd>The kernel's running count of time, started from the hardware clock and kept by software while the machine is up.</dd>
+<dt>Time zone</dt>
+<dd>The rules that translate worldwide time into local wall-clock time, including daylight-saving shifts.</dd>
+<dt>Network time</dt>
+<dd>Accurate time fetched over the network with <a href="glossary/n/ntp.html">NTP</a>, used to correct the system clock's drift.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read your machine's time without changing it</h2>
+<p><strong>Goal:</strong> you will be able to read the current time in worldwide and local form, and tell which layer each answer comes from.</p>
+<p><strong>Before you start:</strong> every command here only reads. Nothing below changes your clock, your time zone, or any service.</p>
+<h3>The three commands</h3>
+<p><code>date</code> shows the system's current local time. <code>date -u</code> shows the same instant in worldwide time (UTC), so comparing the two reveals your time-zone offset. <code>timedatectl</code> summarizes the whole stack: local time, worldwide time, the hardware clock, the time zone, and whether network synchronization is active. <code>hwclock --show --utc</code> reads the battery clock directly, though containers and some virtual machines hide it.</p>
+<h3>Explore: compare local time with worldwide time</h3>
+<tam-sandbox
+  title="Try it: compare local and worldwide time"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Compare local and worldwide time">
+  <tam-cmd match="date" hint="Look for the value that answers the task.">
+    <out>Mon Nov 30 12:28:56 EST 2026</out>
+  </tam-cmd>
+  <tam-cmd match="date -u" goal="true">
+    <out>Mon Nov 30 17:28:56 UTC 2026</out>
+  </tam-cmd>
+  <tam-init>Try: date</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try date (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<p>Both commands describe the same instant. The five-hour gap is the time-zone offset, not a disagreement. If the two ever differ by a non-whole-hour amount that matches no real zone, suspect a misconfigured time zone rather than a broken clock.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The clock is wrong after every reboot</dt>
+<dd>The battery clock is the usual suspect: a dead coin cell forgets the time when power is off, and each boot starts from a stale value until the network corrects it. A machine that cannot reach the network keeps the wrong time.</dd>
+<dt>Timestamps jump on a dual-boot machine</dt>
+<dd>Two systems can disagree about what the hardware clock means: Linux expects it in worldwide time by default, while another system may store local time there. Each boot then starts from a misread value. The fix is to make both systems agree on one interpretation.</dd>
+<dt><code>timedatectl</code> cannot reach the system bus</dt>
+<dd>In a container or a minimal rescue shell the status service may be unreachable. Fall back to <code>date</code> and <code>date -u</code>, which read the system clock directly.</dd>
+</dl>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q">
+<summary><i>Why do <code>date</code> and <code>date -u</code> show different hours for the same instant?</i></summary>
+<p>They translate one worldwide moment into two wall-clock readings. The difference is your time-zone offset, including any daylight-saving shift in force.</p>
+</details>
+<details class="q">
+<summary><i>A laptop shows the right time online but the wrong time after a weekend powered off. Which layer failed?</i></summary>
+<p>The hardware clock layer. It is supposed to carry time across power-off on its battery, so a stale reading after being off points at a dead coin cell or a clock the firmware misread at boot.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: the Linux time stack</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Layer</th><th>What it does</th><th>Typical source of truth</th></tr>
+<tr><td>Hardware clock (RTC)</td><td>Survives power-off; read once at boot, written back at shutdown</td><td>Coin-cell-backed chip paced by a 32.768 kHz crystal</td></tr>
+<tr><td>Kernel system clock</td><td>Counts while running; offers CLOCK_REALTIME and CLOCK_MONOTONIC</td><td>TSC or selected clocksource, steered by correction daemon</td></tr>
+<tr><td>Correction daemon</td><td>Steers rate and offset against network references</td><td>NTP client such as chrony or systemd-timesyncd; PTP where hardware stamps packets</td></tr>
+<tr><td>Time-zone translation</td><td>Converts UTC counts to local wall time</td><td>tzdata database via /etc/localtime; TZ variable overrides per process</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The kernel keeps two faces of time. CLOCK_REALTIME is the wall calendar: it can be stepped or slewed by correction and jumps on manual setting. CLOCK_MONOTONIC never jumps; it measures elapsed durations for timeouts and profiling. Correction daemons prefer slewing (slightly speeding or slowing the clock) over stepping, because steps break programs that assume time moves forward smoothly. At boot the kernel seeds CLOCK_REALTIME from the RTC, then the daemon disciplines it against <a href="glossary/n/ntp.html">NTP</a> servers using delay and offset estimates. Time zones are data, not arithmetic: the tzdata database records each region's history of offsets and daylight-saving rules, and /etc/localtime selects which region the machine displays.</p>
+<h3>Edge cases</h3>
+<ul>
+<li><strong>Leap seconds:</strong> UTC occasionally gains a 61st second to stay near Earth's rotation. Kernels smear or step it depending on configuration; distributed logs should record UTC with its leap flag rather than assuming every minute has 60 seconds.</li>
+<li><strong>RTC in local time:</strong> the dual-boot pitfall above. Linux defaults to RTC in UTC; interpret the hardware clock consistently everywhere or every handoff misreads it.</li>
+<li><strong>Virtual machines and containers:</strong> guests usually inherit time from the host and may lack an RTC device. Correct the host; a guest that also runs its own correction daemon can fight the host's steering.</li>
+<li><strong>No network:</strong> isolated machines drift with their quartz alone, roughly seconds per month at 20 ppm. Plan periodic manual calibration for air-gapped hosts.</li>
+</ul>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary>Why does the kernel offer both CLOCK_REALTIME and CLOCK_MONOTONIC instead of one true clock?</summary>
+<p>Because wall time must be correctable and elapsed time must be unbreakable. Correcting the calendar (NTP slew, manual set, leap second) necessarily moves REALTIME, which would corrupt timeouts and measurements; MONOTONIC gives programs a second handle that only ever moves forward at a steady rate.</p>
+</details>
+</section>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="hardware/foundations/quartz-clock.html">How a quartz crystal keeps time for a computer</a> &mdash; the physical beat underneath this stack.</li>
+<li><a href="hardware/foundations/earth-timekeeping.html">How Earth keeps time</a> &mdash; zones, the date line, seasons, and tides behind the numbers.</li>
+<li><a href="systems/maintenance/logs.html">Truthful system diagnostics and logs</a> &mdash; reading timestamps when diagnosing.</li>
+<li><a href="systems/boot/boot-time.html">Why startup took as long as it did</a> &mdash; where the clock matters during boot.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li>The <code>date(1)</code>, <code>hwclock(8)</code>, <code>timedatectl(1)</code>, and <code>localtime(5)</code> manual pages on your system &mdash; the authoritative reference for each layer.</li>
+<li><a href="https://en.wikipedia.org/wiki/Network_Time_Protocol">Network Time Protocol</a> &mdash; how network correction estimates offset and delay (online).</li>
+<li><a href="https://en.wikipedia.org/wiki/Tz_database">tz database</a> &mdash; how time-zone rules are recorded and updated (online).</li>
+</ul>
+</body>
+</html>

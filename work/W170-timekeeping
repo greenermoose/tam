@@ -1,0 +1,77 @@
+W170 TIMEKEEPING SERIES
+
+Asked (verbatim):
+  In the tam knowledge corpus, explain how a quartz crystal keeps
+  time for a computer. How does quartz turn into a "steady
+  metronome"? Also explain how computers know what time it is. Do
+  a series on how a Linux host knows the current time and date.
+  And explain the international date line, seasons, time keeping,
+  why days are becoming shorter and then will become longer.
+  Discuss the role of the moon and the sun on tides, days, years,
+  and other ways we keep time on Earth.
+
+AI harness: muse 1.4.25 (Muse Code 1.4.25 (1.4.25-R9361.1)).
+AI model: Muse Spark; no logged model ID in the session store.
+Transcript: Retained privately by the author.
+
+Done:
+  - Added knowledge/glossary/q/quartz-crystal.html, topic
+    glossary-quartz-crystal, with novice/learner/expert sections,
+    a Q hub row, and a Learn more link to the teaching page. It
+    disambiguates from glossary/q/quartz.html (macOS Quartz).
+  - Added knowledge/hardware/foundations/quartz-clock.html, topic
+    quartz-clock: piezoelectric resonance, the oscillator loop,
+    32.768 kHz divide-down to 1 Hz, PLL multiply-up to GHz, jitter
+    vs drift, ppm math, and a read-only clocksource sandbox.
+  - Added knowledge/systems/maintenance/system-time.html, topic
+    system-time: hardware clock, kernel system clock
+    (CLOCK_REALTIME vs CLOCK_MONOTONIC), time-zone translation,
+    NTP slew vs step, dual-boot and VM edge cases, and a
+    date/date -u sandbox with fixed sample output.
+  - Added knowledge/hardware/foundations/earth-timekeeping.html,
+    topic earth-timekeeping: time zones, the zigzag date line,
+    tilt-driven seasons, solar vs sidereal day, short-term
+    speedups over tidal braking, lunar vs solar tides with spring
+    and neap cycles, lunar/solar/lunisolar calendars, and older
+    plus atomic timekeeping. TZ date-line sandbox included.
+  - Hub rows in foundations, maintenance, and Q-glossary indexes;
+    cross-links between the three teaching pages; corpus version
+    0.146.0 (minor); ROADMAP.md and docs/plans/development.md
+    decision record updated; indexes rebuilt.
+
+Checked against:
+  knowledge/hardware/foundations/circuits-and-power.html and
+  knowledge/hardware/foundations/computer-timescales.html (page
+  pattern, sandbox and quiz conventions), knowledge/systems/
+  maintenance/commands.html and knowledge/systems/maintenance/
+  logs.html (skills and hub pattern), knowledge/glossary/q/qml.html
+  and knowledge/glossary/n/ntp.html (glossary pattern),
+  docs/corpus-authoring.md, docs/corpus-style.md,
+  docs/corpus-pedagogy.md, tam AGENTS.md (corpus lane, shared
+  claims), read-only `date`, `hwclock`, `timedatectl`,
+  /usr/share/zoneinfo probes, `make corpus` and
+  `make corpus-and-test` output, build/tam show --pipe rendering
+  of all four topics, and build/tam explain queries ("how does
+  quartz keep time", "linux system time", "international date
+  line", "tides moon sun") listing the intended pages first.
+
+Failed / blocked:
+  - None. Sandbox host has no RTC, bus, or chrony; pages teach
+    general Linux mechanisms with fixed sample output and name no
+    Tamlinux-specific time daemon.
+
+Commits:
+  - (this change; hash recorded after commit)
+
+Next:
+  - Nothing unless Fred asks for learner review or a push.
+
+Verified:
+  - make corpus-and-test: passed (corpus checks, component
+    coverage, tooling unit tests, check-repo).
+  - build/tam show --pipe renders all four new topics with
+    breadcrumbs and all three level sections.
+  - build/tam explain finds each intended page for quartz,
+    system-time, date-line, and tides queries.
+  - git status shows only claimed paths; no session IDs, home
+    paths or private repo names in the diff.

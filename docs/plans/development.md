@@ -453,6 +453,7 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Corpus 0.146.0 (minor): add the timekeeping series: the quartz-crystal glossary entry, the quartz-clock teaching page (piezoelectric resonance to seconds and gigahertz), the system-time teaching page (RTC, system clock, time zones, NTP correction), and the earth-timekeeping teaching page (zones, date line, seasons, day-length change, tides, calendars), with hub rows and cross-links. Command version unchanged.
 - **2026-11-30:** Corpus 0.145.0 (minor): add the ATA (Advanced Technology Attachment) glossary page with novice/learner/expert sections, an A hub row, and Learn more links to SATA and ATA Secure Erase. Command version unchanged.
 - **2026-11-30:** Corpus 0.144.1 (patch): expand bare-acronym glossary
   titles to MPFR (Multiple Precision Floating-Point Reliable Library) and

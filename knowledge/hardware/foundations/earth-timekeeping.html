@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>How Earth keeps time</title>
+<meta name="topic" content="earth-timekeeping">
+<meta name="summary" content="Time zones, the date line, seasons, tides, and calendars: how the sun and moon set Earth's clocks.">
+<meta name="keywords" content="earth timekeeping, date line, international date line, time zone, season, solstice, equinox, tide, moon, sun, day length, leap second, calendar, year, month">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/foundations/index.html">
+<meta name="kind" content="explanation">
+<meta name="skills" content="hardware.novice, hardware.learner, hardware.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/foundations/index.html">Physical foundations</a> / How Earth keeps time</p></nav>
+
+<p>This page explains the clocks written across the sky and sea: why noon moves with longitude, where the date changes, why seasons turn, and how the sun and moon set the length of days, months, and years.</p>
+<p>Computers count quartz ticks, but people named the units. Every time zone, season, tide table, and calendar is Earth's motions translated into human agreements, and your computer's clock displays the result.</p>
+
+<section data-level="novice">
+<h2>The sun and moon are Earth's first clocks</h2>
+<p>The sun sets the day. Earth spins once, the sun appears to circle the sky, and that round trip is one day. The moon sets the month: it circles Earth roughly every four weeks, and its changing shape marks that journey. The sun sets the year too: Earth circles the sun once, and the seasons turn full circle.</p>
+<h3>Why noon is not the same everywhere</h3>
+<p>Earth is round and spinning, so the sun can only be overhead in one strip of places at a time. When it is noon where you stand, it is already evening east of you and still morning west of you. Time zones are the agreement that neighboring places share one clock reading, so trains, broadcasts, and meetings work.</p>
+<h3>Where the date changes</h3>
+<p>If every zone kept shifting its clock westward, the count of days would drift around the planet. So the world agrees on a line in the Pacific Ocean where the date steps: cross it eastward and the calendar goes back a day; cross it westward and it jumps forward. The line zigzags around islands so each community keeps one date.</p>
+<h3>Why seasons turn</h3>
+<p>Seasons come from Earth's tilt, not its distance from the sun. One hemisphere leans toward the sun for half the year, getting longer days and higher noon sun: summer. Half a year later it leans away: winter. The equator barely leans at all, so the tropics know wet and dry seasons more than hot and cold ones.</p>
+<h3>New words</h3>
+<dl>
+<dt>Time zone</dt>
+<dd>An agreement that a region shares one clock reading, counted as hours ahead of or behind worldwide time.</dd>
+<dt>International date line</dt>
+<dd>The agreed line in the Pacific where the calendar date steps forward or back by one day.</dd>
+<dt>Solstice</dt>
+<dd>The year's longest or shortest day, when one hemisphere leans most toward or away from the sun.</dd>
+<dt>Equinox</dt>
+<dd>The two days each year when day and night are nearly equal worldwide, as the tilt turns sideways to the sun.</dd>
+<dt>Tide</dt>
+<dd>The twice-daily rise and fall of the sea, pulled mostly by the moon's gravity and partly by the sun's.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read the sky's clocks on your computer</h2>
+<p><strong>Goal:</strong> you will be able to show that one instant has many local readings, and explain which motion of Earth each reading comes from.</p>
+<p><strong>Before you start:</strong> the commands below only display time in different zones. They change nothing on your system.</p>
+<h3>One instant, three readings</h3>
+<p>The <code>date</code> command prints the same moment through different zone rules when you set the <code>TZ</code> variable in front of it. The moment never changes; only the translation does. Pick zones on opposite sides of the date line and the calendar date itself differs.</p>
+<h3>Explore: stand on both sides of the date line</h3>
+<tam-sandbox
+  title="Try it: one instant on both sides of the date line"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Compare one instant across the date line">
+  <tam-cmd match="TZ=Pacific/Auckland date -d '2026-06-21 12:00 UTC'" hint="Look for the value that answers the task.">
+    <out>Mon Jun 22 00:00:00 NZST 2026</out>
+  </tam-cmd>
+  <tam-cmd match="TZ=Pacific/Midway date -d '2026-06-21 12:00 UTC'" goal="true">
+    <out>Sun Jun 21 01:00:00 SST 2026</out>
+  </tam-cmd>
+  <tam-init>Try: TZ=Pacific/Auckland date -d '2026-06-21 12:00 UTC'</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try TZ=Pacific/Auckland date -d '2026-06-21 12:00 UTC' (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<p>The same noon in worldwide time is Monday in Auckland and still Sunday in Midway. Nearly a full calendar day separates two islands of the same ocean. That gap is the date line at work, not a clock error.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The zone name is rejected</dt>
+<dd>Zone names must match the tzdata database exactly, such as <code>Pacific/Auckland</code>. A misspelled zone falls back silently or errors; list installed zones rather than guessing.</dd>
+<dt>Two places share a clock reading but not a date</dt>
+<dd>That is expected near the date line. Hours can nearly match while dates differ, because the date step and the hour offset are separate agreements.</dd>
+</dl>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q">
+<summary><i>Why does the date line zigzag instead of running straight down one meridian?</i></summary>
+<p>So island nations and their communities keep a single date. A straight line would split neighboring islands, or even one country, across two calendar days.</p>
+</details>
+<details class="q">
+<summary><i>Why is it summer in Sydney while it is winter in Berlin?</i></summary>
+<p>Because seasons come from tilt, not distance. In December the southern hemisphere leans toward the sun while the northern hemisphere leans away, so the two cities get opposite seasons at the same moment.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: rotation, orbits, tides, and calendars</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Motion</th><th>Period it sets</th><th>What complicates it</th></tr>
+<tr><td>Earth spins on its axis</td><td>Day: 24 h solar, 23 h 56 min sidereal</td><td>Tidal braking, winds, quakes, core shifts</td></tr>
+<tr><td>Moon orbits Earth</td><td>Month: 29.5 days of phases, 27.3 days against the stars</td><td>Sun's pull, elliptical orbit, nodal precession</td></tr>
+<tr><td>Earth orbits the sun, tilted 23.4 degrees</td><td>Year: 365.25 days of seasons</td><td>Elliptical orbit, axial precession, perturbations</td></tr>
+<tr><td>Moon and sun pull the oceans</td><td>Tides: mostly twice daily, spring and neap monthly</td><td>Coastlines, basins, resonance, weather</td></tr>
+</table>
+<h3>Days that shorten, then lengthen</h3>
+<p>A solar day is not one exact spin: Earth must turn a little extra each day because it also moved along its orbit. The length of the day wobbles for two separate reasons. Through the year, the tilt and the elliptical orbit make solar days longer or shorter by up to half a minute, which sundials show and quartz clocks ignore. Across years and centuries, the moon's gravity drags the oceans and brakes Earth's spin, lengthening the day about two milliseconds per century, while winds, melting ice, earthquakes, and motions deep inside Earth speed or slow the spin by milliseconds from year to year. When reports say recent years held record-short days that will lengthen again, they mean this second wobble: a short-term speedup, likely from core and atmosphere exchanges, riding on top of the moon's slow, steady braking. Leap seconds exist because atomic time ignores all of this while Earth does not, so UTC occasionally inserts a second to keep the two within shouting distance.</p>
+<h3>The moon's pull and the sun's pull on tides</h3>
+<p>Tides are bulges of water following the moon, with a smaller bulge following the sun. The moon dominates because it is close: its gravity differs more across Earth's diameter than the sun's does, and that difference, not raw strength, raises tides. When sun, moon, and Earth line up at new and full moon, the pulls add and tides run highest (spring tides); at quarter moons they partly cancel (neap tides). Coastlines then reshape the schedule: basins resonate, straits delay, and some shores see one tide a day instead of two.</p>
+<h3>Years, months, and the calendars that reconcile them</h3>
+<p>No whole number of moon cycles fits a year: twelve phase-months make about 354 days, eleven short of the seasons. Calendars are reconciliation schemes. Lunar calendars keep the months and let the seasons drift; solar calendars such as the Gregorian keep the seasons with leap days and let the months drift from the moon; lunisolar calendars insert whole leap months to serve both. The Gregorian rule (a leap day every four years, skipped on century years unless divisible by 400) holds the calendar to about half a minute of drift per year.</p>
+<h3>Older and other ways of keeping time</h3>
+<ul>
+<li><strong>Shadow and flow:</strong> sundials read the sun's angle, water clocks and sandglasses meter flow, and bells and drums broadcast the canonical hour before personal clocks existed.</li>
+<li><strong>Bells, prayer, and factory time:</strong> canonical hours, prayer times, and shift whistles divided days by custom long before zones were standardized for railways in the 19th century.</li>
+<li><strong>Atomic time:</strong> since 1967 the second is defined by cesium atom transitions. International Atomic Time runs perfectly steadily; UTC stays near Earth by adding leap seconds, which computers must be taught to expect.</li>
+</ul>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary>Why can the moon raise higher tides than the far more massive sun?</summary>
+<p>Tides respond to the difference in pull across Earth's width, which falls with the cube of distance, while total gravity falls with the square. The moon's closeness wins the difference contest even though the sun wins the total-force contest, so lunar tides run about twice the solar ones.</p>
+</details>
+</section>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="systems/maintenance/system-time.html">How a Linux host knows the time</a> &mdash; how these agreements reach your screen.</li>
+<li><a href="hardware/foundations/quartz-clock.html">How a quartz crystal keeps time for a computer</a> &mdash; the beat that counts between corrections.</li>
+<li><a href="hardware/foundations/computer-timescales.html">Time and timescales in computing</a> &mdash; how fast each tick is spent.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/International_Date_Line">International Date Line</a> &mdash; the line's path and history (online).</li>
+<li><a href="https://en.wikipedia.org/wiki/Season">Season</a> &mdash; tilt, solstices, and equinoxes (online).</li>
+<li><a href="https://en.wikipedia.org/wiki/Tide">Tide</a> &mdash; lunar and solar components, spring and neap cycles (online).</li>
+<li><a href="https://en.wikipedia.org/wiki/Leap_second">Leap second</a> &mdash; why UTC and atomic time need reconciling (online).</li>
+</ul>
+</body>
+</html>
