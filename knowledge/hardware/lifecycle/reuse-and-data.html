@@ -5,7 +5,7 @@
 <meta name="skills" content="lifecycle.novice, lifecycle.learner, lifecycle.expert">
 <meta name="topic" content="reuse-and-data">
 <meta name="summary" content="Back up first, then sanitise storage with a verified Clear, Purge or Destroy method before a device changes hands.">
-<meta name="keywords" content="reuse, backup, data sanitisation, NIST SP 800-88, Clear, Purge, Destroy, verification">
+<meta name="keywords" content="reuse, backup, data sanitisation, NIST SP 800-88 Rev. 2, Clear, Purge, Destroy, verification">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="hardware">
 <meta name="parent" content="hardware/lifecycle/index.html">
@@ -56,13 +56,14 @@ sanitisation step.</p>
 <li>Back up the files you must keep to another device or service, and confirm the copy is readable.</li>
 <li>List every storage location in the machine, including any second drive.</li>
 <li>Choose a sanitisation category from
-<cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88r1</a></cite>: Clear for
-ordinary reuse, Purge when stronger assurance is needed.</li>
+<cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>: Clear for
+lower-assurance reuse under known trust, Purge when the device will go to a stranger or needs stronger
+assurance.</li>
 <li>Apply the chosen method to each storage location.</li>
 <li>Verify the result and keep a short record of what was done.</li>
 </ol>
-<p>Destroy is a separate category for media being retired, not the normal route when the whole device is
-passed on.</p>
+<p>Destroy is a separate category for media being retired, for wipe failures, or when destruction was
+requested — not the normal route when a verified Purge leaves the drive usable.</p>
 
 <h3>Try it</h3>
 <p>Write the same five-step plan for a device you know. Replace the laptop with your device, name its storage
@@ -95,43 +96,47 @@ made first means the files survive whatever happens to the device during the wor
 <h3>Reference</h3>
 <table>
 <tr><th>Category</th><th>Intended use</th><th>What to record</th></tr>
-<tr><td>Clear</td><td>Ordinary reuse of the device</td><td>Method, storage locations covered, verification
+<tr><td>Clear</td><td>Lower-assurance reuse under known trust</td><td>Method, storage locations covered, verification
 result</td></tr>
-<tr><td>Purge</td><td>Higher assurance for sensitive data</td><td>Method, coverage, verification result and
+<tr><td>Purge</td><td>Resale or donation to a stranger; higher assurance</td><td>Method, coverage, verification result and
 any limits</td></tr>
-<tr><td>Destroy</td><td>Media leaving service</td><td>Destruction method and confirmation for each item</td></tr>
+<tr><td>Destroy</td><td>Failed wipe, unwipeable media, or requested destruction</td><td>Destruction method and confirmation for each item</td></tr>
 </table>
-<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88r1</a></cite> defines
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite> defines
 Clear, Purge and Destroy and treats verification as part of the process. Choose the category from the risk of
-the data and the future use of the media, not from the speed of the method.</p>
+the data and the future use of the media, not from the speed of the method. For techniques, certificates, tools
+and traps, follow
+<a href="security/media-sanitization/index.html">Media sanitisation</a>.</p>
 
 <h3>How it works</h3>
 <p>The choice between repairing and buying new is a <a href="glossary/l/life-cycle-assessment.html">life-cycle</a>
 question, not a slogan. Repair and upgrades usually preserve more of the existing product's embodied
 resources, but the useful comparison is product-specific: a device with a replaceable battery and a long
 remaining life is unlike one with a failed soldered processor. Compare like with like before repeating a
-general claim.</p>
+general claim. On the data side, a verified Purge is the usual bar when the next owner is a stranger.</p>
 
 <h3>Edge cases and failure modes</h3>
 <ul>
 <li>A device may contain several storage devices, including removable cards and small soldered memories.</li>
 <li>A backup that has never been read back is a guess, not evidence.</li>
 <li>Sanitising storage does not address data already synced to another account; check those separately.</li>
+<li>A failed verification means Destroy for that media, never quiet resale of the original drive.</li>
 </ul>
 
 <section class="quiz"><h3>Check yourself</h3>
-<details class="q open"><summary><i>Why is Purge not automatically better than Clear for every handover?</i></summary><p>Purge
-gives stronger assurance but can cost time and may affect media differently. The right category follows the
-sensitivity of the data and the next use of the device. For ordinary reuse, a verified Clear is often
-sufficient; for sensitive data, Purge or separate media handling may be warranted.</p></details>
+<details class="q open"><summary><i>Why is Purge the usual choice when selling a laptop to a stranger?</i></summary><p>Clear
+stops casual recovery but is not enough for that threat model. Purge uses stronger techniques that resist
+laboratory recovery while leaving the drive usable. Destroy is for media that will not be reused as storage.</p></details>
 </section>
 
 <h3>Sources</h3>
-<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88r1</a></cite>.</p>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>.</p>
 </section>
 
 <h2>Where next</h2>
 <ul>
+<li><a href="security/media-sanitization/index.html">Media sanitisation</a> &mdash; standards, certificates,
+tools and traps for verified erasure.</li>
 <li><a href="hardware/lifecycle/collection-and-depollution.html">Collection and depollution</a> &mdash; see
 what happens when reuse is no longer possible.</li>
 <li><a href="hardware/energy/sustainability.html">Sustainability and hardware longevity</a> &mdash; connect

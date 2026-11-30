@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head>
+<title>NIST media sanitisation</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="nist-media-sanitization">
+<meta name="summary" content="NIST SP 800-88 Rev. 2 Clear, Purge and Destroy outcomes, and why NIST does not certify wipe vendors.">
+<meta name="keywords" content="NIST SP 800-88, Clear, Purge, Destroy, IEEE 2883, media sanitisation, certification">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="why-erase-storage">
+<meta name="paths" content="media-sanitization:2">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / NIST media sanitisation</p></nav>
+
+<p><a href="glossary/n/nist.html">NIST</a> publishes guidance for making stored data unrecoverable. The guidance names outcomes you must achieve, not a brand of software that can stamp “NIST certified” on a shop.</p>
+
+<section data-level="novice">
+<h2>Three outcomes, one guidance document</h2>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>, published September 2025, describes three sanitisation levels: <dfn><a href="glossary/c/clear.html">Clear</a></dfn>, <dfn><a href="glossary/p/purge.html">Purge</a></dfn> and <dfn><a href="glossary/d/destroy.html">Destroy</a></dfn>. Clear stops casual recovery. Purge resists laboratory recovery while leaving the drive usable. Destroy is physical destruction of the media.</p>
+<h3>Why it matters</h3>
+<p>Choosing the wrong level leaves either leftover risk or unnecessary waste. Reselling a laptop to a stranger needs Purge, not a casual Clear alone.</p>
+<h3>How to think about it</h3>
+<p>Think of three locks: a simple latch for family reuse, a high-security bolt for sale to strangers, and melting the key and lock together when the door must never open again.</p>
+<h3>New words</h3>
+<dl>
+<dt>Clear</dt><dd>Overwrite or reset what ordinary interfaces can see; stops casual recovery.</dd>
+<dt>Purge</dt><dd>Stronger sanitisation, often the drive's own sanitize or cryptographic erase.</dd>
+<dt>Destroy</dt><dd>Physical destruction so the media cannot be reused as storage.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Choose Clear, Purge or Destroy</h2>
+<p><strong>Goal:</strong> you will be able to pick a NIST level for a described handover and say why NIST does not certify your tool.</p>
+<p>Learning path: <a href="security/media-sanitization/why-erase-storage.html?level=2">Back</a> · <a href="security/media-sanitization/nist-media-sanitization.html?level=2">Here</a> · <a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<p>Three machines leave a workshop the same week.</p>
+<ol>
+<li>A laptop returns to the same household after a drive upgrade: Clear may be enough if trust and policy agree.</li>
+<li>A laptop will be sold to a stranger: choose Purge and verify it.</li>
+<li>A failed drive will not accept sanitize commands: choose Destroy and keep the destruction record.</li>
+</ol>
+<p>Rev. 2 is a programme standard: it defines outcomes and points you to <cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite> for per-media techniques. It is not a step-by-step vendor recipe, and NIST runs no wipe-vendor certification programme.</p>
+<h3>Try it</h3>
+<p>For each of the three machines above, write one line: level chosen, one reason, and whether the drive may be resold.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Someone asks if you are NIST 800-88 certified.</dt><dd>Say no such vendor certification exists. Offer the level, IEEE technique and verification result instead.</dd>
+<dt>Clear was used for public resale.</dt><dd>Treat that as incomplete. Re-run a Purge if the drive is still in custody, or Destroy if it is not trustworthy.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Does NIST certify wipe software?</i></summary><p>No. NIST publishes guidance. There is no NIST 800-88 vendor certification. Credibility comes from method, verification and records.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Programme outcomes and IEEE techniques</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Level</th><th>Assurance aim</th><th>Typical next use</th></tr>
+<tr><td>Clear</td><td>Stop casual recovery via normal interfaces</td><td>Lower-assurance reuse under known trust</td></tr>
+<tr><td>Purge</td><td>Resist laboratory recovery; media stays usable</td><td>Resale or donation to strangers</td></tr>
+<tr><td>Destroy</td><td>Media cannot store data again</td><td>Failed wipe, request, or policy</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Rev. 2 separates organisational outcomes from media-specific commands. IEEE 2883 supplies the technique catalogue per media type. A certificate of sanitisation is recommended with “should”, not mandated with “shall”; the weight of your certificate is the quality of the record.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Claiming “NIST certified” misstates the guidance and harms trust.</li>
+<li>Naming Clear when the threat model needs Purge understates residual risk on SSDs.</li>
+<li>Destroy without a Certificate of Destruction leaves a custody gap.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does Rev. 2 point to IEEE 2883 instead of listing every command?</i></summary><p>Media interfaces change faster than the programme document. Outcomes stay stable; IEEE 2883 carries the per-media techniques such as ATA Secure Erase and NVMe Sanitize.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>;
+<cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/purge-and-destroy-methods.html">Purge and Destroy methods</a> &mdash; see the drive commands and physical options.</li>
+<li><a href="security/media-sanitization/erase-or-sanitize-wording.html">Erase or sanitise wording</a> &mdash; keep certificate language precise.</li>
+</ul>
+</body></html>

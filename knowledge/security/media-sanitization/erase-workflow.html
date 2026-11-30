@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head>
+<title>Erase workflow</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="erase-workflow">
+<meta name="summary" content="Boot from a USB erasure tool, erase, verify, certificate, then install an operating system.">
+<meta name="keywords" content="USB boot, erase workflow, verification, certificate, install after wipe">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="certificates-of-erasure">
+<meta name="paths" content="media-sanitization:5">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Erase workflow</p></nav>
+
+<p>Wipe a drive from a trusted USB environment, not from the operating system already installed on that drive. Erase, verify, record, and only then install a new system.</p>
+
+<section data-level="novice">
+<h2>Order that protects the result</h2>
+<p>Boot the erasure tool from USB. Run the sanitisation. Verify the result. If verification fails, the drive goes to Destroy. Only after a verified wipe do you file the certificate and install an operating system such as Tamlinux.</p>
+<h3>Why it matters</h3>
+<p>Wiping from the OS on the target drive can miss locked regions, fight mounted filesystems, or leave you without a clean record. Order mistakes also tempt people to install first and “wipe later”.</p>
+<h3>How to think about it</h3>
+<p>Clean the tank before you pour in fresh water. Do not taste the water until the cleaning step is checked off.</p>
+<h3>New words</h3>
+<dl>
+<dt>Verification</dt><dd>Inspection that the sanitisation command produced the intended immediate outcome.</dd>
+<dt>USB erasure tool</dt><dd>A bootable environment that talks to drives without relying on the installed OS.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Sequence a job correctly</h2>
+<p><strong>Goal:</strong> you will be able to write the erase → verify → certificate → install sequence and name the failure branch.</p>
+<p>Learning path: <a href="security/media-sanitization/certificates-of-erasure.html?level=2">Back</a> · <a href="security/media-sanitization/erase-workflow.html?level=2">Here</a> · <a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<ol>
+<li>Write a USB stick with the chosen erasure environment.</li>
+<li>Boot the laptop from that USB; confirm the target drive identity by serial.</li>
+<li>Run the Purge method for that drive type.</li>
+<li>Verify; on failure, quarantine for Destroy and stop the install path.</li>
+<li>On success, file the certificate (keep a copy off the wiped machine), then install the OS.</li>
+</ol>
+<h3>Try it</h3>
+<p>Draw a five-box flowchart including the Destroy branch. Mark where certificates are filed and where certificates must not yet exist.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Verification fails after a long erase.</dt><dd>Do not reinstall and hope. Destroy path.</dd>
+<dt>OS installed before the wipe.</dt><dd>You may have written new data over a dirty process and lost a clean job boundary. Start again from USB erase if the drive is still in custody.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why avoid wiping from the OS installed on the target drive?</i></summary><p>The installed OS may mount volumes, hold locks, or hide regions, and it is a poor place to keep the authoritative certificate. A USB tool gives a controlled environment and a clear job boundary.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Operational boundary and evidence</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Step</th><th>Done when</th></tr>
+<tr><td>Identify</td><td>Laptop and drive serials match the job sheet</td></tr>
+<tr><td>Erase</td><td>Chosen Clear/Purge method completed</td></tr>
+<tr><td>Verify</td><td>Immediate outcome inspected successfully</td></tr>
+<tr><td>Certificate</td><td>Record filed off-box with verification result</td></tr>
+<tr><td>Install</td><td>Only after verified success</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Keep certificates at least as long as you warrant the machine, ideally indefinitely and backed up. The install image is unrelated evidence; it must not replace the wipe log.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Wrong-disk selection wipes the USB or an external backup—confirm serials twice.</li>
+<li>Partial verify scripts that sample only easy LBAs miss HPA/DCO or failed namespaces.</li>
+<li>Filing a certificate before verify invents false assurance.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Where should the authoritative certificate live?</i></summary><p>Off the wiped machine: your records store, ideally backed up. The donor copy is delivered separately.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/failed-wipe-and-destruction.html">Failed wipe and destruction</a> &mdash; follow the Destroy branch.</li>
+<li><a href="security/media-sanitization/erasure-tools.html">Erasure tools</a> &mdash; choose the USB environment.</li>
+</ul>
+</body></html>

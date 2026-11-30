@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head>
+<title>Erasure traps</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="erasure-traps">
+<meta name="summary" content="Frozen drives, locked SEDs, hidden areas, bad sectors, over-provisioning, and verification versus validation.">
+<meta name="keywords" content="frozen drive, SED, HPA, DCO, bad sectors, over-provisioning, verification, validation">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="small-shop-erase-procedure">
+<meta name="paths" content="media-sanitization:9">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Erasure traps</p></nav>
+
+<p>Most wipe failures are unglamorous: locks, hidden areas, bad media and skipped checks. Rev. 2 also separates checking the immediate result from deciding the process was adequate.</p>
+
+<section data-level="novice">
+<h2>What usually bites you</h2>
+<p>Watch for frozen drives, locked self-encrypting drives, hidden areas, bad sectors, and SSD <dfn><a href="glossary/o/over-provisioning.html">over-provisioning</a></dfn> that host overwrite misses. Most important: <dfn><a href="glossary/v/verification-sanitisation.html">verification</a></dfn> of the immediate outcome, and <dfn><a href="glossary/v/validation-sanitisation.html">validation</a></dfn> as the organisational decision that the method was adequate. A failed verification means Destroy, not “try again and sell it anyway.”</p>
+<h3>Why it matters</h3>
+<p>Tools report success while missing a locked band, or operators treat a second attempt as a substitute for Destroy.</p>
+<h3>How to think about it</h3>
+<p>Verification is tasting this bowl. Validation is deciding the recipe is fit for the restaurant.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/s/security-freeze-lock.html">Security freeze lock</a></dfn></dt><dd>ATA state that blocks Secure Erase until cleared appropriately.</dd>
+<dt><dfn><a href="glossary/h/hidden-storage-areas.html">Hidden storage areas</a></dfn></dt><dd>Regions such as HPA/DCO that ordinary user commands may not touch.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Recognise failure modes</h2>
+<p><strong>Goal:</strong> you will be able to name major traps and distinguish verification from validation.</p>
+<p>Learning path: <a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Back</a> · <a href="security/media-sanitization/erasure-traps.html?level=2">Here</a> · <a href="security/media-sanitization/erase-or-sanitize-wording.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<p>A SATA SSD reports “security frozen.” Secure Erase will not run until the freeze is handled per the platform procedure. If you cannot complete a verified Purge, quarantine for Destroy. Separately, your shop validates yearly that the written NVMe method still matches IEEE 2883 practice and recovery tests.</p>
+<h3>Try it</h3>
+<p>Make a checklist with six trap names and one detection hint each. Mark which ones force Destroy if unresolved.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Verification fails twice.</dt><dd>Destroy. Do not invent a third “lucky” pass for resale.</dd>
+<dt>Overwrite ignored over-provisioning.</dt><dd>Switch to sanitize/crypto erase or Destroy; update the procedure.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>What is the difference between verification and validation in Rev. 2 terms?</i></summary><p>Verification inspects the immediate outcome of a sanitisation action. Validation is the organisational judgement that the chosen process is adequate for the risk.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Trap catalogue and Rev. 2 split</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Trap</th><th>Risk</th><th>Typical response</th></tr>
+<tr><td>Freeze lock</td><td>Secure Erase blocked</td><td>Clear freeze per procedure or Destroy</td></tr>
+<tr><td>Locked SED</td><td>Crypto erase unavailable</td><td>PSID/revert paths if controlled, else Destroy</td></tr>
+<tr><td>HPA/DCO</td><td>Hidden user data</td><td>Detect and include, or Destroy</td></tr>
+<tr><td>Bad sectors</td><td>Incomplete sanitize</td><td>Fail verify → Destroy</td></tr>
+<tr><td>Over-provisioning</td><td>Overwrite misses copies</td><td>Prefer sanitize/crypto erase</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Rev. 2’s verification/validation split stops shops from confusing a green checkbox with a sound programme. Selling after failed verification collapses both.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Firmware bugs that report sanitize success falsely — recovery tests catch patterns.</li>
+<li>Operator clears freeze incorrectly and bricks or leaves data — follow the written sheet.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is “try again and sell anyway” after failed verification unacceptable?</i></summary><p>Failed verification means the intended Purge outcome was not evidenced. Resale transfers unresolved residual risk; Destroy is the honest path for that media.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>;
+<cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/erase-or-sanitize-wording.html">Erase or sanitise wording</a> &mdash; say what you actually proved.</li>
+<li><a href="security/media-sanitization/failed-wipe-and-destruction.html">Failed wipe and destruction</a> &mdash; operational Destroy path.</li>
+</ul>
+</body></html>

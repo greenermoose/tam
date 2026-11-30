@@ -1,0 +1,48 @@
+W165-media-sanitization
+
+Asked (verbatim):
+  To the tam knowledge corpus, add a series about wiping data from hard
+  drives and other storage media. Here are some notes from Muse; capture
+  all of this knowledge. A reader should be able to go from no prior
+  knowledge to an expert-level understanding of all relevant standards
+  and techniques for data erasure and device destruction.
+  [Muse notes on NIST SP 800-88 Rev. 2, certificates, workflow, tools,
+  traps, wording; full prompt retained in the session.]
+  I accept your lean. Proceed with the plan.
+  Implement the plan as specified...
+
+Done:
+  - Plan docs/plans/media-sanitization-curriculum.md and TCK38 in
+    CHECKLISTS.md (next free TCK39).
+  - Security > Media sanitisation hub, ten ladder pages, path
+    paths/media-sanitization.html (stay-safe order 4).
+  - Glossary and bibliography for NIST Rev. 2 / IEEE 2883 practice;
+    revised bibliography/nist-800-88.html and reuse-and-data.html.
+  - sanitization.* skills; cross-links from Security, Practice,
+    Lifecycle, Storage, disk-encryption.
+  - Corpus version 0.142.0.
+
+Checked against:
+  docs/corpus-authoring.md, docs/corpus-pedagogy.md,
+  docs/plans/typography-curriculum.md,
+  docs/plans/electronic-waste-and-recycling-curriculum.md,
+  knowledge/hardware/lifecycle/reuse-and-data.html,
+  knowledge/bibliography/nist-800-88.html (updated Rev. 2),
+  Muse notes in the developer prompt (Compudopt named; Sustainable
+  Practice generalized to small refurbishing shop).
+
+Failed / blocked:
+  - Concurrent codex session holds ROADMAP.md, docs/plans/README,
+    docs/plans/development.md and work/WHATNOW for tam-wipe. Those
+    bookkeeping updates are still required when those paths are free.
+
+Next:
+  - make corpus-and-test; commit pages; index follow-up.
+  - Update ROADMAP, plan index, development.md and WHATNOW when free.
+
+Verified:
+  - make corpus: 1995 pages, indexes include media-sanitization:1..10
+  - corpus pipeline check: passed
+  - sanitization.* coverage: 10 pages, 1 path each level
+  - tam show --pipe why-erase-storage and media-sanitization: OK
+  - make check-repo: passed after docs/repo-map.md sandbox/ -> playpen/

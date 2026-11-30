@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head>
+<title>Purge and Destroy methods</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="purge-and-destroy-methods">
+<meta name="summary" content="ATA Secure Erase, NVMe sanitize, cryptographic erase, and when physical destruction is required.">
+<meta name="keywords" content="ATA Secure Erase, NVMe Sanitize, cryptographic erase, SSD, wear levelling, shredding, Destroy">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="nist-media-sanitization">
+<meta name="paths" content="media-sanitization:3">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Purge and Destroy methods</p></nav>
+
+<p>Purge uses the drive's own sanitise features so leftover data resists laboratory recovery. Destroy physically ends the media when a wipe is impossible or refused.</p>
+
+<section data-level="novice">
+<h2>Commands inside the drive, or the shredder</h2>
+<p>For a resold laptop you usually want Purge: <dfn><a href="glossary/a/ata-secure-erase.html">ATA Secure Erase</a></dfn>, <dfn><a href="glossary/n/nvme-sanitize.html">NVMe Format or Sanitize</a></dfn>, or <dfn><a href="glossary/c/cryptographic-erase.html">cryptographic erase</a></dfn>, which destroys the encryption key protecting the data. Plain overwrite is unreliable on SSDs because of <dfn><a href="glossary/w/wear-levelling.html">wear levelling</a></dfn>.</p>
+<h3>Why it matters</h3>
+<p>Choosing overwrite-only methods on flash can leave recoverable remnants in over-provisioned areas. Choosing Destroy when Purge succeeds wastes a usable drive.</p>
+<h3>How to think about it</h3>
+<p>Purge is asking the vault to erase its own contents with the manufacturer's procedure. Destroy is taking the vault to a scrap yard so nobody can open it again.</p>
+<h3>New words</h3>
+<dl>
+<dt>Cryptographic erase</dt><dd>Delete or replace the media encryption key so ciphertext becomes unreadable.</dd>
+<dt>Secure Erase</dt><dd>ATA command family that instructs a SATA drive to sanitise user data.</dd>
+<dt>NVMe Sanitize</dt><dd>NVMe command that sanitises namespaces according to the controller's supported actions.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Match method to media</h2>
+<p><strong>Goal:</strong> you will be able to name a Purge technique for HDD and SSD or NVMe, and state when Destroy is mandatory.</p>
+<p>Learning path: <a href="security/media-sanitization/nist-media-sanitization.html?level=2">Back</a> · <a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Here</a> · <a href="security/media-sanitization/certificates-of-erasure.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<p>Inventory two drives in one chassis.</p>
+<ol>
+<li>A SATA HDD: plan ATA Secure Erase from a USB boot environment, then verify.</li>
+<li>An NVMe SSD: plan NVMe Sanitize or Format with a sanitize action, or cryptographic erase if the device is a known self-encrypting drive with a controlled key path.</li>
+<li>If either command fails or verification fails: remove the drive for Destroy; never resell it.</li>
+</ol>
+<h3>Try it</h3>
+<p>Write a two-column note for “SATA SSD” and “NVMe SSD”: preferred Purge method, why overwrite alone is weak, and the Destroy trigger.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Overwrite finishes quickly on an SSD.</dt><dd>Do not treat speed as success. Prefer sanitize or crypto erase; verify; Destroy on failure.</dd>
+<dt>The drive rejects Secure Erase.</dt><dd>Check freeze locks and SED state later in this series; if you cannot complete a verified Purge, Destroy.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is plain overwrite unreliable on many SSDs?</i></summary><p>Wear levelling and over-provisioning keep physical pages outside the addresses a host overwrite visits, so old data can remain.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>IEEE techniques and Destroy rules</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Media</th><th>Common Purge approach</th><th>Destroy when</th></tr>
+<tr><td>SATA HDD / SSD</td><td>ATA Secure Erase / sanitize; crypto erase on SEDs</td><td>Command or verification fails</td></tr>
+<tr><td>NVMe</td><td>NVMe Sanitize or Format sanitize; crypto erase</td><td>Unsupported, locked, or failed verify</td></tr>
+<tr><td>Unknown or failed</td><td>Do not invent a host-only overwrite story</td><td>Default to physical destruction</td></tr>
+</table>
+<h3>How it works</h3>
+<p><cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite> catalogues techniques that realise Clear and Purge per media. Cryptographic erase works only when you control the relevant key and the device truly wrapped user data with it. Physical shredding is for failed wipes, unwipeable media, or requested destruction.</p>
+<pre class="session" data-risk="system">
+# Sample labels only — do not run against a drive that holds wanted data.
+# hdparm --security-erase ...
+# nvme sanitize /dev/nvme0n1 ...
+</pre>
+<p>Sample command forms for expert reference. Real flags come from the tool manual for your installed versions.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Crypto erase without key custody proof is theatre.</li>
+<li>Host overwrite that ignores HPA/DCO hidden areas leaves recoverable regions.</li>
+<li>Reselling a drive after a failed wipe is an integrity failure, not a bargain.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>What must be true for cryptographic erase to count as Purge?</i></summary><p>User data must have been encrypted under a key you can reliably destroy or replace, and verification must show the old key material is gone or inaccessible. Otherwise fall back to sanitize or Destroy.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>;
+<cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/certificates-of-erasure.html">Certificates of erasure</a> &mdash; record the method you used.</li>
+<li><a href="security/media-sanitization/erasure-traps.html">Erasure traps</a> &mdash; freeze locks, SEDs and hidden areas.</li>
+</ul>
+</body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head>
+<title>Erase storage before handover</title>
+<meta name="kind" content="path">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="media-sanitization">
+<meta name="summary" content="Learn why deletes fail, apply NIST Clear Purge Destroy, verify wipes, and record certificates before a device changes hands.">
+<meta name="keywords" content="path, media sanitisation, data erasure, NIST SP 800-88, Purge, certificate, wipe">
+<meta name="level" content="novice">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="path-category" content="stay-safe">
+<meta name="path-order" content="4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a>
+/ Erase storage before handover</p></nav>
+
+<p>This path takes you from everyday myths about deleting files to the standards, tools and traps behind a verified wipe. Exercises are paper decisions; nothing here asks you to erase a live drive.</p>
+
+<p><strong>Outcome:</strong> After this path, you can choose Clear, Purge or Destroy, outline a USB erase workflow with verification and certificates, and use precise wording without claiming NIST certification.</p>
+<p><strong>Prerequisites:</strong> none beyond reading</p>
+<p><strong>Time:</strong> About 50 minutes, including checkpoints and the capstone.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+
+<h2>Stage 1: Why wipe and what NIST requires</h2>
+<p>Start with trust, then learn the three programme outcomes.</p>
+<ol>
+<li><a href="security/media-sanitization/why-erase-storage.html?level=1">Why erase storage</a> &mdash; deletes and factory resets are not enough.</li>
+<li><a href="security/media-sanitization/nist-media-sanitization.html?level=1">NIST media sanitisation</a> &mdash; Clear, Purge, Destroy and the no-certification rule.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3>
+<p>Answer before you go on.</p>
+<details class="q"><summary><i>Which NIST level fits resale of a laptop to a stranger?</i></summary><p>Purge, verified. Clear alone is not enough for that threat model. Destroy is for media that will not be reused as storage.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 2: Methods and proof</h2>
+<p>Connect IEEE techniques to certificates you can defend.</p>
+<ol>
+<li><a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Purge and Destroy methods</a> &mdash; ATA, NVMe, crypto erase and shredding.</li>
+<li><a href="security/media-sanitization/certificates-of-erasure.html?level=2">Certificates of erasure</a> &mdash; required fields and retention.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3>
+<p>Answer before you go on.</p>
+<details class="q"><summary><i>Name five fields every per-drive certificate should carry.</i></summary><p>Device/drive serials, method and standard, date/time, operator, verification result, plus authorizing signature.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 3: Workflow and failure</h2>
+<p>Practice the order of operations and the Destroy branch.</p>
+<ol>
+<li><a href="security/media-sanitization/erase-workflow.html?level=2">Erase workflow</a> &mdash; USB boot, erase, verify, certificate, install.</li>
+<li><a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Failed wipe and destruction</a> &mdash; quarantine and Certificate of Destruction.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3>
+<p>Answer before you go on.</p>
+<details class="q"><summary><i>What happens immediately when verification fails?</i></summary><p>The drive leaves the resale path: quarantine, label with the laptop serial, destroy through a certified recycler, and keep the Certificate of Destruction. Do not install and sell with that drive.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 4: Tools and shop practice</h2>
+<p>Compare commercial and open stacks, then write a small-shop procedure.</p>
+<ol>
+<li><a href="security/media-sanitization/erasure-tools.html?level=2">Erasure tools</a> &mdash; Blancco, KillDisk, ShredOS/Linux; avoid building on DBAN.</li>
+<li><a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Small-shop erase procedure</a> &mdash; logs, hashes, recovery tests, escalation.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3>
+<p>Answer before you go on.</p>
+<details class="q"><summary><i>Why is DBAN a poor foundation for a modern resale shop?</i></summary><p>Its last release was in 2015, it is HDD-oriented, it is not an SSD Purge platform, and it issues no certificate.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 5: Traps and wording</h2>
+<p>Finish with failure modes and language that does not overclaim.</p>
+<ol>
+<li><a href="security/media-sanitization/erasure-traps.html?level=2">Erasure traps</a> &mdash; freeze locks, SEDs, hidden areas, verify versus validate.</li>
+<li><a href="security/media-sanitization/erase-or-sanitize-wording.html?level=2">Erase or sanitise wording</a> &mdash; consumer versus certificate phrases.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3>
+<p>Answer before you go on.</p>
+<details class="q"><summary><i>What phrase must never appear as a claim of vendor status?</i></summary><p>“NIST certified” (or “NIST 800-88 certified”). NIST publishes guidance; it does not certify wipe vendors.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Capstone: failed SSD on a donor laptop</h2>
+<p>Laptop serial LT-2201 holds an NVMe SSD that rejects Sanitize and fails verification. On paper: choose Purge or Destroy, list quarantine steps, draft one certificate-or-destruction sentence for the donor, and state whether the chassis may be sold.</p>
+<details class="solution"><summary>Reveal a sample answer</summary><p>Choose Destroy for the original SSD. Remove it, label LT-2201 with the drive serial and “wipe failed”, lock it away, send it through the certified recycler, and file the Certificate of Destruction. Tell the donor the drive was physically destroyed after a failed verified wipe — not “NIST certified.” Sell the laptop only with a new drive that completed verified Purge and its own certificate, or as parts without storage.</p></details>
+
+<h2>Next paths</h2>
+<ul>
+<li><a href="paths/people-and-security.html">People and security</a> &mdash; passwords, keys and disk encryption for devices you still own.</li>
+<li><a href="paths/hardware-lifecycle.html">From raw materials to a second life</a> &mdash; place sanitisation inside reuse and recycling.</li>
+<li><a href="paths/cryptography-and-quantum-safety.html">Cryptography and quantum safety</a> &mdash; deepen the crypto-erase background.</li>
+</ul>
+</body></html>

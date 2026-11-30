@@ -453,6 +453,12 @@ record remains explicit in that plan and the index; it is not silently closed.
 
 ## Decision record
 
+- **2026-11-30:** Corpus 0.142.0 (minor): Security > Media sanitisation series
+  capturing Muse notes on NIST SP 800-88 Rev. 2 Clear/Purge/Destroy, IEEE 2883
+  techniques, certificates, USB erase workflow, tools (Blancco/Compudopt,
+  KillDisk, ShredOS/Linux; not DBAN), traps, and wording. TCK38. Canonical home
+  is `security/media-sanitization/`; Compudopt named only as the Blancco
+  example. Command version unchanged by this corpus change.
 - **2026-11-30:** Command 0.73.0 (minor) adds offline `tam wipe` with native NVMe and SATA sanitization backends, scoped drive approval, and text and JSON evidence. The production approval list is empty pending qualification. Corpus version unchanged by this feature.
 
 - **2026-11-30:** Command 0.72.3 (patch): libtam P04 consumer migration. Every strtol/strtoul/atoi/atol in src/ goes through src/num.h (num_field, num_ufield, num_lead, num_hex2) on libtam's tam_parse: corpus index columns, fold and sandbox link IDs, page attributes (colspan, rows, size, exit, after), Arch Wiki, tldr and man offsets, Info tag-table offsets, percent escapes, the Ollama port and HTTP status, PKEXEC_UID, COLUMNS and the sandbox head -n. Whole fields no longer accept a numeric prefix with trailing text (an attribute of 2x was read as 2; now it falls back to its default). Corpus version unchanged.

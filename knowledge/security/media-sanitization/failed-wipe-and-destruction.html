@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html><head>
+<title>Failed wipe and destruction</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="failed-wipe-and-destruction">
+<meta name="summary" content="Quarantine drives that cannot be wiped, destroy them through a certified recycler, and never resell them.">
+<meta name="keywords" content="failed wipe, quarantine, Certificate of Destruction, recycler, replacement drive">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="erase-workflow">
+<meta name="paths" content="media-sanitization:6">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Failed wipe and destruction</p></nav>
+
+<p>When a drive cannot be wiped, or verification fails, stop the resale path for that media. Remove it, label it, lock it away, and destroy it through a proper channel.</p>
+
+<section data-level="novice">
+<h2>Stop selling that drive</h2>
+<p>Take the drive out, label it with the laptop's serial, lock it away, and send it for physical destruction through your certified recycler. Get a <dfn><a href="glossary/c/certificate-of-destruction.html">Certificate of Destruction</a></dfn> back. Sell the laptop with a new drive, or as parts — never with the original drive still inside.</p>
+<h3>Why it matters</h3>
+<p>A failed wipe is evidence of residual risk. Shipping that risk to a buyer breaks the trust the wipe was meant to create.</p>
+<h3>How to think about it</h3>
+<p>A sealed bag labelled “do not sell” is kinder than a polite story about a “stubborn” disk that somehow ships anyway.</p>
+<h3>New words</h3>
+<dl>
+<dt>Quarantine</dt><dd>Physical custody that prevents a failed drive from re-entering stock.</dd>
+<dt>Certificate of Destruction</dt><dd>Recycler record that named media were destroyed.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Run a quarantine procedure</h2>
+<p><strong>Goal:</strong> you will be able to describe quarantine labelling, recycler handoff and how the laptop may still be sold.</p>
+<p>Learning path: <a href="security/media-sanitization/erase-workflow.html?level=2">Back</a> · <a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Here</a> · <a href="security/media-sanitization/erasure-tools.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<ol>
+<li>Verification fails on drive S3Z9 in laptop LT-1042.</li>
+<li>Remove S3Z9; label “LT-1042 / S3Z9 / wipe failed / date”; lock in the destruction bin.</li>
+<li>Send through the certified recycler; file the Certificate of Destruction beside the failed wipe log.</li>
+<li>Fit a new blank drive, wipe and verify that drive, certificate it, then install the OS — or sell the chassis as parts without storage.</li>
+</ol>
+<h3>Try it</h3>
+<p>Write the label text and the three files you would keep together: failed wipe log, Certificate of Destruction, and laptop disposition note.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Drive left in the laptop “for now”.</dt><dd>Quarantine fails. Remove it before the chassis returns to the sales shelf.</dd>
+<dt>Recycler gives no certificate.</dt><dd>Choose a partner that will; custody is incomplete without it.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>May you sell the laptop with the original drive after a failed wipe if you discount it?</i></summary><p>No. Never resell a drive that failed a wipe. Replace the drive or sell as parts without that media.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Custody through destruction</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Record</th></tr>
+<tr><td>Failed wipe</td><td>Method attempted, error, serials, operator</td></tr>
+<tr><td>Quarantine</td><td>Label text, location, date</td></tr>
+<tr><td>Destruction</td><td>Certificate of Destruction from recycler</td></tr>
+<tr><td>Laptop outcome</td><td>New drive path or parts-only sale</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Facility certifications such as <a href="glossary/r/r2v3.html">R2v3</a> and <a href="glossary/e/e-stewards.html">e-Stewards</a> speak to recycler practices. They do not excuse skipping your own failed-wipe quarantine.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Soldered storage that cannot be removed still needs a destruction path for the board or device per policy.</li>
+<li>Mixing quarantined and stock drives in one bin invites shipment errors.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>What links a Certificate of Destruction to the original laptop?</i></summary><p>The label and job records that carry both the laptop serial and the drive serial into the recycler paperwork.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>;
+<cite data-ref="r2v3"><a href="bibliography/r2v3.html">R2v3</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/erasure-tools.html">Erasure tools</a> &mdash; see commercial and open-source options.</li>
+<li><a href="hardware/lifecycle/collection-and-depollution.html">Collection and depollution</a> &mdash; where destroyed media meet recycling flows.</li>
+</ul>
+</body></html>

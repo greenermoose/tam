@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head>
+<title>Small-shop erase procedure</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="small-shop-erase-procedure">
+<meta name="summary" content="Build a logged USB wipe workflow with verification, a signed certificate and a clear escalation path.">
+<meta name="keywords" content="small shop, procedure, logging, verification, signed certificate, escalation, Blancco">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="erasure-tools">
+<meta name="paths" content="media-sanitization:8">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Small-shop erase procedure</p></nav>
+
+<p>A small refurbishing shop can build a credible wipe practice from existing Linux commands, written procedures and honest wording — and know when to buy or outsource stronger assurance.</p>
+
+<section data-level="novice">
+<h2>A procedure you can defend</h2>
+<p>Build a USB tool around hdparm, nvme-cli and nwipe as needed. Log every job. Verify fully. Generate and sign a certificate, and file a hash of the log beside it. Document the method per drive type in a short written procedure, and test by trying to recover data afterwards on sample media.</p>
+<h3>Why it matters</h3>
+<p>Household donors and local buyers can trust a careful shop. Stretching a homemade certificate into regulated-industry assurance is how trust breaks later.</p>
+<h3>How to think about it</h3>
+<p>Write the recipe, cook the same way every time, taste the result, and keep the tasting notes.</p>
+<h3>New words</h3>
+<dl>
+<dt>Job log</dt><dd>Timestamped record of commands, serials and results for one drive.</dd>
+<dt>Escalation</dt><dd>Sending selected drives to Blancco or a certified partner when independent assurance is required.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Write a shop procedure outline</h2>
+<p><strong>Goal:</strong> you will be able to outline USB tooling, logging, verification, certificate hashing and escalation triggers.</p>
+<p>Learning path: <a href="security/media-sanitization/erasure-tools.html?level=2">Back</a> · <a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Here</a> · <a href="security/media-sanitization/erasure-traps.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<ol>
+<li>USB image with hdparm, nvme-cli, nwipe and a small cert generator.</li>
+<li>Written method sheet: SATA HDD, SATA SSD, NVMe — command family and verify steps.</li>
+<li>After each success: signed certificate + SHA-256 of the job log stored off-box.</li>
+<li>Quarterly: attempt recovery on a sacrificial drive wiped with the procedure; record the attempt.</li>
+<li>If a business donor asks for independent certification: Blancco quote or certified downstream partner for those drives.</li>
+</ol>
+<h3>Try it</h3>
+<p>Write a one-page procedure with sections Method, Verify, Record, Fail/Destroy and Escalate. Leave blanks for serial fields only.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Recovery test finds leftover files.</dt><dd>Stop using that method for production. Fix or Destroy path; do not ship.</dd>
+<dt>Operator improvises flags.</dt><dd>Retrain against the written sheet; logs must match the procedure.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>What makes a self-run workflow credible for household donors?</i></summary><p>Written per-media methods, full verification, signed certificates with log hashes, recovery tests, and precise wording — not a claim of NIST certification.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Limits of homemade assurance</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Control</th><th>Purpose</th></tr>
+<tr><td>Written method per drive type</td><td>Repeatability</td></tr>
+<tr><td>Full verification</td><td>Catch failed sanitize</td></tr>
+<tr><td>Signed cert + log hash</td><td>Integrity of evidence</td></tr>
+<tr><td>Recovery testing</td><td>Validate the procedure itself</td></tr>
+<tr><td>Escalation rule</td><td>Independent assurance when needed</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Phrase successes as “sanitized to NIST SP 800-88 Rev. 2 Purge, using IEEE 2883 technique X, verified” — never “NIST certified.” Keep Blancco or partner escalation as a business rule, not an afterthought when an auditor arrives.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Skipping recovery tests after a tool upgrade.</li>
+<li>Using one certificate template that omits verification.</li>
+<li>Promising enterprise assurance with only a shop PDF.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>When is escalation the correct next step rather than improving your PDF?</i></summary><p>When the donor or contract requires independently certified or software-signed tamper-evident certificates that your stack cannot honestly provide.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>;
+<cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite>;
+<cite data-ref="shredos"><a href="bibliography/shredos.html">ShredOS</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/erasure-traps.html">Erasure traps</a> &mdash; design the procedure around known failures.</li>
+<li><a href="security/media-sanitization/erase-or-sanitize-wording.html">Erase or sanitise wording</a> &mdash; lock the language you print.</li>
+</ul>
+</body></html>

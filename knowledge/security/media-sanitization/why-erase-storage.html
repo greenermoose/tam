@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head>
+<title>Why erase storage</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="why-erase-storage">
+<meta name="summary" content="Why deleting files and factory resets leave recoverable data, and why a verified wipe earns trust.">
+<meta name="keywords" content="data erasure, wipe, factory reset, recoverable data, trust, donation, resale">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="hub-security-media-sanitization">
+<meta name="paths" content="media-sanitization:1">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Why erase storage</p></nav>
+
+<p>When a laptop changes hands, the new owner should not be able to read the old owner's files. That requires more than deleting those files or resetting the machine.</p>
+
+<section data-level="novice">
+<h2>Handing over a clean machine</h2>
+<p>People delete files every day. That usually hides a name from a folder list. It does not always remove the underlying bytes from the storage device. A factory reset can leave the same problem: the machine looks empty, but recovery tools may still find old data.</p>
+<h3>Why it matters</h3>
+<p>The wipe is the part that makes people trust you enough to hand over a laptop. Without a verified erase, a donor or seller cannot know that private documents, photos and account traces are gone.</p>
+<h3>How to think about it</h3>
+<p>Think of a notebook sold at a market. Crossing out a page with a pen leaves the writing visible under strong light. Tearing the page out and confirming the book has no remaining pages is closer to a real wipe.</p>
+<h3>New words</h3>
+<dl>
+<dt>Wipe</dt><dd>Everyday word for making stored data unreadable; qualify it as securely erased and verified.</dd>
+<dt><dfn><a href="glossary/m/media-sanitisation.html">Media sanitisation</a></dfn></dt><dd>The standards term for Clear, Purge or Destroy methods that make data unrecoverable.</dd>
+<dt>Factory reset</dt><dd>Returning software to a default state; it is not a verified Purge of the drive.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Plan a trustworthy handover</h2>
+<p><strong>Goal:</strong> you will be able to explain why delete and factory reset are not enough, and name what a trustworthy handover requires.</p>
+<p>Learning path: <a href="security/media-sanitization/why-erase-storage.html?level=2">Here</a> · <a href="security/media-sanitization/nist-media-sanitization.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<p>A neighbour offers a used laptop. They say they deleted their documents and ran the vendor's reset tool. You still need a verified sanitisation of every storage device before you treat the machine as clean for resale or donation.</p>
+<ol>
+<li>List every storage device in the machine (main drive, second drive, cards).</li>
+<li>Treat delete and reset as preparation at most, never as proof.</li>
+<li>Plan a USB-boot erase, a verification step, and a written record.</li>
+</ol>
+<h3>Try it</h3>
+<p>Write three short sentences for a donor: what you will do to the drive, how you will check it worked, and what you will give them as proof. Keep the tone plain; avoid claiming a vendor certification you do not have.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Someone insists the reset was enough.</dt><dd>Explain that recovery tools often read leftover bytes after a reset. Offer a verified Purge record instead of an argument about emptiness.</dd>
+<dt>You cannot find a second drive.</dt><dd>Inventory first. A card or spare drive can hold data even when the main drive looks clean.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why does deleting a file fail as proof of erasure?</i></summary><p>Deletion usually removes a directory entry or marks space free. The previous bytes can remain until overwritten. Proof needs a defined sanitisation method plus verification.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Trust depends on unrecoverable data</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Action</th><th>What it usually does</th><th>As proof of erasure</th></tr>
+<tr><td>Delete files</td><td>Removes names or marks blocks free</td><td>Insufficient</td></tr>
+<tr><td>Factory reset</td><td>Restores vendor software state</td><td>Insufficient alone</td></tr>
+<tr><td>Verified Purge</td><td>Drive sanitize or crypto erase with check</td><td>Appropriate for resale to a stranger</td></tr>
+<tr><td>Destroy</td><td>Physical destruction of the media</td><td>Required when wipe fails or is refused</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Filesystems and flash translation layers separate the name a user sees from the physical cells that hold bits. Wear-levelling on an <a href="glossary/s/ssd.html">SSD</a> can leave copies outside the addresses a simple overwrite visits. That is why programme standards distinguish ordinary clearing from purge-level sanitize commands.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Cloud sync and accounts hold copies off the device; sanitising the drive does not revoke those.</li>
+<li>Removable cards and secondary drives are easy to miss in a hasty handover.</li>
+<li>A wiped machine still needs a truthful certificate; trust fails if the record is vague.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>When is Destroy the right first choice rather than Purge?</i></summary><p>When the media cannot be wiped, the wipe fails verification, the owner requested destruction, or policy forbids reuse of that media. Never resell a drive that failed a wipe.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/nist-media-sanitization.html">NIST media sanitisation</a> &mdash; learn the Clear, Purge and Destroy outcomes.</li>
+<li><a href="hardware/lifecycle/reuse-and-data.html">Reuse and data</a> &mdash; see the same idea in the device lifecycle path.</li>
+</ul>
+</body></html>

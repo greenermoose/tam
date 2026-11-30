@@ -3,78 +3,47 @@ WHATNOW
 What tam is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-11-30, with W164
+Updated: 2026-11-30, with W165
 
 STATE
 
-  Command 0.73.0 and corpus 0.141.1 are on dev. W164 added the offline
-  tam wipe command, reviewed profiles and per-drive text and JSON
-  records. See docs/wipe.md for live image and qualification steps.
-  Build, command and fixture checks pass. The repository checker reports
-  an existing map mismatch and another session's pending plan index.
-  W163 updated knowledge/desktop/session/start.html sample `tam-start --list`
-  output to reflect the `tam-pane` desktop default matching tamlinux W52,
-  bumped corpus to 0.141.1, and refreshed generated indexes. No stage or
-  install action was taken.
-  W162 added Desktop > Clipboards and copying: a hub, four three-level
-  teaching pages covering keys and gestures across systems, data
-  types, memory ownership and clipboard rings, the Clipboard fluency
-  path, nine glossary terms and three bibliography pages. No stage or
-  install action was taken. Corpus checks, repository checks and the
-  pager read-through pass. Generated indexes were refreshed in two
-  follow-up commits and make corpus leaves the tree clean.
-  W161 put Northern Torch trial status in the corpus: `tam-pane` is
-  being tried, Hyprland remains the current default and recovery
-  session, fleet acceptance and the default switch are open, and
-  Sway/wlroots are not planned. The switch awaits the developer's Run
-  instruction. W160 corrected stale authority paths in
-  docs/corpus-authoring.md and repaired the component-coverage checker,
-  which had been reading
-  the old product layout and reporting zero components and 93 unknown
-  exemptions. It now sees 253 current components with no gaps; the
-  generated corpus report sees 251 product components with no gaps.
-  Corpus, repository, component-coverage and tooling checks pass.
-  W159 expanded the SFNT glossary title and breadcrumb to
-  "SFNT (Scalable Font)" and carried the expansion in the summary
-  and keywords. W158 added the Desktop > Typography series: a hub,
-  fifteen three-level teaching pages, three paths, 107 new and 18
-  refined glossary entries,
-  27 bibliography pages and the typography.* skill cells. No stage or
-  install action was taken; learner review and packaged acceptance need
-  Fred's word.
-  Claude's final C17 flags are in libtam 0.15.1 and tam-monitor on dev.
-  Fred reports that the running Tamlinux is 0.6.42; that states the
-  system in use, not a Test, Run or Release move.
-  Tamlinux's own C code now targets C17: Makefiles use `-std=c17`, with
-  `-std=gnu17` in libtam's header check, and current docs and corpus
-  pages say C17, as do the component architecture and ideas docs.
-  The C11 lesson, glossary entry, `c11` topic and `c11-systems` path
-  stay as teaching content. W155's `tam:paths` introduction, menu,
-  fixed categories and clear path details remain in force.
-  W154's outcomes, exact prerequisites, stage-count times, stuck notes
-  and checkpoint sandbox state remain in force. W153's
-  search terms and anchor graph and W152's canonical IDs are unchanged.
-  W151's 29 project notes and synthesis.md remain research only.
-  W151 (Claude) also landed command 0.71.1 on dev.
+  Command 0.73.0 and corpus 0.142.0 are on dev after W165.
+  W165 added Security > Media sanitisation: a hub, ten three-level
+  teaching pages, the Erase storage before handover path (stay-safe
+  order 4), glossary and bibliography for NIST SP 800-88 Rev. 2 /
+  IEEE 2883 practice, sanitization.* skills, and cross-links from
+  Lifecycle, Storage and Security Practice. Compudopt is named only
+  as the Blancco example. No stage or install action was taken.
+  W164 added the offline tam wipe command, reviewed profiles and
+  per-drive text and JSON records. See docs/wipe.md for live image
+  and qualification steps. Build, command and fixture checks pass.
+  W163 updated knowledge/desktop/session/start.html sample
+  `tam-start --list` output to reflect the `tam-pane` desktop
+  default matching tamlinux W52 at corpus 0.141.1.
+  W162 added Desktop > Clipboards and copying. W161 put Northern
+  Torch trial status in the corpus: `tam-pane` is being tried,
+  Hyprland remains the current default and recovery session.
+  Tamlinux's own C code targets C17. The C11 lesson and path stay
+  as teaching content. W154 path contracts and W153 search terms
+  remain in force.
 
 NEXT
 
-  1. Let Fred choose which documentation ideas in ideas/synthesis.md
+  1. Finish W165 verification: make corpus-and-test, commit pages,
+     then index follow-up; mark TCK38 complete in CHECKLISTS and
+     close the media-sanitization plan when checks pass.
+  2. Let Fred choose which documentation ideas in ideas/synthesis.md
      become plans. Do not start implementation from an idea file alone.
-  2. Re-check the snippet-heavy Fedora, Debian wiki, elementary, LXQt
-     and Docsy details before treating any of them as settled.
   3. Await Fred's word before any Test, Run or Release move.
 
 WAITING FOR FRED
 
   - His choice of which documentation ideas to turn into plans.
-  - Whether to commission a new undefined-terms audit, add expert-level
-    pages or fill the remaining path gaps. The last audit was at
-    corpus 0.89.0; new teaching pages need his direction.
   - Learner review and packaged acceptance for the current corpus,
-    including the new Clipboards and copying series.
-  - The wipe ISO, VT acceptance, and sacrificial hardware qualification.
-  - His development cycle for command 0.73.0 / corpus 0.141.1. Test,
+    including Media sanitisation, Clipboards and Typography.
+  - The wipe ISO, VT acceptance, and sacrificial hardware
+    qualification for command 0.73.0.
+  - His development cycle for command 0.73.0 / corpus 0.142.0. Test,
     Run and Release need his exact word. The running Tamlinux is
     0.6.42.
 
@@ -85,138 +54,10 @@ WATCH OUT
     shared claim when minting TCK IDs.
   - Generated corpus indexes trail page commits by one; commit them
     after the pages, then rerun make corpus.
-  - Component coverage reads `tamlinux/src/...`, not the old root-level
-    `commands/` and `desktop/` paths. When the product layout changes,
-    update the tool, both test fixtures and the exemptions together.
-  - Corpus checks fail on uncovered non-exempt components. Helpers may
-    be exempt with a reason and date; plugins and bindings may not.
-  - `make corpus` regenerates `knowledge/component-coverage.json`; it
-    inventories product components only, while the CLI also adds
-    `tamlinux-tools/src`. Commit both when the tool changes.
+  - Never claim “NIST certified” for wipe tooling; NIST publishes
+    guidance only.
   - Northern Torch is a trial, not a shipped default: Hyprland is still
     the current compositor and recovery session, and the `tam-pane`
-    default switch awaits the developer's Run instruction. Keep that
-    distinction in every corpus status statement.
+    default switch awaits the developer's Run instruction.
   - Interactive pager whatis tests in tests/run.sh use the small
-    fixture guide, not the live corpus. Verify new glossary names with
-    a separate TAM_KNOWLEDGE_DIR=knowledge PTY check.
-  - The pager status line shows a page title, not its path. Assert a
-    page's own body marker when checking a whatis resolution.
-  - Cross-page links in corpus pages are root-relative from knowledge/,
-    not relative to the current page. Breadcrumb `index.html` is the
-    Guide root link.
-  - A page title belongs in <title> and the breadcrumb only. Do not
-    add a body heading that repeats the breadcrumb; start with an
-    intro paragraph. The root guide index has no breadcrumb and keeps
-    its <h1>.
-  - A <dfn> needs a glossary link inside the element, not around it.
-  - Glossary links must match the sense in the page. The existing
-    glossary defines Core as a CPU unit, Session as a login session,
-    Capability as a Linux permission bit, Filter as a Unix filter,
-    Service as a background program, Paging as memory paging and
-    Current as a glossary title about the latest state. Do not link
-    those words in carrier, chat, spam or electrical contexts by reflex.
-  - make corpus regenerates glossary hubs from tools/glossary_index.py,
-    so heading changes there must be made in the generator too.
-  - Glossary pages carry one definition per level and link to
-    teaching pages. Put detailed distro comparisons in the Operating
-    Systems Reference, not in a glossary entry.
-  - Acronym glossary titles spell the expansion in parentheses, and
-    the breadcrumb repeats the full title. Preserve paired titles such
-    as BPF / eBPF and avoid nested parentheses.
-  - Glossary pages are filed by the first letter of their title. If a
-    check reports a misplaced page, run
-    `python3 tools/corpus_pipeline.py check --fix-glossary`: it moves
-    the page, fixes its parent and breadcrumb, rewrites inbound links
-    and regenerates the hubs. Digit-leading titles belong in
-    glossary/numeric/.
-  - Bibliography IDs must start with a letter. Prefix numeric standards
-    such as 3GPP with `spec-` in filenames, data-ref values and links.
-  - A path stage's step count includes checkpoint links carrying
-    `?level=`. Keep answer prose free of levelled page links or reduce
-    the numbered steps to stay within four.
-  - Every path checkpoint answer needs an Expected sandbox state, even
-    when the class is `q open`; use the no-sandbox sentence when no
-    simulation belongs to that stage. Opening fields must match the
-    stage count: 3/4/5/6 stages mean 30/40/50/60 minutes.
-  - A path page needs exactly one `path-category` from the seven fixed
-    categories and one positive `path-order`, unique within that
-    category. Keep opening Outcome, Prerequisites and Time paragraphs
-    in that order; the builder projects them into index.paths.tsv and
-    retargets links to path pages as `tam:path` links.
-  - Path row order in index.paths.tsv follows category then order, and
-    the "Follow a path from here" list follows that order. Live-corpus
-    checks must flatten whitespace before matching a phrase, since a
-    reordering can change where a line wraps.
-  - Every meta skills ID must exist in knowledge/skills/skills.json;
-    register a new domain at all three levels before building.
-  - A step's `meta paths` ID must equal the path page's `meta topic`;
-    otherwise the corpus build reports an unknown learning path.
-  - Exact keyword matches outrank title and field matches in whatis.
-    If a teaching and a glossary page share one exact keyword, the
-    earlier index entry wins; vary the teaching page's wording.
-  - Sandbox <tam-cmd match> is a literal glob string, not a shell
-    expression: it does not expand `$$` or variables. Author exact
-    output rules for those commands, and use &quot; for quotes inside
-    a double-quoted match attribute.
-  - Pipe rendering shows a sandbox's goal and <tam-init> line, not
-    its command log. Keep the init line short so it does not wrap
-    awkwardly inside the box.
-  - A sandbox shows at most the last eight log entries; PTY assertions
-    on multi-line scripted output must not rely on the first row still
-    being on screen.
-  - For an interactive PTY check of a sandbox deep in a page, search
-    with `/Sandbox: <title>` then press Right; repeated Down keys can
-    run the attention line past the sandbox.
-  - Lb is a lead line: it takes one content row at the top of the pager
-    and reduces the numbered-line range shown there by one. Pager row
-    and scroll assertions must account for it. Generated views built
-    with tam_page_render() do not carry Lb unless they inject it
-    themselves; depth-prepared corpus pages get it from
-    tam_depth_prepare().
-  - The status row repeats a selected link label with the link's own
-    reverse styling. Raw-PTY assertions that search for `\x1b[7m`
-    must scope themselves to page rows, not the whole buffer.
-  - Interactive checks of generated views need `tam show <view>`, not
-    a bare `tam <view>` alias; only some views have bare aliases.
-  - PTY assertions on coloured rows must strip ANSI escapes first: a
-    right-aligned Lb can be split by colour codes. Wait for a content
-    marker instead of a fixed delay when the view loads an index.
-  - Inline python3 -c blocks in tests/run.sh are single-quoted: avoid
-    apostrophes in comments or strings inside them.
-  - The reveal and hide keys r and a are reliable for first-time
-    asides; Right Arrow depends on where the attention line sits.
-  - Tamlinux's desktop plan is its own compositor, tam-pane. Sway and
-    wlroots are peer projects or technical examples, not targets.
-  - Tamlinux's host/rootstock/bud/scion/cultivar/fruit naming is a
-    botanical analogy, not a set of plant names.
-  - Fold notices are transient st->msg text: a movement key clears
-    them only when the key did not write a new notice, so reveal-all
-    still reports its count.
-  - Command and corpus versions are independent; corpus-only work does
-    not bump the command version.
-  - Tamlinux's own C targets C17 (`-std=c17`; libtam's header check uses
-    `-std=gnu17`). Keep C11 only in teaching content, stable IDs such
-    as `c11` and `c11-systems`, and historical records.
-  - Every page's topic is its stable ID; summary is the authored
-    one-line description, capped at 160 characters. Do not add a new
-    meta name for either.
-  - `tam show` resolves an authored `topic` before a guide-path suffix.
-    Real paths win before title/keyword aliases, and aliases stay
-    aliases rather than stable IDs. Ambiguous topics show choices, a
-    genuine ID miss exits 3, and a path miss exits 1.
-  - UBSan output in a PTY corrupts the pager screen model; log it to a
-    file when testing under sanitizers.
-  - work/history/ is read-only; new sessions use work/W<n>-<name>.
-  - make dev is Fred's loop; agents do not run it. Do not install a
-    build as a side effect of content changes.
-  - Ideas verdicts are research judgments, not approvals. No code was
-    taken, so UPSTREAM.md and COPYRIGHT stay unchanged.
-  - Search text comes from build-time HTML sections, not pipe output.
-    Change tools/search_tokens.py and src/index.c together; the reader
-    mirrors the Python token rules.
-  - A page may only boost or exclude a single term that already appears
-    on that page. A cross-page #fragment is invalid: the reader only
-    resolves same-page anchors.
-  - Query a flag with `tam search -- --pipe`; without `--`, --pipe is
-    the reader's plain-text output option.
+    fixture guide, not the live corpus.

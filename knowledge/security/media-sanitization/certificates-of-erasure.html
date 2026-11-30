@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head>
+<title>Certificates of erasure</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="certificates-of-erasure">
+<meta name="summary" content="What a certificate of erasure must record, how long to keep it, and when software signing matters.">
+<meta name="keywords" content="certificate of erasure, certificate of sanitization, serial number, verification, retention">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="purge-and-destroy-methods">
+<meta name="paths" content="media-sanitization:4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Certificates of erasure</p></nav>
+
+<p>A certificate is the proof you give the donor and keep for yourself. One certificate covers one drive, tied to the laptop's identity and the work you did.</p>
+
+<section data-level="novice">
+<h2>Paper that carries weight</h2>
+<p>A <dfn><a href="glossary/c/certificate-of-erasure.html">certificate of erasure</a></dfn> records what was done to a specific drive. NIST recommends a certificate of sanitisation using “should”, not “shall”. The weight of the document comes from how complete and honest the record is.</p>
+<h3>Why it matters</h3>
+<p>Without a certificate, a donor has only your word after the machine leaves. With a thin certificate, an auditor cannot tell method from hope.</p>
+<h3>How to think about it</h3>
+<p>Treat the certificate like a receipt for a repair: date, part, who did the work, and the test that proved it.</p>
+<h3>New words</h3>
+<dl>
+<dt>Certificate of erasure</dt><dd>Industry phrase for the per-drive record of a successful erase.</dd>
+<dt>Certificate of sanitisation</dt><dd>NIST-aligned name for the same kind of record covering Clear, Purge or Destroy.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Draft a certificate checklist</h2>
+<p><strong>Goal:</strong> you will be able to list the fields a certificate needs and say how long to retain it.</p>
+<p>Learning path: <a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Back</a> · <a href="security/media-sanitization/certificates-of-erasure.html?level=2">Here</a> · <a href="security/media-sanitization/erase-workflow.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<p>For laptop serial LT-1042 and NVMe serial S3Z9, the certificate lists:</p>
+<ol>
+<li>Device and drive serial numbers.</li>
+<li>Erasure method and standard (for example NIST SP 800-88 Rev. 2 Purge using an IEEE 2883 technique).</li>
+<li>Date and time, operator name, verification result, authorizing signature.</li>
+</ol>
+<p>Self-generated certificates suit internal IT and small businesses. Regulated industries often need software-generated, tamper-evident certificates.</p>
+<h3>Try it</h3>
+<p>Draft a one-page blank form with those fields and a retention note: keep at least as long as you warrant the machine, ideally indefinitely with a backup.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>One certificate for a whole batch.</dt><dd>Split it. One drive, one certificate, linked to the laptop serial.</dd>
+<dt>Verification box left blank.</dt><dd>The certificate is incomplete. Do not file it as success.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Does NIST require a certificate?</i></summary><p>It recommends one with “should”, not “shall”. You still need a strong record for trust; the recommendation is not a licence to skip documentation.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Record quality and assurance tiers</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Field</th><th>Why it is there</th></tr>
+<tr><td>Laptop and drive serials</td><td>Binds the work to physical assets</td></tr>
+<tr><td>Method and standard</td><td>States Clear/Purge/Destroy and technique</td></tr>
+<tr><td>Date/time and operator</td><td>Accountability</td></tr>
+<tr><td>Verification result</td><td>Evidence, not hope</td></tr>
+<tr><td>Authorizing signature</td><td>Who stands behind the record</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Your own signed PDF plus a hash of the job log can be credible for household donors and local buyers. When a business donor needs independently assured wipes, use software that issues tamper-evident certificates (for example Blancco) or a certified downstream partner, rather than stretching a homemade form.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Backdating or editing after the fact destroys credibility.</li>
+<li>Omitting failed attempts hides Destroy decisions that should have followed.</li>
+<li>Storing certificates only on the wiped laptop loses the evidence.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>When should a small shop refuse to rely on a self-generated certificate alone?</i></summary><p>When the donor or buyer is in a regulated industry that requires software-generated tamper-evident certificates or an independently certified wipe partner.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="nist-800-88"><a href="bibliography/nist-800-88.html">NIST SP 800-88 Rev. 2</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/erase-workflow.html">Erase workflow</a> &mdash; file the certificate only after verification.</li>
+<li><a href="security/media-sanitization/erase-or-sanitize-wording.html">Erase or sanitise wording</a> &mdash; phrase the certificate carefully.</li>
+</ul>
+</body></html>

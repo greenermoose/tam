@@ -11,7 +11,7 @@ procedure and design.
 ## Rules
 
 - Mint top-level IDs in sequence (`TCK1`, `TCK2`, ...) across all plans; never
-  restart per plan, reuse or renumber an ID. **Next free: TCK38.** Update this
+  restart per plan, reuse or renumber an ID. **Next free: TCK39.** Update this
   counter and add the item to this file in the same change that adds a new
   top-level item.
 - Mint IDs only while holding a `tam-work` claim on this file and the plan
@@ -297,3 +297,18 @@ Owning plan: [typography-curriculum.md](docs/plans/typography-curriculum.md)
   bibliography, skills and practice path.
 - [x] **TCK37.4 (Typography bookkeeping and verification):** Corpus 0.140.0
   records; corpus, repository, coverage, reader and `whatis` checks pass.
+
+### Media sanitisation curriculum
+
+Owning plan: [media-sanitization-curriculum.md](docs/plans/media-sanitization-curriculum.md)
+
+- [x] **TCK38 (Media sanitisation curriculum):** Rollup for the zero-to-expert
+  Security > Media sanitisation series at corpus 0.142.0. Completed 2026-11-30.
+- [x] **TCK38.1 (Media sanitisation hub, pages and path):** Security hub link,
+  ten three-level teaching pages and the five-stage `media-sanitization` path.
+- [x] **TCK38.2 (Media sanitisation supporting corpus):** Glossary and
+  bibliography pages, revised NIST SP 800-88 Rev. 2 entry and reuse-and-data
+  page, `sanitization.*` skill cells.
+- [x] **TCK38.3 (Media sanitisation bookkeeping and verification):** Corpus
+  0.142.0 records; corpus checks, coverage, reader spot checks and
+  `make check-repo` pass (repo-map updated for `playpen/`).

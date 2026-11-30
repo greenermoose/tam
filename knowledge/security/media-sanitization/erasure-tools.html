@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head>
+<title>Erasure tools</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="sanitization.novice, sanitization.learner, sanitization.expert">
+<meta name="topic" content="erasure-tools">
+<meta name="summary" content="Blancco, Active@ KillDisk, ShredOS and Linux tools, and why not to build on DBAN.">
+<meta name="keywords" content="Blancco, DBAN, KillDisk, ShredOS, nwipe, hdparm, nvme-cli, ADISA">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/media-sanitization/index.html">
+<meta name="prereqs" content="failed-wipe-and-destruction">
+<meta name="paths" content="media-sanitization:7">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> /
+<a href="security/media-sanitization/index.html">Media sanitisation</a> / Erasure tools</p></nav>
+
+<p>Tools range from enterprise suites with signed certificates to open-source USB environments built on Linux drive commands. Choosing poorly can leave you without SSD support or without a usable record.</p>
+
+<section data-level="novice">
+<h2>Pick a tool for the job you claim</h2>
+<p><cite data-ref="blancco"><a href="bibliography/blancco.html">Blancco</a></cite> is the enterprise benchmark Compudopt uses: digitally signed certificates per drive, quote-only pricing. <cite data-ref="dban"><a href="bibliography/dban.html">DBAN</a></cite> is free but last released in 2015, HDD-oriented, unsuitable as an SSD Purge platform, and issues no certificate — do not build on it. <cite data-ref="killdisk"><a href="bibliography/killdisk.html">Active@ KillDisk</a></cite> is a plausible small-shop starting point, with commercial licences from about $85 and certificates in paid tiers.</p>
+<h3>Why it matters</h3>
+<p>A free tool that cannot wipe SSDs or produce records will not support the promises you make to donors.</p>
+<h3>How to think about it</h3>
+<p>Match the tool to the certificate and media you need, not to the sticker price alone.</p>
+<h3>New words</h3>
+<dl>
+<dt>nwipe</dt><dd>Open-source overwrite utility often used in ShredOS-style environments.</dd>
+<dt>hdparm / nvme-cli</dt><dd>Linux tools that issue ATA Secure Erase and NVMe sanitize/format commands.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Compare tool classes</h2>
+<p><strong>Goal:</strong> you will be able to contrast Blancco, KillDisk, DBAN and a Linux/ShredOS stack for certificates and SSD support.</p>
+<p>Learning path: <a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Back</a> · <a href="security/media-sanitization/erasure-tools.html?level=2">Here</a> · <a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Next</a>.</p>
+<h3>Worked example</h3>
+<table>
+<tr><th>Tool</th><th>Strength</th><th>Limit</th></tr>
+<tr><td>Blancco</td><td>Signed certs, enterprise process</td><td>Quote-only cost</td></tr>
+<tr><td>Active@ KillDisk</td><td>Paid certs, small-shop entry</td><td>Licence tiers</td></tr>
+<tr><td>ShredOS + nwipe + hdparm/nvme-cli</td><td>Open workflow, PDF certs possible</td><td>No ADISA-style product assurance or central searchable jobs by default</td></tr>
+<tr><td>DBAN</td><td>Historical HDD overwrite</td><td>Stale; not an SSD Purge platform; no cert</td></tr>
+</table>
+<h3>Try it</h3>
+<p>For a shop that resells mixed SATA and NVMe laptops to households, pick one starting stack and list two gaps you still own (for example verification depth or auditor search).</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>DBAN selected because it is free.</dt><dd>Replace the plan. SSD Purge and certificates are missing.</dd>
+<dt>Open-source stack used for a regulated donor.</dt><dd>Escalate to Blancco or a certified ITAD partner for those drives.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>What does ShredOS still lack compared with many auditor expectations?</i></summary><p>Independent product assurance such as ADISA certification and centrally searchable job records that R2 or e-Stewards-oriented partners often check.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Assurance beyond the binary</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Need</th><th>Often provided by</th></tr>
+<tr><td>Per-drive signed certificate</td><td>Blancco; paid KillDisk tiers; self-signed open workflows with less assurance</td></tr>
+<tr><td>ATA / NVMe sanitize</td><td>hdparm, nvme-cli, enterprise suites</td></tr>
+<tr><td>Overwrite utility</td><td>nwipe (and others)</td></tr>
+<tr><td>Product assurance mark</td><td>ADISA and similar — not implied by NIST</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Linux already exposes the hard commands. An open USB image can wrap them with logging and a PDF certificate. Auditors may still ask for independent assurance and searchable job history you do not get for free.</p>
+<pre class="session" data-risk="system">
+# Sample identity checks (read-oriented forms; confirm flags on your install)
+# hdparm -I /dev/sdX
+# nvme id-ctrl /dev/nvme0
+</pre>
+<p>Sample identification commands for reference. Sanitise commands remain high risk and belong only on intended targets.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Assuming nwipe overwrite equals Purge on SSD.</li>
+<li>Assuming a PDF from ShredOS carries ADISA weight.</li>
+<li>Paying for Blancco yet skipping verification configuration.</li>
+</ul>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is Compudopt’s Blancco use a benchmark rather than a mandate for every shop?</i></summary><p>It shows what enterprise ITAD expects for signed certificates. A small shop may start with KillDisk or a careful open workflow for household donors, then escalate when a business donor needs that assurance level.</p></details>
+</section>
+<h3>Sources</h3>
+<p><cite data-ref="blancco"><a href="bibliography/blancco.html">Blancco</a></cite>;
+<cite data-ref="killdisk"><a href="bibliography/killdisk.html">Active@ KillDisk</a></cite>;
+<cite data-ref="shredos"><a href="bibliography/shredos.html">ShredOS</a></cite>;
+<cite data-ref="dban"><a href="bibliography/dban.html">DBAN</a></cite>;
+<cite data-ref="adisa"><a href="bibliography/adisa.html">ADISA</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/media-sanitization/small-shop-erase-procedure.html">Small-shop erase procedure</a> &mdash; build a credible open workflow.</li>
+<li><a href="security/media-sanitization/erasure-traps.html">Erasure traps</a> &mdash; the failures tools must handle.</li>
+</ul>
+</body></html>
